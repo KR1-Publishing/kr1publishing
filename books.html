@@ -300,6 +300,17 @@
   .q .who{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin-top:12px}
   .q .who a{color:var(--gold-dark);font-weight:700;text-decoration:none}
   .ev .stars{font-size:17px;margin-top:8px}
+</style><style>
+  .strip{background:var(--paper);padding:46px 0 0}
+  .stripbox{padding:10px 0 14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .track{display:flex;gap:8px;width:max-content;padding-right:8px;animation:kr1roll 70s linear infinite}
+  .stripbox:hover .track,.stripbox:focus-within .track{animation-play-state:paused}
+  @keyframes kr1roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.track{animation:none}.stripbox{overflow-x:auto}}
+  .track a{flex:0 0 auto;display:block;transition:transform .15s}
+  .track a:hover{transform:translateY(-3px)}
+  .track img{display:block;height:150px;width:100px;object-fit:cover;border-radius:5px;box-shadow:0 6px 14px rgba(30,28,24,.22)}
+  @media(max-width:760px){.strip{padding-top:30px}.track img{height:120px;width:80px}.track{animation-duration:50s}}
 </style>
 </head>
 <body>
@@ -322,16 +333,40 @@
     <h1>Out now, and coming next</h1>
     <p class="sub">Short, practical books for sandbox, hexcrawl and West Marches campaigns, and a few games of our own. All of them on DriveThruRPG, most of them in print.</p>
   </div>
-  <div class="shelf">
-    <a href="/westmarches"><img src="/img/series/wm-guidebook.webp" alt="West Marches Guidebook" loading="eager"></a>
-    <a href="/westmarches"><img src="/img/series/wm-gm-workbook.webp" alt="West Marches GM Workbook" loading="eager"></a>
-    <a href="/hexcrawl"><img src="/img/series/hexcrawl-campaign.webp" alt="Hexcrawl Campaign Style" loading="eager"></a>
-    <a href="/hexcrawl"><img src="/img/series/hexcrawl-thornwall.webp" alt="The Thornwall Frontier" loading="eager"></a>
-    <a href="/sandbox"><img src="/img/series/sandbox-city.webp" alt="Sandbox Playstyle Toolkit" loading="eager"></a>
-    <a href="/grunder"><img src="/img/series/grunder.webp" alt="Gr&uuml;nder" loading="eager"></a>
-    <a href="/hexcrawl"><img src="/img/series/hexcrawl-encounter.webp" alt="Hexcrawl Encounter Design" loading="eager"></a>
-    <a href="/westmarches"><img src="/img/series/wm-party-ledger.webp" alt="West Marches Party Ledger" loading="eager"></a>
-  </div>
+  <div class="strip" style="background:none;padding-top:34px"><div class="in"><div class="stripbox"><div class="track">
+  <a href="/hexcrawl"><img src="/img/covers/hexcrawl-players-field-guide.jpg" alt="Hexcrawl: The Player's Field Guide" loading="lazy"></a>
+  <a href="/westmarches"><img src="/img/covers/wm-solo-companion.jpg" alt="West Marches Solo Companion" loading="lazy"></a>
+  <a href="/sandbox"><img src="/img/covers/sandbox-wilderness.jpg" alt="Sandbox Playstyle Toolkit: The Wilderness" loading="lazy"></a>
+  <a href="/hexcrawl"><img src="/img/covers/hexcrawl-worldbuilding.jpg" alt="Hexcrawl: Worldbuilding Design Guidebook" loading="lazy"></a>
+  <a href="/hexcrawl"><img src="/img/covers/thornwall.jpg" alt="The Thornwall Frontier" loading="lazy"></a>
+  <a href="/sandbox"><img src="/img/covers/sandbox-city.jpg" alt="Sandbox Playstyle Toolkit: The City" loading="lazy"></a>
+  <a href="/hexcrawl"><img src="/img/covers/hexcrawl-encounter.jpg" alt="Hexcrawl: Encounter Design Guidebook" loading="lazy"></a>
+  <a href="/hexcrawl"><img src="/img/covers/hexcrawl-campaign.jpg" alt="Hexcrawl: Campaign Style Guidebook" loading="lazy"></a>
+  <a href="/10k"><img src="/img/covers/10k-books.jpg" alt="I Just Sold 10K Books" loading="lazy"></a>
+  <a href="/westmarches"><img src="/img/covers/wm-guidebook.jpg" alt="West Marches Campaign Playstyle Guidebook" loading="lazy"></a>
+  <a href="/westmarches"><img src="/img/covers/wm-gm-workbook.jpg" alt="West Marches GM Workbook" loading="lazy"></a>
+  <a href="/westmarches"><img src="/img/covers/wm-player-journal.jpg" alt="West Marches Player Journal" loading="lazy"></a>
+  <a href="/westmarches"><img src="/img/covers/wm-party-ledger.jpg" alt="West Marches Party Ledger" loading="lazy"></a>
+  <a href="/grunder"><img src="/img/covers/grunder.jpg" alt="Gr&uuml;nder" loading="lazy"></a>
+  <a href="/books"><img src="/img/covers/roll-for-innovation.jpg" alt="Roll for Innovation" loading="lazy"></a>
+  <a href="/silverheart"><img src="/img/covers/solvhjerte.jpg" alt="S&oslash;lvhjerte" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/hexcrawl"><img src="/img/covers/hexcrawl-players-field-guide.jpg" alt="Hexcrawl: The Player's Field Guide" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/westmarches"><img src="/img/covers/wm-solo-companion.jpg" alt="West Marches Solo Companion" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/sandbox"><img src="/img/covers/sandbox-wilderness.jpg" alt="Sandbox Playstyle Toolkit: The Wilderness" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/hexcrawl"><img src="/img/covers/hexcrawl-worldbuilding.jpg" alt="Hexcrawl: Worldbuilding Design Guidebook" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/hexcrawl"><img src="/img/covers/thornwall.jpg" alt="The Thornwall Frontier" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/sandbox"><img src="/img/covers/sandbox-city.jpg" alt="Sandbox Playstyle Toolkit: The City" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/hexcrawl"><img src="/img/covers/hexcrawl-encounter.jpg" alt="Hexcrawl: Encounter Design Guidebook" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/hexcrawl"><img src="/img/covers/hexcrawl-campaign.jpg" alt="Hexcrawl: Campaign Style Guidebook" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/10k"><img src="/img/covers/10k-books.jpg" alt="I Just Sold 10K Books" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/westmarches"><img src="/img/covers/wm-guidebook.jpg" alt="West Marches Campaign Playstyle Guidebook" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/westmarches"><img src="/img/covers/wm-gm-workbook.jpg" alt="West Marches GM Workbook" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/westmarches"><img src="/img/covers/wm-player-journal.jpg" alt="West Marches Player Journal" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/westmarches"><img src="/img/covers/wm-party-ledger.jpg" alt="West Marches Party Ledger" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/grunder"><img src="/img/covers/grunder.jpg" alt="Gr&uuml;nder" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/books"><img src="/img/covers/roll-for-innovation.jpg" alt="Roll for Innovation" loading="lazy"></a>
+  <a tabindex="-1" aria-hidden="true" href="/silverheart"><img src="/img/covers/solvhjerte.jpg" alt="S&oslash;lvhjerte" loading="lazy"></a>
+  </div></div></div></div>
 </div>
 <!-- PROOF BAR -->
 <div class="proofbar"><div class="in">
