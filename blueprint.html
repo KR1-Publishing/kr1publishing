@@ -230,6 +230,7 @@
 </style>
 <style>
   nav a.on{color:var(--gold);opacity:1}
+  .bpcta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}
   .phero{background:var(--paper);text-align:center;padding:70px 0 0}
   .phero h1{font-size:clamp(33px,4.8vw,56px);line-height:1.08;letter-spacing:-.5px}
   .phero p.sub{font-size:clamp(17px,2.1vw,21px);max-width:680px;margin:20px auto 0;color:#3a352c}
@@ -276,7 +277,33 @@
   .logos img{max-width:100%;max-height:54px;object-fit:contain;display:block;margin:0 auto;filter:grayscale(1);opacity:.8}
   @media(max-width:760px){.logos{grid-template-columns:repeat(3,1fr);gap:22px}}
   footer a{display:inline-block;margin:4px 10px}
-  @media(max-width:760px){nav .in{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:0}nav .btn.sm{display:none}nav ul{display:flex;order:3;width:100%;flex-wrap:wrap;gap:4px 16px;padding:8px 0 12px;font-size:14.5px}nav ul li{margin:0}}
+  @media(max-width:760px){
+    nav .in{flex-wrap:wrap;height:auto;padding-top:8px;row-gap:0}
+    nav .btn.sm{display:none}
+    nav ul{display:flex;order:3;width:100%;flex-wrap:nowrap;justify-content:space-between;gap:0;padding:4px 0 10px;font-size:min(3.35vw,14px);white-space:nowrap}
+    nav ul li{margin:0}
+    section{padding:36px 0}
+    .phead{padding:20px 0 22px;text-align:left}
+    .phead .kicker,.phero .kicker{display:none}
+    .phead h1{font-size:27px;line-height:1.1}
+    .phead p{font-size:15.5px;line-height:1.5;margin:8px 0 0}
+    .phero{padding:20px 0 0;text-align:left}
+    .phero h1{font-size:27px;line-height:1.1}
+    .phero p.sub{font-size:15.5px;line-height:1.5;margin:8px 0 0}
+    .proofbar{margin-top:22px}
+    .rv-head .score{font-size:34px;margin-top:8px}
+    .rv-head .stars{font-size:22px}
+    .people,.press,.tiles,.vids,.quotes{margin-top:18px}
+    section .center h2{font-size:23px}
+    #blueprint{padding-top:20px}
+    #blueprint .split{display:flex;flex-direction:column;gap:0}
+    #blueprint .bpshot{order:2;margin-top:24px}
+    #blueprint h1{font-size:27px !important;margin-bottom:8px !important}
+    #blueprint .kicker{margin-bottom:6px}
+    #blueprint p.lead{font-size:15.5px;line-height:1.5}
+    .bpcta{flex-direction:column}
+    .bpcta .btn{width:100%;text-align:center}
+  }
 </style>
 </head>
 <body>
@@ -304,6 +331,7 @@
       <div class="kicker" style="color:var(--gold)">Coming Q2 2027</div>
       <h1 style="font-size:clamp(30px,4.2vw,48px);line-height:1.1;color:var(--gold);margin-bottom:14px">The DTRPG Bestseller Blueprint</h1>
       <p class="lead">The checklist fits on one page because it has to. The Blueprint is the book behind it. Every phase explained in full, every decision I got wrong the first time, and the numbers that made me change my mind.</p>
+      <p class="bpcta"><a class="btn" href="/quiz">Take the assessment</a><a class="btn ghost" style="border-color:var(--gold);color:var(--gold)" href="#signup">Get the free tools</a></p>
       <p>The free tools show you what to do. The Blueprint shows you what it did to my numbers: what converted, what a reader is worth over time, which launches failed and why I changed my mind. That is the part no worksheet can carry, and the part I could never find when I needed it. The full system will be released in Q2 2027.</p>
       <p>It is not the only thing on the way either. There are tools, templates and a few projects I am not ready to name yet, all built to help you further along the same road. The waiting list hears about every one of them first.</p>
       <p class="pq"><b style="color:var(--gold)">What would this be worth to you?</b><br>
