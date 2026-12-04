@@ -258,13 +258,21 @@
   .nl .btn{padding:14px 28px;font-size:15.5px;white-space:nowrap}
   .nl .fine{color:#a89d89;text-align:center}
   @media(max-width:520px){.nl .row{flex-direction:column}.nl .btn{width:100%}}
-  .people{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
-  @media(max-width:760px){.people{grid-template-columns:1fr}}
-  .person{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .people{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:30px}
+  @media(max-width:860px){.people{grid-template-columns:1fr}}
+  .person{display:grid;grid-template-columns:92px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  @media(max-width:480px){.person{grid-template-columns:1fr}}
+  .person .ph{width:92px;height:104px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,var(--gold) 0%,var(--gold-dark) 100%);display:flex;align-items:center;justify-content:center}
+  .person .ph span{font-family:system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:1px;color:#1e1c18;opacity:.75}
   .person .pk{font-family:system-ui,sans-serif;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold-dark);font-weight:700}
-  .person h3{font-size:21px;margin:4px 0 6px}
-  .person p{font-size:15.5px;color:var(--muted)}
-  .person a{color:var(--gold-dark);font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;text-decoration:none}
+  .person h3{font-size:22px;margin:4px 0 8px}
+  .person p.pt{font-size:15.5px;color:#3a352c;line-height:1.55}
+  .person p.pt a{color:var(--gold-dark);text-decoration:underline;text-decoration-color:var(--gold-soft);text-underline-offset:2px}
+  .person p.pl{margin-top:10px}
+  .person p.pl a{color:var(--gold-dark);font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;text-decoration:none}
+  .person .back{margin-top:16px;border:1.5px dashed var(--line);border-radius:10px;padding:12px 14px;background:rgba(232,201,111,.07)}
+  .person .back .bk{font-family:system-ui,sans-serif;font-size:12.5px;font-weight:700;color:var(--gold-dark)}
+  .person .back p{font-size:14.5px;color:var(--muted);font-style:italic;margin-top:4px}
   .logos{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 34px;align-items:center;margin-top:34px}
   .logos img{max-width:100%;max-height:54px;object-fit:contain;display:block;margin:0 auto;filter:grayscale(1);opacity:.8}
   @media(max-width:760px){.logos{grid-template-columns:repeat(3,1fr);gap:22px}}
@@ -295,15 +303,116 @@
     <div class="center"><div class="kicker">Authors, artists and studios</div>
     <h2 style="font-size:clamp(23px,3vw,32px)">Who made what</h2></div>
     <div class="people">
-      <div class="person"><div class="pk">Author &middot; Hexcrawl</div><h3>Matthijs Holter</h3><p>One of the OGs of Norwegian roleplaying. A creative pioneer who keeps challenging how games are made and played. He leads Spillskaperlaget, which helps new designers find their feet in Norway. Matthijs wrote all five books in the Hexcrawl series.</p><p style="margin-top:12px"><a href="/hexcrawl">See Hexcrawl &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://hyperfictive.com/" target="_blank" rel="noopener">hyperfictive.com</a></p></div>
-      <div class="person"><div class="pk">Author and layout &middot; Seidmann Games</div><h3>Michael Sollien</h3><p>A seasoned veteran of the Norwegian scene and a force that brings people together. He hosts Vertshuset, the Norwegian roleplaying podcast that has meant a lot to me. Michael wrote the Sandbox Playstyle Toolkit and does the layout on the Hexcrawl series.</p><p style="margin-top:12px"><a href="/sandbox">See Sandbox Toolkit &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://www.seidmanngames.com/" target="_blank" rel="noopener">seidmanngames.com</a></p></div>
-      <div class="person"><div class="pk">Illustrator &middot; Seidmann Games</div><h3>Nicolai Str&oslash;m</h3><p>A wonderful guy and a fantastic illustrator, with a gift for rhyme on top. Nicolai painted the Hexcrawl covers and the art for the Sandbox Playstyle Toolkit, and was a long-time voice on Vertshuset.</p><p style="margin-top:12px"><a href="/hexcrawl">See the covers &rarr;</a></p></div>
-      <div class="person"><div class="pk">Marketing &middot; Seidmann Games</div><h3>Simen Strandberg Andresen</h3><p>A skilled marketer and a breath of fresh air in Norwegian roleplaying. Simen took over the baton from Nicolai on Vertshuset and helps keep Norway&#39;s best roleplaying podcast going.</p></div>
-      <div class="person"><div class="pk">Author &middot; Gr&uuml;nder</div><h3>Petter Fornes</h3><p>Petter is extremely good at making a lot out of a little. I am a big fan of how he works and what he delivers, and Gr&uuml;nder is the proof. He is also the friendliest man from Tr&oslash;ndelag you will meet.</p><p style="margin-top:12px"><a href="/grunder">See Gr&uuml;nder &rarr;</a></p></div>
-      <div class="person"><div class="pk">Author &middot; Game Forlag</div><h3>Hans Olav Ekornr&oslash;d</h3><p>The author of Tale. A skilled designer with a reflective, wondering style that I like a lot, and very good company. Travelling with him to Essen was a pleasure.</p><p style="margin-top:12px"><a href="/tale">See Tale &rarr;</a></p></div>
-      <div class="person"><div class="pk">Publisher &middot; Game Forlag</div><h3>Thomas Fredriksen</h3><p>Thomas runs Game Forlag. He gave me my first contract, for Kvad, and started the snowball that has become so much more. I am very grateful for that.</p><p style="margin-top:12px"><a href="https://www.drivethrurpg.com/en/publisher/14152/game-forlag?affiliate_id=927841&src=web_partners" target="_blank" rel="noopener">Game Forlag on DriveThruRPG</a></p></div>
-      <div class="person"><div class="pk">Author &middot; De D&oslash;des Bok</div><h3>Henrik Grimshei</h3><p>Author of De D&oslash;des Bok, the Norwegian gothic fantasy game on its way to BackerKit.</p><p style="margin-top:12px"><a href="/ddb">See De D&oslash;des Bok &rarr;</a></p></div>
-      <div class="person"><div class="pk">Art and maps &middot; Ashborn</div><h3>Joe Porkio</h3><p>Draws the art and maps for Ashborn, ink on paper.</p><p style="margin-top:12px"><a href="/ashborn">See Ashborn &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://instagram.com/joeporkio" target="_blank" rel="noopener">Instagram</a></p></div>
+      <article class="person">
+        <div class="ph"><span>MH</span></div>
+        <div class="pcopy">
+          <div class="pk">Author &middot; Hexcrawl</div>
+          <h3>Matthijs Holter</h3>
+          <p class="pt">One of the OGs of Norwegian roleplaying, and one of the most creative people I know. Matthijs is a pioneer who keeps challenging how games are made and played. He leads <a href="https://www.spillskaperlaget.no/" target="_blank" rel="noopener">Spillskaperlaget</a>, which helps new designers find their feet in Norway. He wrote all five books in the <a href="/hexcrawl">Hexcrawl series</a>.</p>
+          <p class="pl"><a href="https://hyperfictive.com/" target="_blank" rel="noopener">hyperfictive.com</a> &nbsp;&middot;&nbsp; <a href="https://matthijs-holter.itch.io" target="_blank" rel="noopener">itch.io</a></p>
+          <div class="back"><div class="bk">Matthijs on KR1</div><p>Words from Matthijs coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>MS</span></div>
+        <div class="pcopy">
+          <div class="pk">Author and layout &middot; Seidmann Games</div>
+          <h3>Michael Sollien</h3>
+          <p class="pt">A seasoned veteran of the Norwegian scene and a force that brings people together. Michael hosts <a href="https://vertshuset.podbean.com/" target="_blank" rel="noopener">Vertshuset</a>, the Norwegian roleplaying podcast that has meant a lot to me. He wrote the <a href="/sandbox">Sandbox Playstyle Toolkit</a>, does the layout on the <a href="/hexcrawl">Hexcrawl series</a> and is part of <a href="https://www.seidmanngames.com/" target="_blank" rel="noopener">Seidmann Games</a>.</p>
+          <p class="pl"><a href="https://vertshuset.podbean.com/" target="_blank" rel="noopener">Vertshuset</a> &nbsp;&middot;&nbsp; <a href="https://www.seidmanngames.com/" target="_blank" rel="noopener">seidmanngames.com</a></p>
+          <div class="back"><div class="bk">Michael on KR1</div><p>Words from Michael coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>NS</span></div>
+        <div class="pcopy">
+          <div class="pk">Illustrator &middot; Seidmann Games</div>
+          <h3>Nicolai Str&oslash;m</h3>
+          <p class="pt">A wonderful guy and a fantastic illustrator, with a gift for rhyme on top. Nicolai painted the covers for the <a href="/hexcrawl">Hexcrawl series</a> and the art for the <a href="/sandbox">Sandbox Playstyle Toolkit</a>. He is part of <a href="https://www.seidmanngames.com/" target="_blank" rel="noopener">Seidmann Games</a> and was for years one of the voices of <a href="https://vertshuset.podbean.com/" target="_blank" rel="noopener">Vertshuset</a>.</p>
+          <p class="pl"><a href="https://www.seidmanngames.com/" target="_blank" rel="noopener">seidmanngames.com</a></p>
+          <div class="back"><div class="bk">Nicolai on KR1</div><p>Words from Nicolai coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>SA</span></div>
+        <div class="pcopy">
+          <div class="pk">Marketing &middot; Seidmann Games</div>
+          <h3>Simen Strandberg Andresen</h3>
+          <p class="pt">A skilled marketer and a breath of fresh air in Norwegian roleplaying. Simen is part of <a href="https://www.seidmanngames.com/" target="_blank" rel="noopener">Seidmann Games</a> and took over the baton from Nicolai on <a href="https://vertshuset.podbean.com/" target="_blank" rel="noopener">Vertshuset</a>. He helps keep Norway&#39;s best roleplaying podcast going, and the whole scene is better for it.</p>
+          <p class="pl"><a href="https://vertshuset.podbean.com/" target="_blank" rel="noopener">Vertshuset</a></p>
+          <div class="back"><div class="bk">Simen on KR1</div><p>Words from Simen coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>PF</span></div>
+        <div class="pcopy">
+          <div class="pk">Author &middot; Gr&uuml;nder</div>
+          <h3>Petter Fornes</h3>
+          <p class="pt">Petter is extremely good at making a lot out of a little. I am a big fan of how he works and what he delivers, and <a href="/grunder">Gr&uuml;nder</a> is the proof. He is also the friendliest man from Tr&oslash;ndelag you will ever meet.</p>
+          <p class="pl"><a href="https://www.drivethrurpg.com/en/product/555680?affiliate_id=927841&src=web_partners" target="_blank" rel="noopener">Gr&uuml;nder on DriveThruRPG</a></p>
+          <div class="back"><div class="bk">Petter on KR1</div><p>Words from Petter coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>HE</span></div>
+        <div class="pcopy">
+          <div class="pk">Author &middot; Game Forlag</div>
+          <h3>Hans Olav Ekornr&oslash;d</h3>
+          <p class="pt">Hans Olav wrote <a href="/tale">Tale</a> and is part of <a href="https://www.drivethrurpg.com/en/publisher/14152/game-forlag?affiliate_id=927841&src=web_partners" target="_blank" rel="noopener">Game Forlag</a>. He is a skilled designer with a reflective, wondering style that I like a lot. He is also very good company, and travelling with him to Essen was a pleasure.</p>
+          <p class="pl"><a href="/tale">Tale</a></p>
+          <div class="back"><div class="bk">Hans on KR1</div><p>Words from Hans coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>TF</span></div>
+        <div class="pcopy">
+          <div class="pk">Publisher &middot; Game Forlag</div>
+          <h3>Thomas Fredriksen</h3>
+          <p class="pt">Thomas runs <a href="https://www.drivethrurpg.com/en/publisher/14152/game-forlag?affiliate_id=927841&src=web_partners" target="_blank" rel="noopener">Game Forlag</a>. He gave me my first contract, for <a href="https://www.backerkit.com/c/projects/game-forlag/kvad-english" target="_blank" rel="noopener">Kvad</a>, and started the snowball that has become so much more. I am very grateful for that, and for everything we have built together since.</p>
+          <p class="pl"><a href="https://www.drivethrurpg.com/en/publisher/14152/game-forlag?affiliate_id=927841&src=web_partners" target="_blank" rel="noopener">Game Forlag on DriveThruRPG</a></p>
+          <div class="back"><div class="bk">Thomas on KR1</div><p>Words from Thomas coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>HG</span></div>
+        <div class="pcopy">
+          <div class="pk">Author &middot; De D&oslash;des Bok</div>
+          <h3>Henrik Grimshei</h3>
+          <p class="pt">Henrik is the author of <a href="/ddb">De D&oslash;des Bok</a>, a Norwegian gothic fantasy game on its way to BackerKit. He has a rare feel for atmosphere and folklore. It has been a joy to help bring his game to the table.</p>
+          <p class="pl"><a href="/ddb">De D&oslash;des Bok</a></p>
+          <div class="back"><div class="bk">Henrik on KR1</div><p>Words from Henrik coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>JP</span></div>
+        <div class="pcopy">
+          <div class="pk">Art and maps &middot; Ashborn</div>
+          <h3>Joe Porkio</h3>
+          <p class="pt">Joe draws the art and maps for <a href="/ashborn">Ashborn</a>, all ink on paper. His hand-drawn lines give the game both its warmth and its grit. Working with him has been easy from the very first sketch.</p>
+          <p class="pl"><a href="https://instagram.com/joeporkio" target="_blank" rel="noopener">Instagram</a></p>
+          <div class="back"><div class="bk">Joe on KR1</div><p>Words from Joe coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>GS</span></div>
+        <div class="pcopy">
+          <div class="pk">Illustrator &middot; Fangbound</div>
+          <h3>Guilherme Sommermeyer</h3>
+          <p class="pt">Gui is painting the world of Fangbound, our dragon fantasy RPG. He reached out with a pitch, and his first sketches had me hooked. Bright colors, dangerous dragons and a lot of heart. I can&#39;t wait to show more.</p>
+          
+          <div class="back"><div class="bk">Guilherme on KR1</div><p>Words from Guilherme coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>IP</span></div>
+        <div class="pcopy">
+          <div class="pk">Illustration &middot; West Marches</div>
+          <h3>Ink Potion Studios</h3>
+          <p class="pt">Ink Potion Studios drew a large share of the art in the <a href="/westmarches">West Marches books</a>. Their work gives the series its look, and readers notice it. A reliable studio that delivers every time.</p>
+          <p class="pl"><a href="https://www.patreon.com/c/inkpotionstudios" target="_blank" rel="noopener">Patreon</a></p>
+          <div class="back"><div class="bk">Ink Potion Studios on KR1</div><p>Words from Ink Potion Studios coming soon.</p></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -313,8 +422,26 @@
     <div class="center"><div class="kicker">Publishers</div>
     <h2 style="font-size:clamp(23px,3vw,32px)">The publishers we work with</h2></div>
     <div class="people">
-      <div class="person"><div class="pk">Publisher</div><h3>Seidmann Games</h3><p>Norwegian publisher of Dragepust, and later Deck of Limbs and the Shadowdark modules Shadow Delves. Michael, Nicolai and Simen all work there, and Seidmann co-publishes the Hexcrawl series and the Sandbox Playstyle Toolkit with KR1.</p><p style="margin-top:12px"><a href="https://www.seidmanngames.com/" target="_blank" rel="noopener">seidmanngames.com</a></p></div>
-      <div class="person"><div class="pk">Publisher</div><h3>Game Forlag</h3><p>The publisher behind Kvad, Tale and a long line of quiz books. Game Forlag and KR1 now sell Tale together on DriveThruRPG.</p><p style="margin-top:12px"><a href="/tale">See Tale &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://www.drivethrurpg.com/en/publisher/14152/game-forlag?affiliate_id=927841&src=web_partners" target="_blank" rel="noopener">Game Forlag on DriveThruRPG</a></p></div>
+      <article class="person">
+        <div class="ph"><span>SG</span></div>
+        <div class="pcopy">
+          <div class="pk">Publisher &middot; Spillforlaget</div>
+          <h3>Seidmann Games</h3>
+          <p class="pt">The Norwegian publisher of Dragepust, and later Deck of Limbs and the <a href="https://www.drivethrurpg.com/en/product/569032?affiliate_id=927841&src=web_partners" target="_blank" rel="noopener">Shadow Delves</a> modules for Shadowdark. Michael, Nicolai and Simen all work there, and Seidmann co-publishes the <a href="/hexcrawl">Hexcrawl series</a> and the <a href="/sandbox">Sandbox Playstyle Toolkit</a> with KR1.</p>
+          <p class="pl"><a href="https://www.seidmanngames.com/" target="_blank" rel="noopener">seidmanngames.com</a></p>
+          <div class="back"><div class="bk">Seidmann Games on KR1</div><p>Words from Seidmann Games coming soon.</p></div>
+        </div>
+      </article>
+      <article class="person">
+        <div class="ph"><span>GF</span></div>
+        <div class="pcopy">
+          <div class="pk">Publisher</div>
+          <h3>Game Forlag</h3>
+          <p class="pt">The publisher behind <a href="https://www.backerkit.com/c/projects/game-forlag/kvad-english" target="_blank" rel="noopener">Kvad</a>, <a href="/tale">Tale</a> and a long line of quiz books. Game Forlag gave me my start as a game designer, and today we sell Tale together on DriveThruRPG.</p>
+          <p class="pl"><a href="https://www.drivethrurpg.com/en/publisher/14152/game-forlag?affiliate_id=927841&src=web_partners" target="_blank" rel="noopener">Game Forlag on DriveThruRPG</a></p>
+          <div class="back"><div class="bk">Game Forlag on KR1</div><p>Words from Game Forlag coming soon.</p></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
