@@ -366,18 +366,26 @@
   @media(max-width:760px){.slogos{gap:16px 18px}.slogos span{flex-basis:96px;height:48px}}
   .stock .sl{margin-top:26px;font-family:system-ui,sans-serif;font-size:15px}
   .stock .sl a{color:var(--gold-dark);font-weight:700}
+  .h2x .ava,.h2x .hproof{display:none}
   @media(max-width:760px){
-    .h2x{padding-top:30px}
+    nav .in{padding-top:8px}
+    nav ul{padding:4px 0 10px !important;font-size:14px !important;gap:2px 14px !important}
+    .h2x{padding-top:18px;padding-bottom:22px !important}
     .h2x .mark{display:none}
-    .h2x h1{margin-top:0;font-size:31px;line-height:1.08;letter-spacing:-.5px}
-    .h2x p.sub{font-size:16.5px;margin-top:14px}
-    .h2x .ctas{flex-direction:column;gap:10px;margin-top:24px}
-    .h2x .ctas .btn{width:100%;text-align:center;font-size:15.5px;padding:14px 20px}
-    .h2x .copy{padding-bottom:28px !important}
+    .h2x .hrow{display:flex;align-items:center;gap:14px}
+    .h2x h1{margin-top:0;font-size:30px;line-height:1.08;letter-spacing:-.5px;flex:1}
+    .h2x .ava{display:block;width:76px;height:76px;border-radius:50%;background:url(/img/portrait.jpg) 70% 12%/165% auto no-repeat;filter:grayscale(1) contrast(1.05);border:2px solid var(--gold);flex:0 0 auto}
+    .h2x .hproof{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:14px;font-family:system-ui,sans-serif;font-size:13.5px;white-space:nowrap;color:#cfc6b5;text-decoration:none}
+    .h2x .hproof b{color:#f7f3ea}
+    .h2x .hproof .stars{font-size:14px;letter-spacing:1px;margin-right:1px}
+    .h2x .hproof i{width:4px;height:4px;border-radius:50%;background:var(--gold);margin:0 1px}
+    .h2x p.sub{font-size:15.5px;line-height:1.5;margin-top:12px}
+    .h2x .ctas{flex-direction:column;gap:9px;margin-top:18px}
+    .h2x .ctas .btn{width:100%;text-align:center;font-size:15.5px;padding:13px 20px}
+    .h2x .copy{padding-bottom:0 !important}
     .h2x .in{gap:0}
-    .h2x .me{max-width:none;margin:0}
-    .h2x{padding-bottom:36px !important}
-    .h2x .me img{height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:14px}
+    .h2x .me{display:none}
+    .strip{padding-top:22px !important}
     .ev{padding-top:30px !important}
     .ev .row{gap:22px 18px}
     .ev .fig{font-size:32px}
@@ -437,7 +445,8 @@
   <div class="in">
     <div class="copy">
       <div class="mark"><img src="/img/kr1-hex.png" alt="">KR1 Publishing, Norway</div>
-      <h1>Bestselling tabletop RPG publisher</h1>
+      <div class="hrow"><h1>Bestselling tabletop RPG publisher</h1><span class="ava" role="img" aria-label="Karl Otto Kristoffersen"></span></div>
+      <a class="hproof" href="/reviews"><span class="stars" style="--p:93.2%" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>4.66</b> on 133 ratings</span><i></i><span><b>17,000+</b> sold</span></a>
       <p class="sub">Roleplaying books for sandbox, hexcrawl and West Marches campaigns, made with a small group of writers and artists.</p>
       <div class="ctas">
         <a class="btn" href="/books">Browse the books</a>
