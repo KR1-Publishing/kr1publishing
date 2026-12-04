@@ -326,7 +326,7 @@
   nav .logo{font-size:16px}
   @media(max-width:760px){nav .logo img{height:36px}}
   .h2x{padding-bottom:0;overflow:visible !important}
-  .h2x .copy{padding-bottom:6px}
+  .h2x .copy{padding-bottom:64px}
   .hshelf{display:flex;justify-content:center;align-items:flex-end;gap:22px;max-width:1180px;margin:0 auto;padding:40px 24px 0;position:relative}
   .hshelf a{flex:0 0 auto;transition:transform .2s;position:relative;z-index:1}
   .hshelf a:hover{transform:translateY(-8px)}
@@ -335,7 +335,14 @@
   .ledge div{height:14px;border-radius:2px;background:linear-gradient(180deg,#3a322a 0%,#29231d 100%);border-top:1px solid rgba(232,201,111,.35);box-shadow:0 14px 22px rgba(0,0,0,.45)}
   @media(max-width:1100px){.hshelf{gap:14px}.hshelf img{height:140px}}
   @media(max-width:760px){.hshelf{gap:8px;padding:34px 14px 0}.hshelf img{height:96px}.hshelf a:nth-child(n+6){display:none}.ledge{padding:0 14px 44px}}
-  .ev{padding-top:54px !important}
+  .ev{padding-top:40px !important}
+  .strip{background:var(--paper);padding:46px 0 0}
+  .stripbox{display:flex;gap:8px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-x:auto;scrollbar-width:none;position:relative;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .stripbox::-webkit-scrollbar{display:none}
+  .stripbox a{flex:0 0 auto;display:block;transition:opacity .15s}
+  .stripbox a:hover{opacity:.85}
+  .stripbox img{display:block;height:150px;width:100px;object-fit:cover;border-radius:6px}
+  @media(max-width:760px){.strip{padding-top:30px}.stripbox img{height:120px;width:80px}}
   .box{background:linear-gradient(180deg,#fffdf8 0%,#f9f3e4 100%);box-shadow:0 1px 0 rgba(30,28,24,.04),0 12px 28px -18px rgba(30,28,24,.35);transition:transform .18s, box-shadow .18s}
   .box:hover{transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(30,28,24,.45)}
   .box{display:grid !important;grid-template-columns:34px 1fr;column-gap:12px;grid-template-rows:auto 1fr auto;align-items:start;padding:18px 20px 18px !important}
@@ -409,18 +416,26 @@
     </div>
     <figure class="me"><img src="/img/portrait.jpg" alt="Karl Otto Kristoffersen signing books"></figure>
   </div>
-  <div class="hshelf">
-    <a href="/westmarches"><img src="/img/series/wm-guidebook.webp" alt="West Marches Guidebook" loading="eager"></a>
-    <a href="/westmarches"><img src="/img/series/wm-gm-workbook.webp" alt="West Marches GM Workbook" loading="eager"></a>
-    <a href="/hexcrawl"><img src="/img/series/hexcrawl-campaign.webp" alt="Hexcrawl Campaign Style" loading="eager"></a>
-    <a href="/hexcrawl"><img src="/img/series/hexcrawl-thornwall.webp" alt="The Thornwall Frontier" loading="eager"></a>
-    <a href="/sandbox"><img src="/img/series/sandbox-city.webp" alt="Sandbox Playstyle Toolkit" loading="eager"></a>
-    <a href="/grunder"><img src="/img/series/grunder.webp" alt="Gr&uuml;nder" loading="eager"></a>
-    <a href="/hexcrawl"><img src="/img/series/hexcrawl-encounter.webp" alt="Hexcrawl Encounter Design" loading="eager"></a>
-    <a href="/westmarches"><img src="/img/series/wm-party-ledger.webp" alt="West Marches Party Ledger" loading="eager"></a>
-  </div>
-  <div class="ledge"><div></div></div>
 </header>
+
+<section class="strip"><div class="in"><div class="stripbox">
+  <a href="/hexcrawl"><img src="/img/covers/hexcrawl-players-field-guide.jpg" alt="Hexcrawl: The Player's Field Guide" loading="lazy"></a>
+  <a href="/westmarches"><img src="/img/covers/wm-solo-companion.jpg" alt="West Marches Solo Companion" loading="lazy"></a>
+  <a href="/sandbox"><img src="/img/covers/sandbox-wilderness.jpg" alt="Sandbox Playstyle Toolkit: The Wilderness" loading="lazy"></a>
+  <a href="/hexcrawl"><img src="/img/covers/hexcrawl-worldbuilding.jpg" alt="Hexcrawl: Worldbuilding Design Guidebook" loading="lazy"></a>
+  <a href="/hexcrawl"><img src="/img/covers/thornwall.jpg" alt="The Thornwall Frontier" loading="lazy"></a>
+  <a href="/sandbox"><img src="/img/covers/sandbox-city.jpg" alt="Sandbox Playstyle Toolkit: The City" loading="lazy"></a>
+  <a href="/hexcrawl"><img src="/img/covers/hexcrawl-encounter.jpg" alt="Hexcrawl: Encounter Design Guidebook" loading="lazy"></a>
+  <a href="/hexcrawl"><img src="/img/covers/hexcrawl-campaign.jpg" alt="Hexcrawl: Campaign Style Guidebook" loading="lazy"></a>
+  <a href="/10k"><img src="/img/covers/10k-books.jpg" alt="I Just Sold 10K Books" loading="lazy"></a>
+  <a href="/westmarches"><img src="/img/covers/wm-guidebook.jpg" alt="West Marches Campaign Playstyle Guidebook" loading="lazy"></a>
+  <a href="/westmarches"><img src="/img/covers/wm-gm-workbook.jpg" alt="West Marches GM Workbook" loading="lazy"></a>
+  <a href="/westmarches"><img src="/img/covers/wm-player-journal.jpg" alt="West Marches Player Journal" loading="lazy"></a>
+  <a href="/westmarches"><img src="/img/covers/wm-party-ledger.jpg" alt="West Marches Party Ledger" loading="lazy"></a>
+  <a href="/grunder"><img src="/img/covers/grunder.jpg" alt="Gr&uuml;nder" loading="lazy"></a>
+  <a href="/books"><img src="/img/covers/roll-for-innovation.jpg" alt="Roll for Innovation" loading="lazy"></a>
+  <a href="/silverheart"><img src="/img/covers/solvhjerte.jpg" alt="S&oslash;lvhjerte" loading="lazy"></a>
+</div></div></section>
 
 <section class="ev">
   <div class="in">
