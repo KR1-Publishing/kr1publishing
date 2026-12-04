@@ -272,32 +272,45 @@
   @media(max-width:760px){nav .in{flex-wrap:wrap;height:auto;padding-top:9px;row-gap:0}nav ul{display:flex;order:3;width:100%;overflow-x:auto;gap:22px;padding:10px 0 12px;white-space:nowrap;font-size:14px;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}}
 </style>
 <style>
-  .home{background:var(--dark);color:#e6ded0;padding:64px 0 60px}
-  .home .in{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}
-  @media(max-width:860px){.home .in{grid-template-columns:1fr;gap:30px}.home .me{max-width:340px;margin:0 auto}}
-  .home .mark{display:flex;align-items:center;gap:14px;font-family:system-ui,sans-serif;font-weight:800;letter-spacing:4px;font-size:15px;color:var(--gold)}
-  .home .mark img{width:54px;height:auto}
-  .home h1{font-size:clamp(34px,5vw,60px);line-height:1.05;color:#f4efe4;margin-top:22px;letter-spacing:-.5px}
-  .home p.sub{font-size:clamp(17px,2vw,20px);color:#cfc6b5;margin-top:18px;max-width:560px}
-  .home .me img{width:100%;border-radius:16px;display:block;box-shadow:0 24px 50px rgba(0,0,0,.45)}
-  .home .me figcaption{font-family:system-ui,sans-serif;font-size:13px;color:#a89d89;margin-top:10px;text-align:center}
-  .doors{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:10px}
-  @media(max-width:760px){.doors{grid-template-columns:1fr}}
-  .door{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .18s,box-shadow .18s}
-  .door:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,28,24,.18)}
-  .door .pic{height:230px;background:#1e1a16 center/cover no-repeat;display:block}
-  .door .pic.contain{background-size:contain;background-color:#ffffff;background-origin:content-box;padding:26px}
-  .door .txt{padding:22px 26px 24px}
-  .door .pk{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold-dark);font-weight:700}
-  .door h2{font-size:clamp(24px,2.8vw,30px);margin:6px 0 8px;color:var(--ink)}
-  .door p{font-size:16px;color:var(--muted)}
-  .door .go{display:inline-block;margin-top:14px;font-family:system-ui,sans-serif;font-size:14.5px;font-weight:800;color:var(--gold-dark)}
-  .press{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
-  @media(max-width:760px){.press{grid-template-columns:1fr}}
-  .press a,.press div.item{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-  .press .pk{font-family:system-ui,sans-serif;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold-dark);font-weight:700}
-  .press h3{font-size:19px;margin:4px 0 6px;color:var(--ink)}
-  .press p{font-size:15px;color:var(--muted)}
+  .h2x{background:var(--dark);color:#e6ded0;padding:72px 0 0;overflow:hidden}
+  .h2x .in{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:end}
+  @media(max-width:860px){.h2x .in{grid-template-columns:1fr;gap:34px}}
+  .h2x .copy{padding-bottom:70px}
+  .h2x .mark{display:flex;align-items:center;gap:12px;color:var(--gold-soft);font-family:system-ui,sans-serif;font-size:15px;font-weight:600}
+  .h2x .mark img{width:42px;height:auto}
+  .h2x h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-1.5px;color:#f7f3ea;margin-top:26px}
+  .h2x h1 .num{display:block;color:var(--gold);font-size:1.18em;letter-spacing:-2px}
+  .h2x p.sub{font-size:clamp(17px,2vw,20px);color:#cfc6b5;margin-top:22px;max-width:540px;line-height:1.55}
+  .h2x .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .h2x .ctas .btn{font-size:16.5px;padding:16px 28px}
+  .h2x .ctas .alt{background:transparent;color:#f7f3ea;border:2px solid rgba(232,201,111,.55)}
+  .h2x .ctas .alt:hover{border-color:var(--gold);color:var(--gold)}
+  .h2x .me{align-self:end}
+  .h2x .me img{width:100%;display:block;border-radius:18px 18px 0 0;filter:grayscale(1) contrast(1.05)}
+  @media(max-width:860px){.h2x .copy{padding-bottom:0}.h2x .me{max-width:360px;margin:0 auto}}
+  .ev{background:var(--paper);padding:54px 0 20px}
+  .ev .row{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  @media(max-width:860px){.ev .row{grid-template-columns:repeat(2,1fr)}}
+  .ev .fig{font-size:clamp(34px,4vw,46px);line-height:1;color:var(--ink);font-weight:700;letter-spacing:-1px}
+  .ev .lab{font-family:system-ui,sans-serif;font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+  .ev .lab a{color:var(--gold-dark)}
+  .medals{display:flex;flex-wrap:wrap;gap:26px 34px;align-items:center;margin-top:42px;padding-top:34px;border-top:1px solid var(--line)}
+  .medals .m{display:flex;align-items:center;gap:12px}
+  @media(max-width:600px){.medals{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}.medals img{width:38px}}
+  .medals img{width:46px;height:auto}
+  .medals b{display:block;font-size:16px;color:var(--ink)}
+  .medals span{display:block;font-family:system-ui,sans-serif;font-size:13.5px;color:var(--muted)}
+  .press-line{margin-top:30px;font-family:system-ui,sans-serif;font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline}
+  .press-line a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold-soft)}
+  .routes{padding:30px 0 70px}
+  .route{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+  .route:first-child{border-top:1px solid var(--line)}
+  .route h2{font-size:clamp(28px,3.6vw,42px);line-height:1.05;color:var(--ink);letter-spacing:-.5px}
+  .route p{font-size:17px;color:var(--muted);margin-top:8px;max-width:620px}
+  .route .btn{white-space:nowrap;font-size:16px;padding:15px 26px}
+  .route:hover h2{color:var(--gold-dark)}
+  @media(max-width:700px){.route{grid-template-columns:1fr;gap:16px}.route .btn{justify-self:start}}
+  .btn:focus-visible,.route:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -309,49 +322,57 @@
     <li><a href="/business">Business</a></li>
     <li><a href="/partners">Partners</a></li>
   </ul>
-  <a class="btn sm" href="/books">See the books</a>
+  <a class="btn sm" href="/books">Browse the books</a>
 </div></nav>
 
-<header class="home">
+<header class="h2x">
   <div class="in">
-    <div>
-      <div class="mark"><img src="/img/kr1-hex.png" alt="">KR1 PUBLISHING</div>
-      <h1>Roleplaying books built for the table</h1>
-      <p class="sub">An independent publisher from Kongsberg, Norway. Practical books for sandbox, hexcrawl and West Marches campaigns, a few games of our own, and the method that sold them.</p>
-      <div class="cta-row" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px">
-        <a class="btn" href="/books">See the books</a>
-        <a class="btn ghost" href="/blueprint">The Bestseller Blueprint</a>
+    <div class="copy">
+      <div class="mark"><img src="/img/kr1-hex.png" alt="">KR1 Publishing, Kongsberg, Norway</div>
+      <h1><span class="num">17,000 books</span>sold from one desk in Norway</h1>
+      <p class="sub">Roleplaying books for sandbox, hexcrawl and West Marches campaigns, made with a small group of writers and artists. In 2025 only seven publishers on DriveThruRPG sold more.</p>
+      <div class="ctas">
+        <a class="btn" href="/books">Browse the books</a>
+        <a class="btn alt" href="/blueprint">Get the free publisher tools</a>
       </div>
     </div>
-    <figure class="me">
-      <img src="/img/portrait.jpg" alt="Karl Otto Kristoffersen signing books">
-      <figcaption>Karl Otto Kristoffersen, publisher</figcaption>
-    </figure>
+    <figure class="me"><img src="/img/portrait.jpg" alt="Karl Otto Kristoffersen signing books"></figure>
   </div>
 </header>
-<!-- PROOF BAR -->
-<div class="proofbar" style="margin-top:0"><div class="in">
-  <div><b>17,000+</b><span>books sold</span></div>
-  <div><b>9,700+</b><span>customers worldwide</span></div>
-  <div><b>4.66</b><span>from 133 ratings on DriveThruRPG</span></div>
-  <div><b>#8</b><span>DTRPG publisher 2025</span></div>
-</div></div>
 
-
-<section>
+<section class="ev">
   <div class="in">
-    <div class="doors">
-      <a class="door" href="/books"><span class="pic" style="background-image:url(/img/series/og-hexcrawl.jpg)"></span><span class="txt"><span class="pk">Books</span><h2>Out now and coming next</h2><p>The West Marches and Hexcrawl series, the Sandbox toolkits, Tale, Gr&uuml;nder and the games on their way to BackerKit.</p><span class="go">See the books &rarr;</span></span></a>
-      <a class="door" href="/blueprint"><span class="pic" style="background-image:url(/img/funnel-package.jpg)"></span><span class="txt"><span class="pk">For publishers</span><h2>The DTRPG Bestseller Blueprint</h2><p>From 69 books in five years to 17,000. Free tools today, the full method in 2027.</p><span class="go">See the Blueprint &rarr;</span></span></a>
-      <a class="door" href="/business"><span class="pic" style="background-image:url(/img/nl/202612/spielwiesn-2026.jpg);background-position:center 75%"></span><span class="txt"><span class="pk">Business</span><h2>Who is KR1</h2><p>The company, the person behind it, press coverage and how to get in touch.</p><span class="go">About KR1 &rarr;</span></span></a>
-      <a class="door" href="/partners"><span class="pic contain" style="background-image:url(/img/logos/logo-strip.png)"></span><span class="txt"><span class="pk">Partners</span><h2>The people we publish with</h2><p>The authors, artists and studios behind the books, and the shops that carry them.</p><span class="go">Meet the partners &rarr;</span></span></a>
+    <div class="row">
+      <div><div class="fig">#8</div><div class="lab">publisher on DriveThruRPG in 2025, one place behind Cubicle 7, says <a href="https://www.geeknative.com/219691/the-unofficial-best-selling-2025-releases-on-drivethrurpg/" target="_blank" rel="noopener">Geek Native</a></div></div>
+      <div><div class="fig">#1, #2, #3</div><div class="lab">Most Popular under $5 on DriveThruRPG, the week our three December books came out</div></div>
+      <div><div class="fig">9,700+</div><div class="lab">customers around the world on DriveThruRPG</div></div>
+      <div><div class="fig">4.66</div><div class="lab">average from 133 ratings on DriveThruRPG</div></div>
     </div>
+    <div class="medals">
+      <div class="m"><img src="/img/badges/mithral.png" alt="Mithral bestseller"><div><b>Mithral</b><span>West Marches Guidebook</span></div></div>
+      <div class="m"><img src="/img/badges/mithral.png" alt="Mithral bestseller"><div><b>Mithral</b><span>Hexcrawl Campaign Style</span></div></div>
+      <div class="m"><img src="/img/badges/platinum.png" alt="Platinum bestseller"><div><b>Platinum</b><span>Hexcrawl Encounter Design</span></div></div>
+      <div class="m"><img src="/img/badges/platinum.png" alt="Platinum bestseller"><div><b>Platinum</b><span>Hexcrawl Worldbuilding</span></div></div>
+    </div>
+    <div class="press-line">Written about by
+      <a href="https://www.geeknative.com/219691/the-unofficial-best-selling-2025-releases-on-drivethrurpg/" target="_blank" rel="noopener">Geek Native</a>
+      <a href="https://questingbeast.substack.com/p/the-tabletop-gaming-black-friday" target="_blank" rel="noopener">Questing Beast</a>
+      <a href="https://drdungeons.com/publishers/kr1-publishing/" target="_blank" rel="noopener">Dr. Dungeons</a>
+    </div>
+  </div>
+</section>
+
+<section class="routes">
+  <div class="in">
+    <a class="route" href="/books"><div><h2>The books</h2><p>West Marches, Hexcrawl, the Sandbox toolkits, Tale and Gr&uuml;nder, as PDF and in print.</p></div><span class="btn">Browse the books</span></a>
+    <a class="route" href="/blueprint"><div><h2>The Bestseller Blueprint</h2><p>For publishers. The checklist, scoring tool and quiz behind 17,000 sales are free today. The full Blueprint arrives in 2027.</p></div><span class="btn">Get the free tools</span></a>
+    <a class="route" href="/business"><div><h2>Who is KR1</h2><p>The company, the person behind it, press coverage, licensing and how to get in touch.</p></div><span class="btn">Read about KR1</span></a>
+    <a class="route" href="/partners"><div><h2>Partners</h2><p>The authors, artists and studios behind the books, and the shops in nine countries that carry them.</p></div><span class="btn">Meet the partners</span></a>
   </div>
 </section>
 
 <section class="dark center" id="news">
   <div class="in">
-    <div class="kicker" style="color:var(--gold)">Newsletter</div>
     <h2>Hear about new books first</h2>
     <p class="lead narrow">An email when a new book is out, and now and then a look behind the scenes.</p>
     <form class="nl" action="https://kr1publishing.us13.list-manage.com/subscribe/post?u=9b8e99b826134f12e16a15a13&amp;id=1eeadea463&amp;f_id=007c7de9f0" method="post" target="_blank">
@@ -380,7 +401,6 @@
   </div>
 </footer>
 <script>
-/* Old links pointed at sections that used to live on the front page. Send them to the page that has them now. */
 (function(){
   var m = {'#books':'/books','#projects':'/books#projects','#signup':'/blueprint#signup','#tools':'/blueprint#tools','#faq':'/blueprint#faq','#problem':'/blueprint','#blueprint':'/blueprint','#story':'/business'};
   if (m[location.hash]) location.replace(m[location.hash]);
