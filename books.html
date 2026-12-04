@@ -278,6 +278,29 @@
   footer a{display:inline-block;margin:4px 10px}
   @media(max-width:760px){nav .in{flex-wrap:wrap;height:auto;padding-top:9px;row-gap:0}nav ul{display:flex;order:3;width:100%;overflow-x:auto;gap:22px;padding:10px 0 12px;white-space:nowrap;font-size:14px;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}}
 </style>
+<style>
+  .stars{display:inline-block;font-size:20px;letter-spacing:3px;line-height:1;background:linear-gradient(90deg,var(--gold) var(--p,100%),#d8cfbd var(--p,100%));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rv-head .stars{font-size:30px}
+  .rv-head .score{font-size:clamp(40px,5vw,58px);color:#f7f3ea;font-weight:700;line-height:1;margin-top:14px}
+  .rv-head .score small{font-size:.4em;color:#cfc6b5;font-weight:400;font-family:system-ui,sans-serif}
+  .vids{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+  @media(max-width:760px){.vids{grid-template-columns:1fr}}
+  .vid{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s}
+  .vid:hover{transform:translateY(-3px)}
+  .vid .th{position:relative;aspect-ratio:16/9;background:#1e1c18 center/cover no-repeat}
+  .vid .th::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:46px;margin:-23px 0 0 -32px;border-radius:12px;background:rgba(30,28,24,.82)}
+  .vid .th::before{content:"";position:absolute;left:50%;top:50%;margin:-10px 0 0 -6px;border-left:18px solid var(--gold);border-top:10px solid transparent;border-bottom:10px solid transparent;z-index:1}
+  .vid .vt{padding:16px 20px 18px}
+  .vid .vt b{display:block;font-size:18px;color:var(--ink);line-height:1.3}
+  .vid .vt span{display:block;font-family:system-ui,sans-serif;font-size:13.5px;color:var(--muted);margin-top:6px}
+  .quotes{columns:3 300px;column-gap:20px;margin-top:30px}
+  .q{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 20px}
+  .q .stars{font-size:17px}
+  .q p{font-size:16.5px;line-height:1.55;color:#2c2822;margin-top:10px}
+  .q .who{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin-top:12px}
+  .q .who a{color:var(--gold-dark);font-weight:700;text-decoration:none}
+  .ev .stars{font-size:17px;margin-top:8px}
+</style>
 </head>
 <body>
 <nav><div class="in">
@@ -335,6 +358,19 @@
   </div>
 </section>
 
+
+<section class="band">
+  <div class="in">
+    <div class="center"><div class="kicker">4.66 from 133 ratings on DriveThruRPG</div>
+    <h2 style="font-size:clamp(23px,3vw,32px)">What readers say</h2></div>
+    <div class="quotes">
+      <figure class="q"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>&ldquo;I never really understood the appeal of hex crawls until this book.&rdquo;</p><div class="who">Alton on <a href="https://www.drivethrurpg.com/en/product/562366?affiliate_id=927841&src=web_books" target="_blank" rel="noopener">Hexcrawl: Campaign Style</a></div></figure>
+      <figure class="q"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>&ldquo;Within the first 10 pages, his presentation of the history and application of the concept erased any confusion I had.&rdquo;</p><div class="who">Frank on <a href="https://www.drivethrurpg.com/en/product/522853?affiliate_id=927841&src=web_books" target="_blank" rel="noopener">West Marches Guidebook</a></div></figure>
+      <figure class="q"><span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>&ldquo;Quite the best laid out rule book that I have ever seen.&rdquo;</p><div class="who">Jan on <a href="https://www.drivethrurpg.com/en/product/566553?affiliate_id=927841&src=web_books" target="_blank" rel="noopener">Hexcrawl: Encounter Design</a></div></figure>
+    </div>
+    <p class="center" style="margin-top:10px"><a class="btn ghost" style="border-color:var(--gold-dark);color:var(--gold-dark)" href="/reviews">Read more reviews</a></p>
+  </div>
+</section>
 <!-- PROJECTS -->
 <section class="band" id="projects">
   <div class="in">
