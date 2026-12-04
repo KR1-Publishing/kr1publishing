@@ -302,15 +302,17 @@
   .medals span{display:block;font-family:system-ui,sans-serif;font-size:13.5px;color:var(--muted)}
   .press-line{margin-top:30px;font-family:system-ui,sans-serif;font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline}
   .press-line a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold-soft)}
-  .routes{padding:30px 0 70px}
-  .route{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-  .route:first-child{border-top:1px solid var(--line)}
-  .route h2{font-size:clamp(28px,3.6vw,42px);line-height:1.05;color:var(--ink);letter-spacing:-.5px}
-  .route p{font-size:17px;color:var(--muted);margin-top:8px;max-width:620px}
-  .route .btn{white-space:nowrap;font-size:16px;padding:15px 26px}
-  .route:hover h2{color:var(--gold-dark)}
-  @media(max-width:700px){.route{grid-template-columns:1fr;gap:16px}.route .btn{justify-self:start}}
-  .btn:focus-visible,.route:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .routes{padding:44px 0 72px}
+  .boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:980px){.boxes{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.boxes{grid-template-columns:1fr}}
+  .box{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;padding:26px 22px 22px}
+  .box h2{font-size:clamp(23px,2.2vw,27px);line-height:1.1;color:var(--ink)}
+  .box p{font-size:15.5px;color:var(--muted);margin-top:10px;flex-grow:1}
+  .box .btn{margin-top:20px;align-self:flex-start;font-size:15px;padding:12px 20px}
+  .box:hover{border-top-color:var(--gold-dark)}
+  .box:hover h2{color:var(--gold-dark)}
+  .btn:focus-visible,.box:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -329,8 +331,8 @@
   <div class="in">
     <div class="copy">
       <div class="mark"><img src="/img/kr1-hex.png" alt="">KR1 Publishing, Kongsberg, Norway</div>
-      <h1><span class="num">17,000 books</span>sold from one desk in Norway</h1>
-      <p class="sub">Roleplaying books for sandbox, hexcrawl and West Marches campaigns, made with a small group of writers and artists. In 2025 only seven publishers on DriveThruRPG sold more.</p>
+      <h1>A bestselling tabletop RPG publisher from Norway</h1>
+      <p class="sub">Roleplaying books for sandbox, hexcrawl and West Marches campaigns, made in Kongsberg with a small group of writers and artists.</p>
       <div class="ctas">
         <a class="btn" href="/books">Browse the books</a>
         <a class="btn alt" href="/blueprint">Get the free publisher tools</a>
@@ -343,16 +345,10 @@
 <section class="ev">
   <div class="in">
     <div class="row">
+      <div><div class="fig">17,000+</div><div class="lab">books sold on DriveThruRPG</div></div>
       <div><div class="fig">#8</div><div class="lab">publisher on DriveThruRPG in 2025, one place behind Cubicle 7, says <a href="https://www.geeknative.com/219691/the-unofficial-best-selling-2025-releases-on-drivethrurpg/" target="_blank" rel="noopener">Geek Native</a></div></div>
-      <div><div class="fig">#1, #2, #3</div><div class="lab">Most Popular under $5 on DriveThruRPG, the week our three December books came out</div></div>
-      <div><div class="fig">9,700+</div><div class="lab">customers around the world on DriveThruRPG</div></div>
+      <div><div class="fig">9</div><div class="lab">countries with game shops that stock the books</div></div>
       <div><div class="fig">4.66</div><div class="lab">average from 133 ratings on DriveThruRPG</div></div>
-    </div>
-    <div class="medals">
-      <div class="m"><img src="/img/badges/mithral.png" alt="Mithral bestseller"><div><b>Mithral</b><span>West Marches Guidebook</span></div></div>
-      <div class="m"><img src="/img/badges/mithral.png" alt="Mithral bestseller"><div><b>Mithral</b><span>Hexcrawl Campaign Style</span></div></div>
-      <div class="m"><img src="/img/badges/platinum.png" alt="Platinum bestseller"><div><b>Platinum</b><span>Hexcrawl Encounter Design</span></div></div>
-      <div class="m"><img src="/img/badges/platinum.png" alt="Platinum bestseller"><div><b>Platinum</b><span>Hexcrawl Worldbuilding</span></div></div>
     </div>
     <div class="press-line">Written about by
       <a href="https://www.geeknative.com/219691/the-unofficial-best-selling-2025-releases-on-drivethrurpg/" target="_blank" rel="noopener">Geek Native</a>
@@ -364,10 +360,12 @@
 
 <section class="routes">
   <div class="in">
-    <a class="route" href="/books"><div><h2>The books</h2><p>West Marches, Hexcrawl, the Sandbox toolkits, Tale and Gr&uuml;nder, as PDF and in print.</p></div><span class="btn">Browse the books</span></a>
-    <a class="route" href="/blueprint"><div><h2>The Bestseller Blueprint</h2><p>For publishers. The checklist, scoring tool and quiz behind 17,000 sales are free today. The full Blueprint arrives in 2027.</p></div><span class="btn">Get the free tools</span></a>
-    <a class="route" href="/business"><div><h2>Who is KR1</h2><p>The company, the person behind it, press coverage, licensing and how to get in touch.</p></div><span class="btn">Read about KR1</span></a>
-    <a class="route" href="/partners"><div><h2>Partners</h2><p>The authors, artists and studios behind the books, and the shops in nine countries that carry them.</p></div><span class="btn">Meet the partners</span></a>
+    <div class="boxes">
+      <a class="box" href="/books"><h2>Books</h2><p>West Marches, Hexcrawl, the Sandbox toolkits, Tale and Gr&uuml;nder, as PDF and in print.</p><span class="btn">Browse the books</span></a>
+      <a class="box" href="/blueprint"><h2>Bestseller Blueprint</h2><p>For publishers. Free tools today, and the full Blueprint in 2027.</p><span class="btn">Get the free tools</span></a>
+      <a class="box" href="/business"><h2>Business</h2><p>The company, the person behind it, press, licensing and contact.</p><span class="btn">Read about KR1</span></a>
+      <a class="box" href="/partners"><h2>Partners</h2><p>The authors, artists, studios and shops behind the books.</p><span class="btn">Meet the partners</span></a>
+    </div>
   </div>
 </section>
 
