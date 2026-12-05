@@ -196,7 +196,7 @@ if (!R){
   const date = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const total = R.pct ? 4 : 3; let n = 0;
   const foot = () => '<div class="foot"><span>KR1 Publishing · Bestseller Score</span><span>'+(++n)+' / '+total+'</span></div>';
-  const rec = R.score>=70 ? 2 : (R.score>=50 ? 1 : 0);
+  const rec = R.score>=70 ? 2 : 0;   // the book is the first step for everyone until the score says Guild
   const plan = PLAN[R.weak];
   let h = '';
   h += '<section class="pg cover"><div class="kick">Your personal report</div><h1>Your Bestseller Score</h1>'
@@ -225,13 +225,13 @@ if (!R){
      + '<div class="ignore"><b>What to leave for later.</b> '+esc(plan.skip)+'</div>'
      + foot() + '</section>';
   const NX = [
-    ['/blueprint#tools','Free tools','The one page checklist, the Value Equation and the pricing sheet. Yours today.','Get the tools'],
-    ['/blueprint#signup','The Bestseller Blueprint','The book behind this report. Out in Q2 2027. The waiting list hears first.','Join the list'],
-    ['/guild','The Publisher\'s Guild','The accelerator, for publishers who want to move faster than the book alone.','Join the list']
+    ['https://www.drivethrurpg.com/en/product/575992?affiliate_id=927841&src=web_202612_report','I Just Sold 10K Books','The book with the method this report is built on. On DriveThruRPG today, and the full Bestseller Blueprint follows in Q2 2027.','Get the book'],
+    ['https://www.kr1publishing.com/blueprint#signup','The Printing Press','The step by step program that builds on the book. It opens after the Blueprint is out, and the waiting list hears first.','Join the list'],
+    ['https://www.kr1publishing.com/guild','The Publisher\'s Guild','The accelerator, for publishers who want to move faster than the book alone.','Join the list']
   ];
-  h += '<section class="pg"><div class="kick">Where to go from here</div><h2>Three ways to keep moving</h2>'
-     + '<p class="lead">Start where your score puts you. The others will still be there when you get to them.</p><div class="next">'
-     + NX.map((x,k)=>'<a class="nx'+(k===rec?' rec':'')+'" href="https://www.kr1publishing.com'+x[0]+'"><span class="hx"></span><span><b>'+esc(x[1])+'<span class="best">Your next step</span></b><span class="d">'+esc(x[2])+'</span></span><span class="go">'+x[3]+' &rarr;</span></a>').join('')
+  h += '<section class="pg"><div class="kick">Where to go from here</div><h2>Your next steps</h2>'
+     + '<p class="lead">Start with the book. Each step after it builds on the one before.</p><div class="next">'
+     + NX.map((x,k)=>'<a class="nx'+(k===rec?' rec':'')+'" href="'+x[0]+'"><span class="hx"></span><span><b>'+esc(x[1])+'<span class="best">Your next step</span></b><span class="d">'+esc(x[2])+'</span></span><span class="go">'+x[3]+' &rarr;</span></a>').join('')
      + '</div><p class="sig">This report is built on the method behind 17,000+ books sold on DriveThruRPG. Take the assessment again in a month and see what moved.<br><br>Karl Otto Kristoffersen<br>KR1 Publishing</p>'
      + foot() + '</section>';
   el.innerHTML = h;
