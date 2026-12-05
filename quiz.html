@@ -45,6 +45,7 @@ footer a{color:var(--bronze);text-decoration:none}
 .hidden{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style id="mobh">.mob{display:none}@media(max-width:760px){.dsk{display:none}.mob{display:inline}h1{font-size:27px !important}}</style>
 </head>
 <body>
 <div style="background:#191713;padding:0 20px">
@@ -59,7 +60,7 @@ footer a{color:var(--bronze);text-decoration:none}
 
   <!-- INTRO -->
   <div id="intro">
-    <h1>What's your DTRPG Bestseller Score?</h1>
+    <h1><span class="dsk">What's your DTRPG Bestseller Score?</span><span class="mob">What's your score?</span></h1>
     <p class="sub">Twelve questions, two minutes, no email needed. Find out which phase of the road to a bestseller you are actually in, and the one step that moves you forward.</p>
     <div class="card">
       <button class="primary" id="startBtn">Start the diagnosis</button>
