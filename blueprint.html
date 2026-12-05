@@ -321,6 +321,53 @@
     .bpcta .btn{width:100%;text-align:center}
   }
 </style>
+<style>
+  .gh{background:var(--dark);color:#e6ded0;padding:64px 0 60px}
+  .gh .in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .gh .kicker{color:var(--gold)}
+  .gh h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.5px;color:var(--gold);margin:6px 0 14px}
+  .gh p.lead{font-size:clamp(17px,2vw,20px);color:#cfc6b5;max-width:520px;line-height:1.55}
+  .gform{margin-top:26px;max-width:480px}
+  .gform .row{display:flex;gap:10px}
+  .gform input[type=email]{flex:1;min-width:0;font-size:16px;padding:14px 14px;border:1px solid #4a4236;border-radius:8px;background:#211e19;color:#f7f3ea;font-family:system-ui,sans-serif}
+  .gform input[type=email]::placeholder{color:#8d8472}
+  .gform input[type=email]:focus{outline:none;border-color:var(--gold)}
+  .gform .btn{white-space:nowrap;padding:14px 24px;font-size:15.5px;border:0;cursor:pointer}
+  .gform .fine{font-family:system-ui,sans-serif;font-size:13px;color:#a89d89;margin-top:12px}
+  .ladder{list-style:none;margin:0;padding:0;position:relative}
+  .ladder::before{content:"";position:absolute;left:25px;top:30px;bottom:30px;width:2px;background:linear-gradient(180deg,#4a4236 0%,#4a4236 55%,var(--gold) 100%)}
+  .ladder li{position:relative;margin:0 0 14px}
+  .ladder li:last-child{margin:0}
+  .ladder a,.ladder .here{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;text-decoration:none;color:inherit;border:1px solid #37312a;border-radius:12px;padding:14px 18px 14px 0;background:#1e1b17;transition:border-color .15s}
+  .ladder a:hover{border-color:var(--gold-dark)}
+  .ladder .hx{width:52px;height:58px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .ladder .hx i{display:block;width:34px;height:38px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#4a4236}
+  .ladder .here{border-color:var(--gold);background:linear-gradient(180deg,#2a2419 0%,#211d16 100%)}
+  .ladder .here .hx i{background:linear-gradient(160deg,var(--gold) 0%,var(--gold-dark) 100%);width:42px;height:47px}
+  .ladder b{display:block;font-size:19px;color:#f7f3ea;line-height:1.2}
+  .ladder .here b{color:var(--gold)}
+  .ladder span.n{display:block;font-family:system-ui,sans-serif;font-size:13.5px;color:#a89d89;margin-top:3px}
+  .gnote{max-width:640px;margin:0 auto;text-align:center}
+  .gnote p{font-size:18px;color:#3a352c;margin-top:12px}
+  .gband{background:var(--dark);color:#e6ded0;padding:54px 0;text-align:center;border-top:1px solid #2c2721}
+  .gband .kicker{color:var(--gold)}
+  .gband h2{color:var(--gold);font-size:clamp(26px,3.4vw,36px)}
+  .gband p{color:#cfc6b5;max-width:560px;margin:12px auto 0;font-size:18px}
+  @media(max-width:860px){
+    .gh{padding:22px 0 34px}
+    .gh .in{grid-template-columns:1fr;gap:30px}
+    .gh .kicker{display:none}
+    .gh h1{font-size:29px;margin:0 0 8px}
+    .gh p.lead{font-size:15.5px;line-height:1.5}
+    .gform{margin-top:16px;max-width:none}
+    .gform .row{flex-direction:column}
+    .gform .btn{width:100%}
+    .ladder b{font-size:17px}
+    .gnote p{font-size:16.5px}
+    .gband{padding:40px 0}
+    .gband p{font-size:16.5px}
+  }
+</style>
 </head>
 <body>
 <nav><div class="in">
@@ -491,6 +538,15 @@
   </div>
 </section>
 
+
+<section class="gband" id="guild">
+  <div class="in">
+    <div class="kicker">The accelerator</div>
+    <h2>The Publisher's Guild</h2>
+    <p>For publishers who want to move faster than the book alone. The waiting list hears first.</p>
+    <p style="margin-top:22px"><a class="btn" href="/guild">Join the waiting list</a></p>
+  </div>
+</section>
 <!-- FAQ -->
 <section class="band" id="faq">
   <div class="in">
@@ -530,6 +586,7 @@
     <a href="/books">Books</a>
     <a href="/reviews">Reviews</a>
     <a href="/blueprint">Bestseller Blueprint</a>
+    <a href="/guild">The Publisher&#39;s Guild</a>
     <a href="/business">Business</a>
     <a href="/partners">Partners</a>
     <a href="/vendor">For retailers</a>
