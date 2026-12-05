@@ -324,7 +324,19 @@
     .person h3{clear:both;padding-top:10px;margin:0 0 6px;font-size:19px !important;white-space:nowrap}
     #blueprint{padding-top:20px}
     #blueprint .split{display:flex;flex-direction:column;gap:0}
-    #blueprint .bpshot{order:2;margin-top:24px}
+    #blueprint .split > div:not(.bpshot){display:contents}
+    #blueprint .split{align-items:stretch}
+    .pslabels{font-size:11px !important}
+    .pslabels span{white-space:nowrap;flex:0 0 auto !important}
+    #blueprint .kicker{order:1}
+    #blueprint h1{order:2}
+    #blueprint .bpshot{order:3;margin:8px auto 16px;max-width:290px}
+    #blueprint .bpshot img{max-height:none}
+    #blueprint p.lead{order:4}
+    #blueprint .bpcta{order:5;margin:16px 0 6px;gap:9px}
+    #blueprint .bpcta .btn{padding:13px 20px;font-size:15.5px}
+    #blueprint .split > div:not(.bpshot) > p:not(.lead):not(.bpcta){order:6;font-size:15px;line-height:1.55;margin-top:14px;color:#cfc6b5}
+    #blueprint .split > div:not(.bpshot) > p:last-child{display:none}
     #blueprint h1{font-size:25px !important;margin-bottom:8px !important}
     #blueprint .kicker{margin-bottom:6px}
     #blueprint p.lead{font-size:15.5px;line-height:1.5}
