@@ -65,12 +65,21 @@
   .nx.rec .hx{background:linear-gradient(160deg,var(--gold),var(--gold-dark))}
   .nx .best{display:none;font-family:system-ui,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;background:var(--ink);color:var(--gold);border-radius:20px;padding:3px 10px;margin-left:8px;vertical-align:3px}
   .nx.rec .best{display:inline-block}
-  .sig{margin-top:26px;font-size:16.5px;color:#3a352c}
+  .sig{margin-top:22px;font-size:16px;color:#3a352c}
+  .by{display:flex;align-items:center;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .by img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none}
+  .by b{display:block;font-size:19px;font-style:italic}
+  .by span{display:block;font-family:system-ui,sans-serif;font-size:13px;color:#6f6757;margin-top:2px}
+  .hdr{position:absolute;top:26px;right:58px;height:40px;width:auto;opacity:.9}
+  .cover .hdr{position:static;display:block;margin:0 auto 22px;height:58px;opacity:1}
+  .next{gap:10px;margin-top:16px}.nx{padding:12px 18px}
   .none{max-width:560px;margin:60px auto;background:var(--paper);border-radius:10px;padding:40px;text-align:center}
   @media(max-width:700px){
     .sheets{padding:12px 8px 40px}
     .pg{padding:30px 22px 64px;margin-bottom:12px}
     .pg .foot{left:22px;right:22px;bottom:18px;font-size:10px}
+    .hdr{top:14px;right:18px;height:30px}
+    .cover .hdr{height:48px}
     h1{font-size:30px}h2{font-size:23px}
     p.lead{font-size:16px}
     .num{font-size:76px}
@@ -96,10 +105,13 @@
     .pg{width:210mm;height:297mm;margin:0;border-radius:0;box-shadow:none;padding:24mm 22mm 26mm;page-break-after:always;break-after:page}
     .pg:last-child{page-break-after:auto;break-after:auto}
     .pg .foot{left:22mm;right:22mm;bottom:12mm}
-    .cover{padding-top:44mm}
+    .hdr{top:12mm;right:22mm;height:13mm}
+    .cover .hdr{height:20mm}
+    .cover{padding-top:32mm}
     h1{font-size:44px}h2{font-size:30px}
-    .pg > *:not(.foot){zoom:1.2}
-    .cover > *:not(.foot){zoom:1.4}
+    .pg > *:not(.foot):not(.hdr){zoom:1.2}
+    .cover > *:not(.foot):not(.hdr){zoom:1.4}
+    .pg.last > *:not(.foot):not(.hdr){zoom:1.1}
   }
 </style>
 </head>
@@ -196,10 +208,11 @@ if (!R){
   const date = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   const total = R.pct ? 4 : 3; let n = 0;
   const foot = () => '<div class="foot"><span>KR1 Publishing · Bestseller Score</span><span>'+(++n)+' / '+total+'</span></div>';
-  const rec = R.score>=70 ? 2 : 0;   // the book is the first step for everyone until the score says Guild
+  const hdr = d => '<img class="hdr" src="/img/'+(d?'kr1-hex.png':'kr1-hex-mork-sm.png')+'" alt="KR1 Publishing">';
+  const rec = R.score>=70 ? 3 : 0;   // the book is the first step for everyone until the score says Guild
   const plan = PLAN[R.weak];
   let h = '';
-  h += '<section class="pg cover"><div class="kick">Your personal report</div><h1>Your Bestseller Score</h1>'
+  h += '<section class="pg cover">'+hdr(1)+'<div class="kick">Your personal report</div><h1>Your Bestseller Score</h1>'
      + '<div class="tier">'+tier[1]+' TIER</div>'
      + '<div class="gauge"><svg viewBox="0 0 200 118" role="img" aria-label="Score gauge">'
      + '<path d="M14 104 A86 86 0 0 1 55 30" fill="none" stroke="#D1332E" stroke-width="13" stroke-linecap="round"/>'
@@ -212,27 +225,28 @@ if (!R){
      + '<p class="verdict" style="margin-top:22px;font-size:15px;color:#a89d89;font-family:system-ui,sans-serif">Your bottleneck right now is <b style="color:#e8c96f">'+PHASES[R.weak]+'</b> · '+date+'</p>'
      + foot() + '</section>';
   if (R.pct){
-    h += '<section class="pg"><div class="kick">The five phases</div><h2>Where you stand</h2>'
+    h += '<section class="pg">'+hdr(0)+'<div class="kick">The five phases</div><h2>Where you stand</h2>'
        + '<p class="lead">The method is a sequence. Each phase carries the next, so the first weak phase is the one to work on.</p><div style="margin-top:18px">'
        + PHASES.map((p,k)=>{const v=R.pct[k], b=v<0.34?0:(v<0.67?1:2);
            return '<div class="ph'+(k===R.weak?' weak':'')+'"><b class="nm">'+p+'</b><div class="tr"><i style="width:'+Math.max(4,Math.round(100*v))+'%"></i></div><span class="pc">'+Math.round(100*v)+'%</span>'
                 + '<p>'+esc(READ[k][b])+(k===R.weak?'<span class="tag">Your bottleneck</span>':'')+'</p></div>';}).join('')
        + '</div>' + foot() + '</section>';
   }
-  h += '<section class="pg"><div class="kick">Your next 30 days · '+PHASES[R.weak]+'</div><h2>'+esc(plan.t)+'</h2>'
+  h += '<section class="pg">'+hdr(0)+'<div class="kick">Your next 30 days · '+PHASES[R.weak]+'</div><h2>'+esc(plan.t)+'</h2>'
      + '<p class="lead">One step a week. Tick each box when it is done, then take the assessment again.</p>'
      + '<ol class="plan">' + plan.s.map((s,k)=>'<li><span class="wk">Week '+(k+1)+'</span><div><b>'+esc(s[0])+'</b><span class="d">'+esc(s[1])+'</span></div></li>').join('') + '</ol>'
      + '<div class="ignore"><b>What to leave for later.</b> '+esc(plan.skip)+'</div>'
      + foot() + '</section>';
   const NX = [
-    ['https://www.drivethrurpg.com/en/product/575992?affiliate_id=927841&src=web_202612_report','I Just Sold 10K Books','The book with the method this report is built on. On DriveThruRPG today, and the full Bestseller Blueprint follows in Q2 2027.','Get the book'],
-    ['https://www.kr1publishing.com/blueprint#signup','The Printing Press','The step by step program that builds on the book. It opens after the Blueprint is out, and the waiting list hears first.','Join the list'],
-    ['https://www.kr1publishing.com/guild','The Publisher\'s Guild','The accelerator, for publishers who want to move faster than the book alone.','Join the list']
+    ['https://www.drivethrurpg.com/en/product/575992?affiliate_id=927841&src=web_202612_report','I Just Sold 10K Books','The book with the method this report is built on. Out now on DriveThruRPG.','Get the book'],
+    ['https://www.kr1publishing.com/blueprint#signup','The Bestseller Blueprint','The full book, with every phase worked through step by step. It comes in Q2 2027.','Join the waiting list'],
+    ['https://www.kr1publishing.com/blueprint#signup','The Printing Press','The step by step program that builds on the book. It opens after the Blueprint is out, and the waiting list hears first.','Join the waiting list'],
+    ['https://www.kr1publishing.com/guild','The Publisher\'s Guild','The accelerator, for publishers who want to move faster than the book alone.','Join the waiting list']
   ];
-  h += '<section class="pg"><div class="kick">Where to go from here</div><h2>Your next steps</h2>'
+  h += '<section class="pg last">'+hdr(0)+'<div class="kick">Where to go from here</div><h2>Your next steps</h2>'
      + '<p class="lead">Start with the book. Each step after it builds on the one before.</p><div class="next">'
      + NX.map((x,k)=>'<a class="nx'+(k===rec?' rec':'')+'" href="'+x[0]+'"><span class="hx"></span><span><b>'+esc(x[1])+'<span class="best">Your next step</span></b><span class="d">'+esc(x[2])+'</span></span><span class="go">'+x[3]+' &rarr;</span></a>').join('')
-     + '</div><p class="sig">This report is built on the method behind 17,000+ books sold on DriveThruRPG. Take the assessment again in a month and see what moved.<br><br>Karl Otto Kristoffersen<br>KR1 Publishing</p>'
+     + '</div><p class="sig">This report is built on the method behind 17,000+ books sold on DriveThruRPG. Take the assessment again in a month and see what moved.</p><div class="by"><img src="/img/byline.jpg" alt="Karl Otto Kristoffersen"><div><b>Karl Otto Kristoffersen</b><span>Founder, KR1 Publishing</span></div></div>'
      + foot() + '</section>';
   el.innerHTML = h;
   document.getElementById('save').addEventListener('click',()=>window.print());
