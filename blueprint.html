@@ -231,6 +231,7 @@
 <style>
   nav a.on{color:var(--gold);opacity:1}
   .bpcta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}
+  .mob{display:none}
   .pcta{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:24px !important;max-width:none !important}
   .pcta span{font-family:system-ui,sans-serif;font-size:14.5px;color:#a89d89}
   .pcta span a{color:var(--gold)}
@@ -297,11 +298,20 @@
     .rv-head .score{font-size:34px;margin-top:8px}
     .rv-head .stars{font-size:22px}
     .people,.press,.tiles,.vids,.quotes{margin-top:18px}
-    section .center h2{font-size:23px}
+    .dsk{display:none}.mob{display:inline}
+    #work .btn{font-size:14.5px;white-space:nowrap;padding-left:16px;padding-right:16px}
+    section h2,section .center h2{font-size:21px !important;line-height:1.2}
+    section h3{font-size:19px}
+    .press h3{font-size:17px !important}
+    .person{display:block !important;padding:16px !important}
+    .person .ph{float:left;width:40px !important;height:45px !important;margin:0 12px 0 0}
+    .person .ph span{font-size:12px !important}
+    .person .pk{min-height:45px;display:flex;align-items:center;font-size:11px;letter-spacing:1.2px}
+    .person h3{clear:both;padding-top:10px;margin:0 0 6px;font-size:19px !important;white-space:nowrap}
     #blueprint{padding-top:20px}
     #blueprint .split{display:flex;flex-direction:column;gap:0}
     #blueprint .bpshot{order:2;margin-top:24px}
-    #blueprint h1{font-size:27px !important;margin-bottom:8px !important}
+    #blueprint h1{font-size:25px !important;margin-bottom:8px !important}
     #blueprint .kicker{margin-bottom:6px}
     #blueprint p.lead{font-size:15.5px;line-height:1.5}
     .bpcta{flex-direction:column}
@@ -335,7 +345,7 @@
     </div>
     <div>
       <div class="kicker" style="color:var(--gold)">Coming Q2 2027</div>
-      <h1 style="font-size:clamp(30px,4.2vw,48px);line-height:1.1;color:var(--gold);margin-bottom:14px">The DTRPG Bestseller Blueprint</h1>
+      <h1 style="font-size:clamp(30px,4.2vw,48px);line-height:1.1;color:var(--gold);margin-bottom:14px"><span class="dsk">The DTRPG Bestseller Blueprint</span><span class="mob">The Bestseller Blueprint</span></h1>
       <p class="lead">The checklist fits on one page because it has to. The Blueprint is the book behind it. Every phase explained in full, every decision I got wrong the first time, and the numbers that made me change my mind.</p>
       <p class="bpcta"><a class="btn" href="/quiz">Take the assessment</a><a class="btn ghost" style="border-color:var(--gold);color:var(--gold)" href="#signup">Get the free tools</a></p>
       <p>The free tools show you what to do. The Blueprint shows you what it did to my numbers: what converted, what a reader is worth over time, which launches failed and why I changed my mind. That is the part no worksheet can carry, and the part I could never find when I needed it. The full system will be released in Q2 2027.</p>
@@ -357,7 +367,7 @@
 <section class="band center" id="assessment">
   <div class="in narrow">
     <div class="kicker">Start here</div>
-    <h2 style="font-size:clamp(24px,3.2vw,34px)">Are you ready to begin your publisher journey?</h2>
+    <h2 style="font-size:clamp(24px,3.2vw,34px)"><span class="dsk">Are you ready to begin your publisher journey?</span><span class="mob">Ready to begin your journey?</span></h2>
     <p class="lead narrow" style="color:var(--muted)">Twelve questions about your games, your audience and your habits. You get your Bestseller Score and the step to take next.</p>
     <p style="margin-top:22px"><a class="btn" href="/quiz">Take the assessment</a></p>
     <p class="microtrust">Two minutes, no email needed.</p>
@@ -405,7 +415,7 @@
 <section class="dark">
   <div class="in narrow">
     <div class="kicker" style="color:var(--gold)">What actually changed</div>
-    <h2>I looked at what I had been doing all along</h2>
+    <h2><span class="dsk">I looked at what I had been doing all along</span><span class="mob">What I had been doing</span></h2>
     <p class="lead">There was no new system. There were twenty years of trial and error, and somewhere in there I had started doing a handful of things consistently without ever naming them. Small books instead of big ones. One problem solved per title. Priced under five dollars, where the platform rewards you. The same launch sequence every time.</p>
     <p>Those twelve months produced more than 10,000 sales, a Mithral bestseller, and a week in July 2026 where four of the five top selling titles under five dollars on DriveThruRPG were mine. It took me another year of reading the reports before I could see why. Only then did the habits become a process I could name, repeat and hand to someone else.</p>
     <p><b style="color:var(--gold)">That page is the checklist above. It is the shortcut past the twenty years, and it costs you an email address.</b></p>
@@ -415,7 +425,7 @@
     <div class="inlinecta">
       <img src="/img/score-quiz.jpg" alt="The Bestseller Score Quiz" onerror="this.style.display='none'">
       <div>
-        <h3>Where are you on that road right now?</h3>
+        <h3><span class="dsk">Where are you on that road right now?</span><span class="mob">Where are you right now?</span></h3>
         <p>Twelve questions, two minutes, no email needed. You get your score on the dial, the phase you are actually in, and the one step that moves you forward.</p>
         <a class="btn" href="/quiz">Take the free quiz</a>
       </div>
@@ -440,7 +450,7 @@
   <div class="in">
     <div class="gate">
       <div class="gate-inner">
-        <h2>Free tools now, the Blueprint first</h2>
+        <h2><span class="dsk">Free tools now, the Blueprint first</span><span class="mob">Free tools, Blueprint first</span></h2>
         <p class="sub2">Tick the free tools you want and they arrive right away. Tick the Blueprint and you hear first, with the launch price.</p>
 
         <div class="picks">
@@ -509,7 +519,7 @@
 <!-- FINAL CTA -->
 <section class="dark center">
   <div class="in">
-    <h2>Start where I should have started</h2>
+    <h2><span class="dsk">Start where I should have started</span><span class="mob">Start where I wish I had</span></h2>
     <p class="lead narrow" style="margin-bottom:26px">One page, sixteen boxes, and the honest numbers behind them.</p>
     <a class="btn" href="#signup">Get the checklist</a>
   </div>

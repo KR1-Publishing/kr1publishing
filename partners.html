@@ -231,6 +231,7 @@
 <style>
   nav a.on{color:var(--gold);opacity:1}
   .bpcta{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}
+  .mob{display:none}
   .pcta{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:24px !important;max-width:none !important}
   .pcta span{font-family:system-ui,sans-serif;font-size:14.5px;color:#a89d89}
   .pcta span a{color:var(--gold)}
@@ -297,11 +298,20 @@
     .rv-head .score{font-size:34px;margin-top:8px}
     .rv-head .stars{font-size:22px}
     .people,.press,.tiles,.vids,.quotes{margin-top:18px}
-    section .center h2{font-size:23px}
+    .dsk{display:none}.mob{display:inline}
+    #work .btn{font-size:14.5px;white-space:nowrap;padding-left:16px;padding-right:16px}
+    section h2,section .center h2{font-size:21px !important;line-height:1.2}
+    section h3{font-size:19px}
+    .press h3{font-size:17px !important}
+    .person{display:block !important;padding:16px !important}
+    .person .ph{float:left;width:40px !important;height:45px !important;margin:0 12px 0 0}
+    .person .ph span{font-size:12px !important}
+    .person .pk{min-height:45px;display:flex;align-items:center;font-size:11px;letter-spacing:1.2px}
+    .person h3{clear:both;padding-top:10px;margin:0 0 6px;font-size:19px !important;white-space:nowrap}
     #blueprint{padding-top:20px}
     #blueprint .split{display:flex;flex-direction:column;gap:0}
     #blueprint .bpshot{order:2;margin-top:24px}
-    #blueprint h1{font-size:27px !important;margin-bottom:8px !important}
+    #blueprint h1{font-size:25px !important;margin-bottom:8px !important}
     #blueprint .kicker{margin-bottom:6px}
     #blueprint p.lead{font-size:15.5px;line-height:1.5}
     .bpcta{flex-direction:column}
@@ -494,7 +504,7 @@
 <section class="dark center" id="work">
   <div class="in narrow">
     <div class="kicker" style="color:var(--gold)">Work with KR1</div>
-    <h2 style="color:var(--gold)">Want to become a partner with KR1 Publishing?</h2>
+    <h2 style="color:var(--gold)"><span class="dsk">Want to become a partner with KR1 Publishing?</span><span class="mob">Want to partner with KR1?</span></h2>
     <p class="lead narrow" style="color:#cfc6b5">Do you have a game, a manuscript or a skill to offer? Or a project you want to publish? Every partnership is set up so both sides earn from the book. Revenue is shared and credit is shared. Send me an email and we take it from there.</p>
     <p style="margin-top:24px"><a class="btn" href="mailto:contact@kr1publishing.com?subject=Partnership%20with%20KR1%20Publishing">Email contact@kr1publishing.com</a></p>
   </div>
