@@ -96,6 +96,23 @@ button.primary:focus-visible{outline:3px solid #fff3c4;outline-offset:3px}
 .snav .cta{background:transparent;color:#e8c96f;border:1.5px solid rgba(232,201,111,.55);padding:10px 22px}
 .snav .cta:hover{border-color:#e8c96f}
 @media(max-width:760px){#intro button.primary{width:100%;min-width:0}}
+.mock{position:relative;height:250px;margin:4px auto 18px;max-width:420px}
+.mock .sh{position:absolute;top:14px;left:50%;width:156px;height:221px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.55);object-fit:cover}
+.mock .s3{transform:translateX(-128%) rotate(-9deg);filter:brightness(.82)}
+.mock .s2{transform:translateX(28%) rotate(8deg);filter:brightness(.82)}
+.mock .s1{transform:translateX(-50%) rotate(-1.5deg);top:6px;background:#1b1916;border:1px solid #3a342c;display:flex;flex-direction:column;align-items:center;padding:14px 10px 0;box-sizing:border-box;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.7)}
+.mock .mhex{height:20px;width:auto}
+.mock .mk{font-size:6px;letter-spacing:1.4px;text-transform:uppercase;color:#e8c96f;font-weight:700;margin-top:6px}
+.mock .mt{font-family:'Fraunces',Georgia,serif;font-size:13px;line-height:1.1;color:#f7f3ea;margin-top:3px}
+.mock .mtier{font-size:5.5px;font-weight:800;letter-spacing:1.6px;color:#1b1916;background:#e8c96f;border-radius:10px;padding:2px 7px;margin-top:7px}
+.mock .mg{display:block;width:92px;margin-top:6px}
+.mock .mg svg{display:block;width:100%}
+.mock .mn{color:#e8c96f;font-family:'Fraunces',Georgia,serif;line-height:1;margin-top:2px}
+.mock .mn b{font-size:30px;font-weight:600}
+.mock .mn small{font-size:8px;color:#a89d89}
+.mock .mb{font-size:6.5px;color:#a89d89;margin-top:9px}
+.mock .mb i{font-style:normal;color:#e8c96f;font-weight:700}
+@media(max-width:480px){.mock{transform:scale(.78);margin:-18px auto -6px}}
 </style>
 </head>
 <body>
@@ -157,6 +174,11 @@ button.primary:focus-visible{outline:3px solid #fff3c4;outline-offset:3px}
       <div class="nextstep" id="nextstep"></div>
     </div>
     <div class="card cta" style="margin-top:18px">
+      <div class="mock" aria-hidden="true">
+        <img class="sh s3" src="/img/report-p3.jpg" alt="">
+        <img class="sh s2" src="/img/report-p2.jpg" alt="">
+        <div class="sh s1"><img class="mhex" src="/img/kr1-hex.png" alt=""><span class="mk">Your personal report</span><b class="mt">Your Bestseller Score</b><span class="mtier" id="mTier"></span><span class="mg" id="mGauge"></span><span class="mn"><b id="mNum"></b><small> /100</small></span><span class="mb">Your 30 day plan for <i id="mPhase"></i></span></div>
+      </div>
       <h2>Get your full report</h2>
       <p style="color:var(--cream);font-size:14.5px">The score above is the short version. The report goes through all five phases, gives you a 30 day plan for your bottleneck and comes with the free toolkit. It opens here right away and I email you the link so you can keep it. <span id="ctaPhase"></span></p>
       <form id="waitForm">
@@ -289,6 +311,15 @@ function finish(){
     `<div class="bar${k===weak?' weak':''}"><span>${p}</span><div class="tr"><i style="width:${Math.round(100*pct[k])}%"></i></div><span>${Math.round(100*pct[k])}%</span></div>`).join('');
   $('nextstep').innerHTML = STEPS[weak];
   $('ctaPhase').innerHTML = 'Your plan starts with <b style="color:var(--gold)">'+PHASES[weak]+'</b>.';
+  (function(){ var g=document.querySelector('#result svg').cloneNode(true);
+    g.querySelectorAll('[id]').forEach(function(e){ if(e.id!=='gg') e.removeAttribute('id'); });
+    g.querySelectorAll('[style]').forEach(function(e){ e.style.transition='none'; });
+    var ps=g.querySelectorAll('path'); ps[1].style.strokeDashoffset = 100 - score;
+    g.querySelector('g:last-of-type').style.transform = 'rotate(' + (score*1.8 - 90) + 'deg)';
+    var mg=document.getElementById('mGauge'); mg.innerHTML=''; mg.appendChild(g);
+    document.getElementById('mNum').textContent = score;
+    document.getElementById('mTier').textContent = tier[1] + ' TIER';
+    document.getElementById('mPhase').textContent = PHASES[weak]; })();
   window._quizMeta = {score: score, phase: PHASES[weak], code: answers.map(a=>a.pts).join('')};
   window.scrollTo({top:0});
 }
