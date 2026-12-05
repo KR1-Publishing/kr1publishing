@@ -68,7 +68,7 @@
   .sig{margin-top:22px;font-size:16px;color:#3a352c}
   .by{display:flex;align-items:center;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
   .by img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none}
-  .by img.sg{width:210px;height:auto;border-radius:0;display:block;margin:0 0 2px -6px}
+  .by img.sg{width:210px;height:auto;border-radius:0;display:block;margin:0 0 4px -2px}
   .by span{display:block;font-family:system-ui,sans-serif;font-size:13px;color:#6f6757;margin-top:2px}
   .hdr{position:absolute;top:26px;right:58px;height:40px;width:auto;opacity:.9}
   .cover .hdr{position:static;display:block;margin:0 auto 22px;height:58px;opacity:1}
@@ -241,7 +241,7 @@ if (!R){
   h += '<section class="pg last">'+hdr(0)+'<div class="kick">Where to go from here</div><h2>Your next steps</h2>'
      + '<p class="lead">Start with the book. Each step after it builds on the one before.</p><div class="next">'
      + NX.map((x,k)=>'<a class="nx'+(k===rec?' rec':'')+'" href="'+x[0]+'"><span class="hx"></span><span><b>'+esc(x[1])+'<span class="best">Your next step</span></b><span class="d">'+esc(x[2])+'</span></span><span class="go">'+x[3]+' &rarr;</span></a>').join('')
-     + '</div><p class="sig">This report is built on the method behind 18,000+ books sold on DriveThruRPG. Take the assessment again in a month and see what moved.</p><div class="by"><img src="/img/byline.jpg" alt="Karl Otto Kristoffersen"><div><img class="sg" src="/img/signature-ko.png" alt=""><span>Karl Otto Kristoffersen, KR1 Publishing</span></div></div>'
+     + '</div><p class="sig">This report is built on the method behind 18,000+ books sold on DriveThruRPG. Take the assessment again in a month and see what moved.</p><div class="by"><img src="/img/byline.jpg" alt="Karl Otto Kristoffersen"><div><img class="sg" src="/img/signature-ko.png?v=2" alt=""><span>Karl Otto Kristoffersen, KR1 Publishing</span></div></div>'
      + foot() + '</section>';
   el.innerHTML = h;
   document.getElementById('save').addEventListener('click',()=>window.print());
