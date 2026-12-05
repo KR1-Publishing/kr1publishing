@@ -61,10 +61,10 @@ footer a{color:var(--bronze);text-decoration:none}
   <!-- INTRO -->
   <div id="intro">
     <h1><span class="dsk">What's your DTRPG Bestseller Score?</span><span class="mob">What's your score?</span></h1>
-    <p class="sub">Twelve questions, two minutes, no email needed. Find out which phase of the road to a bestseller you are actually in, and the one step that moves you forward.</p>
+    <p class="sub">Fifteen questions, about three minutes. You get your score on screen right away, and a personal report with a 30 day plan by email if you want it.</p>
     <div class="card">
       <button class="primary" id="startBtn">Start the diagnosis</button>
-      <p class="fine">Built on the Make, Give, Grow, Sell method behind 17,000+ books sold.</p>
+      <p class="fine">Built on the Make, Give, Grow, Sell, Scale method behind 17,000+ books sold.</p>
     </div>
   </div>
 
@@ -100,14 +100,14 @@ footer a{color:var(--bronze);text-decoration:none}
       <div class="nextstep" id="nextstep"></div>
     </div>
     <div class="card cta" style="margin-top:18px">
-      <h2>Now fix it</h2>
-      <p style="color:var(--cream);font-size:14.5px">Your score above is the assessment. The toolkit that fixes it is free: the one page checklist, the Value Equation, the pricing sheet and more. <span id="ctaPhase"></span></p>
+      <h2>Get your full report</h2>
+      <p style="color:var(--cream);font-size:14.5px">The score above is the short version. The report goes through all five phases, gives you a 30 day plan for your bottleneck and comes with the free toolkit. It opens here right away and I email you the link so you can keep it. <span id="ctaPhase"></span></p>
       <form id="waitForm">
         <input type="email" id="email" placeholder="your@email.com" required aria-label="Email address">
         <label style="display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);margin:4px 0 4px;cursor:pointer"><input type="checkbox" id="bpwait" checked style="margin-top:3px;accent-color:#dcc88d"><span>Also join the waiting list for <b style="color:var(--gold)">The DTRPG Bestseller Blueprint</b>, the full manual, out Q2 2027. First word, launch price.</span></label>
-        <button class="primary" type="submit">Send me the toolkit</button>
+        <button class="primary" type="submit">Email me my report</button>
       </form>
-      <p class="fine">One email with your library link. The occasional short, useful thing after that. No noise, easy to leave.</p>
+      <p class="fine">One email with your report and your library link. The occasional short, useful thing after that. No noise, easy to leave.</p>
     </div>
   </div>
 
@@ -117,7 +117,7 @@ footer a{color:var(--bronze);text-decoration:none}
 <script>
 const MAILCHIMP_ACTION = "https://kr1publishing.us13.list-manage.com/subscribe/post?u=9b8e99b826134f12e16a15a13&id=1eeadea463&f_id=007c7de9f0";
 
-const PHASES = ['Make','Give','Grow','Sell'];
+const PHASES = ['Make','Give','Grow','Sell','Scale'];
 const Q = [
  // MAKE
  {ph:0, t:"How many finished things have you actually published, anywhere at all?",
@@ -146,7 +146,14 @@ const Q = [
  {ph:3, t:"How do you price?",
   o:[["I haven't priced anything",0],["Gut feeling",1],["I look at what others charge",2],["Deliberately, single digit ending in nine",3]]},
  {ph:3, t:"Do you know how many copies you moved last month?",
-  o:[["No, and I'd rather not look",0],["Roughly",1],["Yes, I check the reports",2],["Yes, per order, and I know my repeat rate",3]]}
+  o:[["No, and I'd rather not look",0],["Roughly",1],["Yes, I check the reports",2],["Yes, per order, and I know my repeat rate",3]]},
+ // SCALE
+ {ph:4, t:"Do you work with other creators on your releases?",
+  o:[["No, I do everything myself",0],["I have hired an artist or editor once",1],["I have people I work with again and again",2],["Most of my releases are partnerships",3]]},
+ {ph:4, t:"Have you published someone else's work under your own imprint?",
+  o:[["I have never thought about it",0],["We have talked about it",1],["One title",2],["A line of titles by other authors",3]]},
+ {ph:4, t:"When you plan a project, what do you count?",
+  o:[["Nothing, I just start",0],["The copies I hope to sell",1],["Income against the hours it takes",2],["Income per hour, and who else could do which part",3]]}
 ];
 
 let i = 0;
@@ -182,11 +189,12 @@ const STEPS = [
  '<b>Your bottleneck is Make.</b> Pick the smallest real thing you could finish in one week, even a single page, and finish it ugly. A finished one-pager teaches you the whole loop.',
  '<b>Your bottleneck is Give.</b> Put one complete, useful piece up for free with follower and mailing toggles on. You cannot sell to people who do not know you exist.',
  '<b>Your bottleneck is Grow.</b> Set a release cadence you can keep. Two or three small things a year beats one grand thing never. The list converts when you show up again.',
- '<b>Your bottleneck is Sell.</b> Price a single digit ending in nine, point every back matter page at the next book, and read your sales report per order once a month.'
+ '<b>Your bottleneck is Sell.</b> Price a single digit ending in nine, point every back matter page at the next book, and read your sales report per order once a month.',
+ '<b>Your bottleneck is Scale.</b> Find one creator you trust and publish their next small thing, with the split and the roles written down before any work starts. Your launch routine does the rest.'
 ];
 
 function finish(){
-  const perPhase = [0,0,0,0], maxPhase = [0,0,0,0];
+  const perPhase = PHASES.map(()=>0), maxPhase = PHASES.map(()=>0);
   Q.forEach(q => maxPhase[q.ph] += 3);
   answers.forEach(a => perPhase[a.ph] += a.pts);
   const total = perPhase.reduce((s,v)=>s+v,0);
@@ -194,7 +202,9 @@ function finish(){
   let tier = TIERS[0];
   TIERS.forEach(t => { if (score >= t[0]) tier = t; });
   const pct = perPhase.map((v,k)=> v/maxPhase[k]);
-  const weak = pct.indexOf(Math.min(...pct));
+  // the method is a sequence, so the bottleneck is the first phase that is under half, and the lowest one only if none is
+  let weak = pct.findIndex(v => v < 0.5);
+  if (weak < 0) weak = pct.indexOf(Math.min(...pct));
 
   $('quiz').classList.add('hidden'); $('result').classList.remove('hidden');
   $('medal').textContent = tier[1]+' TIER';
@@ -204,8 +214,8 @@ function finish(){
   $('bars').innerHTML = PHASES.map((p,k)=>
     `<div class="bar${k===weak?' weak':''}"><span>${p}</span><div class="tr"><i style="width:${Math.round(100*pct[k])}%"></i></div><span>${Math.round(100*pct[k])}%</span></div>`).join('');
   $('nextstep').innerHTML = STEPS[weak];
-  $('ctaPhase').innerHTML = 'Start with your <b style="color:var(--gold)">'+PHASES[weak]+'</b> checklist.';
-  window._quizMeta = {score: score, phase: PHASES[weak]};
+  $('ctaPhase').innerHTML = 'Your plan starts with <b style="color:var(--gold)">'+PHASES[weak]+'</b>.';
+  window._quizMeta = {score: score, phase: PHASES[weak], code: answers.map(a=>a.pts).join('')};
   window.scrollTo({top:0});
 }
 
@@ -218,10 +228,11 @@ $('waitForm').addEventListener('submit', e => {
     const inp=document.createElement('input'); inp.name='EMAIL'; inp.value=email; f.appendChild(inp);
     const m = window._quizMeta || {};
     const bp = document.getElementById('bpwait');
-    [['SCORE',m.score],['PHASE',m.phase],['BLUEPRINT',(bp&&bp.checked)?'yes':''],['TRACK','creator'],['PICKS','score-quiz'],['b_9b8e99b826134f12e16a15a13_1eeadea463','']].forEach(([n,v])=>{
+    [['SCORE',m.score],['PHASE',m.phase],['REPORT',m.code],['BLUEPRINT',(bp&&bp.checked)?'yes':''],['TRACK','creator'],['PICKS','score-quiz'],['b_9b8e99b826134f12e16a15a13_1eeadea463','']].forEach(([n,v])=>{
       const h=document.createElement('input'); h.name=n; h.value=v??''; f.appendChild(h);
     });
     document.body.appendChild(f); f.submit();
+    if (m.code) setTimeout(()=>{ location.href = '/report?a=' + m.code; }, 400);
   } else {
     const m = window._quizMeta || {};
     location.href = 'index.html#signup';
