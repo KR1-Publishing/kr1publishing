@@ -277,6 +277,9 @@
   .person .back{margin-top:16px;border:1.5px dashed var(--line);border-radius:10px;padding:12px 14px;background:rgba(232,201,111,.07)}
   .person .back .bk{font-family:system-ui,sans-serif;font-size:12.5px;font-weight:700;color:var(--gold-dark)}
   .person .back p{font-size:14.5px;color:var(--muted);font-style:italic;margin-top:4px}
+  .person.hasq .back{border-style:solid;border-color:var(--gold-soft);background:rgba(232,201,111,.12)}
+  .person .back p.said{color:#3a352c;font-size:15.5px;line-height:1.55}
+  .person .pphoto{grid-column:1 / -1;width:100%;aspect-ratio:2 / 1;object-fit:cover;border-radius:10px;display:block}
   .logos{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 34px;align-items:center;margin-top:34px}
   .logos img{max-width:100%;max-height:54px;object-fit:contain;display:block;margin:0 auto;filter:grayscale(1);opacity:.8}
   @media(max-width:760px){.logos{grid-template-columns:repeat(3,1fr);gap:22px}}
@@ -309,6 +312,7 @@
     section h3{font-size:19px}
     .press h3{font-size:17px !important}
     .person{display:block !important;padding:16px !important}
+    .person .pphoto{margin-bottom:14px}
     .person .ph{float:left;width:40px !important;height:45px !important;margin:0 12px 0 0}
     .person .ph span{font-size:12px !important}
     .person .pk{min-height:45px;display:flex;align-items:center;font-size:11px;letter-spacing:1.2px}
