@@ -241,7 +241,7 @@ if (!R){
   h += '<section class="pg last">'+hdr(0)+'<div class="kick">Where to go from here</div><h2>Your next steps</h2>'
      + '<p class="lead">Start with the book. Each step after it builds on the one before.</p><div class="next">'
      + NX.map((x,k)=>'<a class="nx'+(k===rec?' rec':'')+'" href="'+x[0]+'"><span class="hx"></span><span><b>'+esc(x[1])+'<span class="best">Your next step</span></b><span class="d">'+esc(x[2])+'</span></span><span class="go">'+x[3]+' &rarr;</span></a>').join('')
-     + '</div><p class="sig">This report is built on the method behind 17,000+ books sold on DriveThruRPG. Take the assessment again in a month and see what moved.</p><div class="by"><img src="/img/byline.jpg" alt="Karl Otto Kristoffersen"><div><img class="sg" src="/img/signature-ko.png" alt=""><span>Karl Otto Kristoffersen, KR1 Publishing</span></div></div>'
+     + '</div><p class="sig">This report is built on the method behind 18,000+ books sold on DriveThruRPG. Take the assessment again in a month and see what moved.</p><div class="by"><img src="/img/byline.jpg" alt="Karl Otto Kristoffersen"><div><img class="sg" src="/img/signature-ko.png" alt=""><span>Karl Otto Kristoffersen, KR1 Publishing</span></div></div>'
      + foot() + '</section>';
   el.innerHTML = h;
   document.getElementById('save').addEventListener('click',()=>window.print());
