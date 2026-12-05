@@ -46,24 +46,51 @@ footer a{color:var(--bronze);text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style id="mobh">.mob{display:none}@media(max-width:760px){.dsk{display:none}.mob{display:inline}h1{font-size:27px !important}}</style>
+<style id="sitechrome">
+body{padding:0}
+.wrap{box-sizing:border-box;max-width:680px;padding:44px 20px 56px}
+.snav{align-self:stretch;background:#1e1c18;border-bottom:1px solid #2b251c}
+.snav .in{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px;gap:18px}
+.snav .logo{font-family:system-ui,sans-serif;font-weight:700;letter-spacing:2px;font-size:15px;color:#e8c96f;text-decoration:none;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.snav .logo img{width:auto;height:34px}
+.snav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-family:system-ui,sans-serif;font-size:14.5px}
+.snav ul a{color:#f2ece0;text-decoration:none;opacity:.88}
+.snav ul a:hover,.snav ul a.on{color:#e8c96f;opacity:1}
+.snav .cta{background:#e8c96f;color:#1e1c18;text-decoration:none;font-family:system-ui,sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:32px;white-space:nowrap}
+.sfoot{align-self:stretch;margin-top:auto;background:#1e1c18;color:#bdb3a0;padding:38px 0;text-align:center;font-family:system-ui,sans-serif;font-size:13.5px;letter-spacing:0;border-top:1px solid #2b251c}
+.sfoot .in{max-width:1120px;margin:0 auto;padding:0 24px}
+.sfoot a{color:#e8c96f;text-decoration:none;display:inline-block;margin:4px 10px}
+@media(max-width:760px){
+  .snav .in{flex-wrap:wrap;height:auto;padding-top:8px;row-gap:0}
+  .snav .cta{display:none}
+  .snav .logo img{height:36px}
+  .snav ul{order:3;width:100%;justify-content:space-between;gap:0;padding:4px 0 10px;font-size:min(3.35vw,14px);white-space:nowrap}
+  .wrap{padding:26px 16px 40px}
+}
+</style>
 </head>
 <body>
-<div style="background:#191713;padding:0 20px">
-  <div style="max-width:900px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;font-family:Inter,system-ui,sans-serif;font-size:14px">
-    <a href="index.html" style="color:#e8c96f;text-decoration:none;font-weight:700;letter-spacing:2px;font-size:14px">KR1 PUBLISHING</a>
-    <span><a href="index.html" style="color:#f2ece0;text-decoration:none;opacity:.85">Back to the front page</a></span>
-  </div>
-</div>
+<nav class="snav"><div class="in">
+  <a class="logo" href="/"><img src="/img/kr1-hex.png" alt="" width="80" height="90">KR1 PUBLISHING</a>
+  <ul>
+    <li><a href="/books">Books</a></li>
+    <li><a href="/reviews">Reviews</a></li>
+    <li><a href="/blueprint" class="on">Blueprint</a></li>
+    <li><a href="/partners">Partners</a></li>
+    <li><a href="/vendor">Retail</a></li>
+    <li><a href="/business">Business</a></li>
+  </ul>
+  <a class="cta" href="/blueprint#signup">Get the free tools</a>
+</div></nav>
 
 <div class="wrap">
-  <div class="brand">KR1 Publishing</div>
 
   <!-- INTRO -->
   <div id="intro">
     <h1><span class="dsk">What's your DTRPG Bestseller Score?</span><span class="mob">What's your score?</span></h1>
     <p class="sub">Fifteen questions, about three minutes. You get your score on screen right away, and a personal report with a 30 day plan by email if you want it.</p>
     <div class="card">
-      <button class="primary" id="startBtn">Start the diagnosis</button>
+      <button class="primary" id="startBtn">Start the assessment</button>
       <p class="fine">Built on the Make, Give, Grow, Sell, Scale method behind 18,000+ books sold.</p>
     </div>
   </div>
@@ -102,9 +129,25 @@ footer a{color:var(--bronze);text-decoration:none}
     </div>
   </div>
 
-  <footer>© KR1 PUBLISHING · <a href="https://www.drivethrurpg.com/en/publisher/15347/karl-otto-kristoffersen?src=web_202608_quiz_public&affiliate_id=927841" target="_blank" rel="noopener">Books on DriveThruRPG</a> · <a href="https://discord.gg/3xvckbcKz8" target="_blank" rel="noopener">Join the Discord</a></footer>
+
 </div>
 
+<footer class="sfoot">
+  <div class="in">
+    <a href="/books">Books</a>
+    <a href="/reviews">Reviews</a>
+    <a href="/blueprint">Bestseller Blueprint</a>
+    <a href="/guild">The Publisher&#39;s Guild</a>
+    <a href="/business">Business</a>
+    <a href="/partners">Partners</a>
+    <a href="/vendor">For retailers</a>
+    <a href="/silverheart">Silverheart for schools</a>
+    <a href="https://www.drivethrurpg.com/en/publisher/15347/karl-otto-kristoffersen?src=web_202611_front&affiliate_id=927841" target="_blank" rel="noopener">DriveThruRPG</a>
+    <a href="https://www.karlottokristoffersen.com" target="_blank" rel="noopener">Blog</a>
+    <a href="https://discord.gg/3xvckbcKz8" target="_blank" rel="noopener">Discord</a>
+    <p style="margin-top:14px;opacity:.7">contact@kr1publishing.com &middot; Kongsberg, Norway &middot; &copy; 2026 KR1 Publishing</p>
+  </div>
+</footer>
 <script>
 const MAILCHIMP_ACTION = "https://kr1publishing.us13.list-manage.com/subscribe/post?u=9b8e99b826134f12e16a15a13&id=1eeadea463&f_id=007c7de9f0";
 
