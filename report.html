@@ -67,7 +67,13 @@
   .nx.rec .best{display:inline-block}
   .sig{margin-top:22px;font-size:16px;color:#3a352c}
   .by{display:flex;align-items:center;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-  .by img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none}
+  .by .ph{width:112px;height:112px;border-radius:50%;flex:none;background:url(/img/portrait.jpg) 82% 10%/135% auto no-repeat;filter:grayscale(1) contrast(1.05);border:2px solid var(--gold,#c9a24a);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .keep{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .keep a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fffdf8}
+  .keep b{display:block;font-size:14px;color:#1e1c18}
+  .keep span{display:block;font-family:system-ui,sans-serif;font-size:11.5px;color:#6f6757;margin-top:3px;line-height:1.35}
+  .keepl{margin-top:22px;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#9a7b3f;font-weight:700}
+  @media(max-width:700px){.keep{grid-template-columns:1fr 1fr}.by .ph{width:88px;height:88px}}
   .by img.sg{width:210px;height:auto;border-radius:0;display:block;margin:0 0 4px -2px}
   .by span{display:block;font-family:system-ui,sans-serif;font-size:13px;color:#6f6757;margin-top:2px}
   .hdr{position:absolute;top:26px;right:58px;height:40px;width:auto;opacity:.9}
@@ -79,7 +85,7 @@
     .pg > *:not(.foot):not(.hdr){zoom:1.2}
     .cover{padding-top:96px}
     .cover > *:not(.foot):not(.hdr){zoom:1.4}
-    .pg.last > *:not(.foot):not(.hdr){zoom:1.1}
+    .pg.last > *:not(.foot):not(.hdr){zoom:.97}
     .pg .foot{left:62px;right:62px;bottom:34px}
     .hdr{top:34px;right:62px;height:46px}
     .cover .hdr{height:70px}
@@ -121,7 +127,7 @@
     h1{font-size:44px}h2{font-size:30px}
     .pg > *:not(.foot):not(.hdr){zoom:1.2}
     .cover > *:not(.foot):not(.hdr){zoom:1.4}
-    .pg.last > *:not(.foot):not(.hdr){zoom:1.1}
+    .pg.last > *:not(.foot):not(.hdr){zoom:.97}
   }
 </style>
 </head>
@@ -251,7 +257,13 @@ if (!R){
   h += '<section class="pg last">'+hdr(0)+'<div class="kick">Where to go from here</div><h2>Your next steps</h2>'
      + '<p class="lead">Start with the book. Each step after it builds on the one before.</p><div class="next">'
      + NX.map((x,k)=>'<a class="nx'+(k===rec?' rec':'')+'" href="'+x[0]+'"><span class="hx"></span><span><b>'+esc(x[1])+'<span class="best">Your next step</span></b><span class="d">'+esc(x[2])+'</span></span><span class="go">'+x[3]+' &rarr;</span></a>').join('')
-     + '</div><p class="sig">This report is built on the method behind 18,000+ books sold on DriveThruRPG. Take the assessment again in a month and see what moved.</p><div class="by"><img src="/img/byline.jpg" alt="Karl Otto Kristoffersen"><div><img class="sg" src="/img/signature-ko.png?v=2" alt=""><span>Karl Otto Kristoffersen, KR1 Publishing</span></div></div>'
+     + '</div><p class="sig">This report is built on the method behind 18,000+ books sold on DriveThruRPG. Take the assessment again in a month and see what moved.</p><div class="by"><div class="ph" role="img" aria-label="Karl Otto Kristoffersen"></div><div><img class="sg" src="/img/signature-ko.png?v=2" alt=""><span>Karl Otto Kristoffersen, KR1 Publishing</span><span>contact@kr1publishing.com</span></div></div>'
+     + '<div class="keepl">Stay in touch</div><div class="keep">'
+     + '<a href="https://discord.gg/3xvckbcKz8"><b>Discord</b><span>Ask questions and talk shop with other publishers.</span></a>'
+     + '<a href="https://www.kr1publishing.com/library.html"><b>Free tools</b><span>Checklist, worksheets and calculators in one place.</span></a>'
+     + '<a href="https://www.karlottokristoffersen.com"><b>Blog</b><span>What works as it happens, including the mistakes.</span></a>'
+     + '<a href="https://www.drivethrurpg.com/en/publisher/15347/karl-otto-kristoffersen?affiliate_id=927841&src=web_202612_report"><b>My books</b><span>The whole KR1 catalog on DriveThruRPG.</span></a>'
+     + '</div>'
      + foot() + '</section>';
   el.innerHTML = h;
   document.getElementById('save').addEventListener('click',()=>window.print());
