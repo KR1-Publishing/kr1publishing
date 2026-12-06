@@ -147,7 +147,7 @@ function show(k){ const p=P[k]; const r=document.getElementById('resbox');
     <div class="cta"><a class="btn blood" href="https://www.backerkit.com/c/projects/kr1-publishing/de-dodes-bok/pre-launch" target="_blank" rel="noopener">Følg De Dødes Bok</a><button class="btn ghost" id="share">Del via telefonen</button></div>
   </div></div>
   <div class="mail"><p>Vil du heller ha beskjed på e-post når kampanjen starter?</p>
-    <form action="https://kr1publishing.us13.list-manage.com/subscribe/post?u=9b8e99b826134f12e16a15a13&amp;id=1eeadea463&amp;f_id=007c7de9f0" method="post" target="_blank"><input type="email" name="EMAIL" placeholder="din@epost.no" required><input type="hidden" name="TRACK" value="${esc(track)}"><button class="btn ghost" type="submit">Gi meg beskjed</button></form></div>
+    <form action="https://kr1publishing.us13.list-manage.com/subscribe/post?u=9b8e99b826134f12e16a15a13&amp;id=1eeadea463" method="post" target="_blank"><input type="email" name="EMAIL" placeholder="din@epost.no" required><input type="hidden" name="TRACK" value="${esc(track)}"><button class="btn ghost" type="submit">Gi meg beskjed</button></form></div>
   <div class="again"><a href="/ddb/soker" id="again">Ta testen på nytt</a> · <a href="/ddb">Om De Dødes Bok</a></div>`;
   document.getElementById('share').onclick=()=>share(k); document.getElementById('copyres').onclick=()=>copyRes(k); if(!navigator.share) document.getElementById('share').style.display='none';
   document.getElementById('again').onclick=e=>{e.preventDefault(); location.href='/ddb/soker';};
