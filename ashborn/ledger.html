@@ -616,8 +616,8 @@ body.locked>header,body.locked>nav,body.locked>main,body.locked>footer{display:n
 
 // ---------------- gate ----------------
 const GATE_KEY='ashborn_ledger_gate_v1';
-const GATE_HASH='27448b7f';   // gateHash of the reserver code WAYSTONE. Browsers already unlocked with the old follower code (f3e8ee2a) stay open.
-const GATE_OLD=['f3e8ee2a'];   // To change the code, run gateHash('NEWCODE') in the console and paste the result here.
+const GATE_HASH='f3e8ee2a';   // gateHash of the reserver code WOLFMOUTH.
+const GATE_OLD=[];   // To change the code, run gateHash('NEWCODE') in the console and paste the result here.
 function gateHash(t){t=String(t).toUpperCase().replace(/[^A-Z0-9]/g,'');let h=5381;for(const ch of t)h=((h<<5)+h+ch.charCodeAt(0))>>>0;return h.toString(16).padStart(8,'0')}
 function gateOpen(){try{const v=localStorage.getItem(GATE_KEY);return v===GATE_HASH||GATE_OLD.includes(v)}catch(e){return false}}
 function unlock(ev){ev.preventDefault();const v=document.getElementById('gatekey').value;if(gateHash(v)===GATE_HASH){try{localStorage.setItem(GATE_KEY,GATE_HASH)}catch(e){}document.body.classList.remove('locked');document.getElementById('gate').hidden=true;try{render()}catch(e){}}else{document.getElementById('gateerr').textContent='That is not the code. Check the message from BackerKit, and mind the spelling.';document.getElementById('gatekey').select()}return false}
