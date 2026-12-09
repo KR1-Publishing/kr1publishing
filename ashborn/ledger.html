@@ -1092,7 +1092,7 @@ function bar(){if(!T.role){barEl.hidden=true;return}barEl.hidden=false;
 function openModal(){const n=(sessionCode()||{}).name||'';
   modal.innerHTML=`<div class="tbox" role="dialog" aria-label="Shared Table"><button class="x" onclick="TABLE.close()" aria-label="Close">×</button>
   <h2>The Shared Table</h2><p>Play the quickstart online with your whole table. Everyone sees the same rolls, Harm and Rage as they happen. Beta.</p>
-  <label for="tname">Your name</label><input id="tname" value="${esc(n)}" placeholder="Mia" maxlength="30" autocomplete="nickname">
+  <label for="tname">Player name</label><input id="tname" value="${esc(n)}" placeholder="Mia" maxlength="30" autocomplete="nickname"><div class="muted" style="font-size:.92em;margin:6px 0 4px">Your own name, shown to the others at the table. Your character keeps the name on its sheet.</div>
   <div class="row"><button class="btn rust" onclick="TABLE.host()">Open a table, as GM</button></div>
   <div class="or">or join one</div>
   <label for="tcode">Table code</label><input id="tcode" class="code" maxlength="5" placeholder="K7QXM" autocomplete="off" autocapitalize="characters" value="${esc(cleanCode(qs.get('table')))}">
@@ -1102,7 +1102,7 @@ modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
 window.TABLE={
   open:openModal,close(){modal.hidden=true},
   host(){const n=$('tname').value.trim()||'GM';modal.hidden=true;hostTable(n)},
-  join(){const n=$('tname').value.trim();if(!n){toast('Tell the table your name');$('tname').focus();return}modal.hidden=true;joinTable($('tcode').value,n)},
+  join(){const n=$('tname').value.trim();if(!n){toast('Tell the table your player name');$('tname').focus();return}modal.hidden=true;joinTable($('tcode').value,n)},
   leave(){leave()},invite:copyInvite};
 // a button in the nav, next to GM / Player
 const _nav=window.nav;window.nav=function(){_nav();const m=document.querySelector('#nav .modes');if(m&&!m.querySelector('.tbtn')){const b=document.createElement('button');b.className='tbtn'+(T.role?' on':'');b.textContent=T.role?'Table '+T.code:'Play online';b.onclick=()=>T.role?copyInvite():openModal();m.appendChild(b)}};
