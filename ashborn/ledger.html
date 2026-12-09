@@ -930,5 +930,206 @@ function tbl(c){let h='<table class="rr"><tr>'+c.slice(0,3).map(x=>`<th>${esc(x)
 try{render()}catch(e){document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;font-size:17px">Something went wrong while starting. Please send this line to KR1: <br><code style="font-size:13px">'+String(e&&e.stack||e).replace(/</g,'&lt;')+'</code></div>'}
 window.addEventListener('error',e=>{const a=document.getElementById('app');if(a&&!a.innerHTML.trim())a.innerHTML='<div style="padding:40px 16px;text-align:center;font-size:17px">Something went wrong while starting. Please send this line to KR1: <br><code style="font-size:13px">'+String(e.message).replace(/</g,'&lt;')+'</code></div>'});
 </script>
+<script>
+// ================= THE SHARED TABLE (online multiplayer, beta) =================
+// Architecture
+//  - Host-authoritative star. The GM's browser opens a table and holds the truth.
+//    Players connect to the host only. No server of our own, no database.
+//  - Transport is pluggable (TT below). v1 uses PeerJS (WebRTC data channels, free public
+//    signalling broker). Swap in Supabase Realtime or a WebSocket relay later by writing
+//    another transport with the same four methods.
+//  - Sync is by small patches, not whole snapshots. The shared part of S is split into
+//    units (one per character, one per threat, the map, the round, each log entry). A save()
+//    diffs the units against the last synced copy and sends only what changed. The host
+//    applies patches in arrival order, stamps a version and relays them to everyone.
+//    Two players editing different characters never overwrite each other.
+//  - Local-only state (which tab, GM or player view, which character you look at, which
+//    scenes are open) never leaves the browser.
+// Messages
+//  guest -> host : hello{name}  patch{p}
+//  host  -> guest: snap{s,v,peers}  patch{p,v,by}  peers{list}  bye{}
+(function(){
+const ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const PREFIX='kr1-ashborn-ledger-';
+const DICT=['chars','threats','finished','players','gmNotes'];   // synced per entry
+const WHOLE=['map','now'];                                         // synced whole
+const TKEY='ashborn_ledger_table_v1';
+const qs=new URLSearchParams(location.search);
+const T={role:null,code:null,name:'',peers:[],v:0,base:null,status:'off',retry:0,applying:false,dirty:false};
+window.T=T;
+
+// ---------- helpers ----------
+const J=x=>JSON.stringify(x===undefined?null:x);
+function newCode(){let s='';const a=new Uint32Array(5);crypto.getRandomValues(a);for(const n of a)s+=ALPHA[n%ALPHA.length];return s}
+function cleanCode(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)}
+function lid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function sharedOf(s){const o={};DICT.forEach(k=>o[k]=s[k]||{});WHOLE.forEach(k=>o[k]=s[k]);o.log=s.log||[];return o}
+function units(sh){const u={};DICT.forEach(k=>Object.keys(sh[k]||{}).forEach(i=>u[k+'\u0001'+i]=J(sh[k][i])));WHOLE.forEach(k=>u[k]=J(sh[k]));return u}
+// log entries get an id so they can be merged instead of overwritten
+function tagLog(s){(s.log||[]).forEach(e=>{if(!e.id)e.id=lid()})}
+function diff(base,cur){
+  const p={set:{},del:[],log:[]};const a=units(base),b=units(cur);
+  for(const k in b)if(a[k]!==b[k])p.set[k]=b[k];
+  for(const k in a)if(!(k in b))p.del.push(k);
+  const seen=new Set((base.log||[]).map(e=>e.id));
+  p.log=(cur.log||[]).filter(e=>!seen.has(e.id));
+  return (Object.keys(p.set).length||p.del.length||p.log.length)?p:null}
+function applyTo(s,p){
+  for(const k in p.set){const v=JSON.parse(p.set[k]);const i=k.indexOf('\u0001');if(i<0)s[k]=v;else{const a=k.slice(0,i),b=k.slice(i+1);(s[a]=s[a]||{})[b]=v}}
+  (p.del||[]).forEach(k=>{const i=k.indexOf('\u0001');if(i<0)delete s[k];else{const a=k.slice(0,i),b=k.slice(i+1);if(s[a])delete s[a][b]}});
+  if(p.log&&p.log.length){const have=new Set((s.log||[]).map(e=>e.id));const add=p.log.filter(e=>!have.has(e.id));s.log=add.concat(s.log||[]).slice(0,60)}}
+
+// ---------- transport: PeerJS ----------
+let PeerLib=null;
+function loadPeer(){if(PeerLib)return Promise.resolve(PeerLib);return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';sc.onload=()=>{PeerLib=window.Peer;ok(PeerLib)};sc.onerror=()=>no(new Error('Could not load the table service. Check your connection.'));document.head.appendChild(sc)})}
+function peerOpts(){const o={debug:0};const h=qs.get('peerhost');if(h){o.host=h;o.port=+(qs.get('peerport')||9000);o.path=qs.get('peerpath')||'/';o.secure=qs.get('peersecure')==='1'}return o}
+const TT={
+  peer:null,conns:new Map(),host:null,
+  async open(code,on){const P=await loadPeer();return new Promise((ok,no)=>{const p=new P(PREFIX+code,peerOpts());this.peer=p;
+    p.on('open',()=>ok());p.on('error',e=>{if(e.type==='unavailable-id')no(new Error('taken'));else if(T.status!=='live')no(e);else on.error(e)});
+    p.on('connection',c=>{c.on('open',()=>{this.conns.set(c.peer,c);on.join(c.peer)});c.on('data',d=>on.data(c.peer,d));c.on('close',()=>{this.conns.delete(c.peer);on.leave(c.peer)});c.on('error',()=>{})});
+    p.on('disconnected',()=>{try{p.reconnect()}catch(e){}})})},
+  async join(code,on){const P=await loadPeer();return new Promise((ok,no)=>{const p=new P(undefined,peerOpts());this.peer=p;let done=false;
+    p.on('open',()=>{const c=p.connect(PREFIX+code,{reliable:true});this.host=c;const to=setTimeout(()=>{if(!done){done=true;no(new Error('No table with that code is open right now.'))}},12000);
+      c.on('open',()=>{clearTimeout(to);done=true;ok()});c.on('data',d=>on.data('host',d));c.on('close',()=>on.lost());c.on('error',()=>{})});
+    p.on('error',e=>{if(!done){done=true;no(e.type==='peer-unavailable'?new Error('No table with that code is open right now.'):e)}else on.lost()})})},
+  send(d){if(this.host&&this.host.open)this.host.send(d)},
+  to(id,d){const c=this.conns.get(id);if(c&&c.open)c.send(d)},
+  all(d,except){for(const [id,c] of this.conns)if(id!==except&&c.open)c.send(d)},
+  close(){try{for(const c of this.conns.values())c.close()}catch(e){}try{this.host&&this.host.close()}catch(e){}try{this.peer&&this.peer.destroy()}catch(e){}this.conns.clear();this.host=null;this.peer=null}
+};
+
+// ---------- hooking into the Ledger ----------
+const _save=window.save,_addLog=window.addLog;
+window.addLog=function(kind,text){_addLog(kind,text);if(S.log[0]&&!S.log[0].id){S.log[0].id=lid();if(T.role)S.log[0].by=T.name||(T.role==='host'?'GM':'')}};
+let pushTimer=null;
+window.save=function(){_save();if(!T.role||T.applying)return;clearTimeout(pushTimer);pushTimer=setTimeout(push,60)};
+function push(){if(!T.role||!T.base)return;tagLog(S);const cur=sharedOf(S);const p=diff(T.base,cur);if(!p)return;T.base=JSON.parse(J(cur));
+  if(T.role==='host'){T.v++;TT.all({t:'patch',p,v:T.v,by:T.name})}else TT.send({t:'patch',p})}
+function applyRemote(p,by){T.applying=true;applyTo(S,p);applyTo(T.base,p);_save();T.applying=false;
+  (p.log||[]).forEach(e=>{if(e.k==='roll'||e.k==='kill'||e.k==='mercy'||e.k==='berserk')toast(e.x.length>90?e.x.slice(0,88)+'…':e.x)});safeRender()}
+// do not tear down a text box while someone is typing in it
+function typing(){const a=document.activeElement;return a&&a!==document.body&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#app')}
+function safeRender(){if(typing()){T.dirty=true;return}try{render()}catch(e){}bar()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(T.dirty&&!typing()){T.dirty=false;try{render()}catch(e){}bar()}},0));
+
+// ---------- host ----------
+async function hostTable(name,code){T.name=name||'GM';T.role='host';T.status='connecting';bar();
+  const keep=!!code;   // reopening after a reload keeps the same code, so players can find you again
+  for(let i=0;i<6;i++){code=code||newCode();try{await TT.open(code,hostHandlers);break}catch(e){TT.close();if(e.message!=='taken'||i===5){fail(e);return}if(keep)await wait(3000);else code=null}}
+  T.code=code;T.status='live';tagLog(S);T.base=JSON.parse(J(sharedOf(S)));T.v=1;T.peers=[];remember();if(S.mode!=='gm'){S.mode='gm'}_save();bar();try{render()}catch(e){};toast('Table '+code+' is open')}
+const hostHandlers={
+  join(id){},
+  data(id,d){if(!d||!d.t)return;
+    if(d.t==='hello'){const n=String(d.name||'Player').slice(0,30);T.peers=T.peers.filter(x=>x.id!==id).concat({id,name:n});TT.to(id,{t:'snap',s:sharedOf(S),v:T.v,peers:names()});TT.all({t:'peers',list:names()});bar();toast(n+' joined the table')}
+    else if(d.t==='patch'&&d.p){T.v++;applyRemote(d.p);TT.all({t:'patch',p:d.p,v:T.v,by:who(id)},id)}},
+  leave(id){const p=T.peers.find(x=>x.id===id);T.peers=T.peers.filter(x=>x.id!==id);TT.all({t:'peers',list:names()});bar();if(p)toast(p.name+' left the table')},
+  error(e){}};
+const who=id=>(T.peers.find(x=>x.id===id)||{}).name||'';
+const names=()=>[T.name+' (GM)'].concat(T.peers.map(x=>x.name));
+
+// ---------- guest ----------
+async function joinTable(code,name){code=cleanCode(code);if(code.length<5){toast('The table code has five letters');return}
+  T.name=(name||'Player').slice(0,30);T.role='guest';T.code=code;T.status='connecting';bar();
+  if(!localStorage.getItem(KEY+'_solo')){try{localStorage.setItem(KEY+'_solo',localStorage.getItem(KEY)||'')}catch(e){}}
+  try{await TT.join(code,guestHandlers);TT.send({t:'hello',name:T.name});T.retry=0;remember()}catch(e){TT.close();fail(e)}}
+const guestHandlers={
+  data(_,d){if(!d||!d.t)return;
+    if(d.t==='snap'){T.applying=true;Object.assign(S,JSON.parse(J(d.s)));T.base=JSON.parse(J(d.s));T.v=d.v;T.peers=(d.peers||[]).map(n=>({name:n}));if(S.mode!=='player'){S.mode='player';if(S.tab==='table'||S.tab==='adv')S.tab='chars'}_save();T.applying=false;T.status='live';safeRender();toast('You are at table '+T.code)}
+    else if(d.t==='patch'){T.v=d.v;applyRemote(d.p,d.by)}
+    else if(d.t==='peers'){T.peers=(d.list||[]).map(n=>({name:n}));bar()}
+    else if(d.t==='bye'){toast('The GM left. Waiting for the table to reopen…')}},
+  lost(){if(T.role!=='guest'||T.status==='off')return;T.status='lost';bar();TT.close();
+    if(T.retry++<20)setTimeout(()=>{if(T.role==='guest')joinTable(T.code,T.name)},3000);else{toast('The table has closed');leave(true)}}};
+
+// ---------- common ----------
+function fail(e){T.role=null;T.status='off';T.code=null;forget();bar();toast(e&&e.message&&e.message!=='taken'?e.message:'Could not open the table. Try again.')}
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+function remember(){try{sessionStorage.setItem(TKEY,J({role:T.role,code:T.code,name:T.name}))}catch(e){}}
+function forget(){try{sessionStorage.removeItem(TKEY)}catch(e){}}
+function sessionCode(){try{return JSON.parse(sessionStorage.getItem(TKEY)||'null')}catch(e){return null}}
+function leave(silent){const was=T.role;if(was==='host')TT.all({t:'bye'});TT.close();T.role=null;T.status='off';T.code=null;T.peers=[];T.base=null;forget();
+  if(was==='guest'){try{const solo=localStorage.getItem(KEY+'_solo');localStorage.removeItem(KEY+'_solo');if(solo){localStorage.setItem(KEY,solo);location.href=location.pathname;return}}catch(e){}}
+  bar();try{render()}catch(e){}if(!silent)toast('You left the table')}
+function inviteLink(){return location.origin+location.pathname+'?table='+T.code}
+async function copyInvite(){const l=inviteLink();try{await navigator.clipboard.writeText(l);toast('Invite link copied')}catch(e){prompt('Copy this link',l)}}
+
+// ---------- UI ----------
+const css=`
+.tbar{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--bone);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:8px 16px;font-size:14px;border-bottom:2px solid var(--rust)}
+.tbar b{font-family:var(--disp);letter-spacing:.14em;color:#e9b48f}
+.tbar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6fbf73;margin-right:6px}
+.tbar .dot.w{background:#e0b04a}.tbar .dot.x{background:#d0533a}
+.tbar button{background:transparent;color:var(--bone);border:1px solid rgba(248,244,236,.45);border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}
+.tbar button:hover{border-color:var(--bone)}
+.tbar .who{opacity:.8;max-width:60ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmodal{position:fixed;inset:0;background:rgba(20,16,16,.6);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.tmodal[hidden]{display:none}
+.tbox{background:var(--paper);border:1.5px solid var(--ink);max-width:440px;width:100%;padding:22px 22px 18px;border-radius:6px;box-shadow:3px 3px 0 var(--ink)}
+.tbox h2{font-family:var(--disp);margin:0 0 4px;letter-spacing:.08em}
+.tbox p{margin:6px 0 14px;color:var(--grey);font-size:15px}
+.tbox label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 4px;color:var(--grey)}
+.tbox input{width:100%;box-sizing:border-box;padding:10px 12px;font:inherit;font-size:17px;border:1.5px solid var(--ink);border-radius:4px;background:var(--bone)}
+.tbox input.code{text-transform:uppercase;letter-spacing:.3em;font-family:var(--disp)}
+.tbox .or{text-align:center;margin:16px 0 4px;color:var(--grey);font-style:italic}
+.tbox .row{display:flex;gap:8px;margin-top:12px}.tbox .row .btn{flex:1}
+.tbox .x{float:right;background:none;border:0;font-size:22px;cursor:pointer;line-height:1}
+.tbtn{margin-left:8px}
+.modebar .tmb{margin-left:10px;min-height:0;padding:6px 14px;font-size:14px}
+@media(min-width:761px){.modebar .tmb{display:none}}`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+const barEl=document.createElement('div');barEl.className='tbar';barEl.hidden=true;
+const navEl=document.getElementById('nav');navEl.parentNode.insertBefore(barEl,navEl);
+const modal=document.createElement('div');modal.className='tmodal';modal.hidden=true;document.body.appendChild(modal);
+function bar(){if(!T.role){barEl.hidden=true;return}barEl.hidden=false;
+  const dot=T.status==='live'?'':T.status==='lost'?'x':'w';
+  const state=T.status==='live'?'':T.status==='lost'?' · reconnecting…':' · connecting…';
+  const list=T.peers.map(p=>p.name).join(', ');
+  barEl.innerHTML=`<span><span class="dot ${dot}"></span>Shared Table <b>${T.code||''}</b>${state}</span>`+
+   (T.status==='live'?`<span class="who">${T.role==='host'?(T.peers.length?esc(list):'Waiting for players'):esc(list)}</span>`:'')+
+   (T.role==='host'&&T.status==='live'?`<button onclick="TABLE.invite()">Copy invite link</button>`:'')+
+   `<button onclick="TABLE.leave()">${T.role==='host'?'Close table':'Leave'}</button>`}
+function openModal(){const n=(sessionCode()||{}).name||'';
+  modal.innerHTML=`<div class="tbox" role="dialog" aria-label="Shared Table"><button class="x" onclick="TABLE.close()" aria-label="Close">×</button>
+  <h2>The Shared Table</h2><p>Play the quickstart online with your whole table. Everyone sees the same rolls, Harm and Rage as they happen. Beta.</p>
+  <label for="tname">Your name</label><input id="tname" value="${esc(n)}" placeholder="Mia" maxlength="30" autocomplete="nickname">
+  <div class="row"><button class="btn rust" onclick="TABLE.host()">Open a table, as GM</button></div>
+  <div class="or">or join one</div>
+  <label for="tcode">Table code</label><input id="tcode" class="code" maxlength="5" placeholder="K7QXM" autocomplete="off" autocapitalize="characters" value="${esc(cleanCode(qs.get('table')))}">
+  <div class="row"><button class="btn" onclick="TABLE.join()">Join the table</button></div></div>`;
+  modal.hidden=false;setTimeout(()=>{const i=$(qs.get('table')?'tname':'tname');if(i)i.focus()},30)}
+modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
+window.TABLE={
+  open:openModal,close(){modal.hidden=true},
+  host(){const n=$('tname').value.trim()||'GM';modal.hidden=true;hostTable(n)},
+  join(){const n=$('tname').value.trim();if(!n){toast('Tell the table your name');$('tname').focus();return}modal.hidden=true;joinTable($('tcode').value,n)},
+  leave(){leave()},invite:copyInvite};
+// a button in the nav, next to GM / Player
+const _nav=window.nav;window.nav=function(){_nav();const m=document.querySelector('#nav .modes');if(m&&!m.querySelector('.tbtn')){const b=document.createElement('button');b.className='tbtn'+(T.role?' on':'');b.textContent=T.role?'Table '+T.code:'Play online';b.onclick=()=>T.role?copyInvite():openModal();m.appendChild(b)}};
+const _mb=window.modebar;window.modebar=function(){const h=_mb();return h.replace(/<\/div><\/div>$/,`</div><button class="btn tmb" onclick="${T.role?'TABLE.invite()':'TABLE.open()'}">${T.role?'Invite to table '+T.code:'Play online'}</button></div>`)};
+// a big button on Start here, so nobody has to hunt for the small one
+const _home=window.vHome;window.vHome=function(){let h=_home();
+  const cta=T.role
+    ?`<button class="btn rust big" onclick="TABLE.invite()" style="display:block;text-align:center;line-height:1.6">Copy invite link</button><div class="muted" style="text-align:center;margin:8px 0 18px">Table ${esc(T.code||'')} is open. Send the link to your players and they sit down with you.</div>`
+    :`<button class="btn rust big" onclick="TABLE.open()" style="display:block;text-align:center;line-height:1.6">Open a new table</button><div class="muted" style="text-align:center;margin:8px 0 18px">Play online with your group. Open a table as GM, send the invite link, and everyone sees the same rolls, Harm and Rage. <a href="#" style="color:var(--rust2)" onclick="TABLE.open();return false">Got a table code? Join here.</a></div>`;
+  h=h.replace('<div class="home-cta"><a class="btn rust big"','<div class="home-cta">'+cta+'<a class="btn big"');
+  h=h.replace('<p><b>Everyone opens their own copy.</b>','<p><b>Playing online.</b> The GM presses Open a new table and sends the invite link. Players need no code of their own.</p>\n  <p><b>Everyone opens their own copy.</b>');
+  h=h.replace('Everything is saved in this browser only.','Everything is saved in this browser only, until you open a table and share it with your players.');
+  return h};
+try{nav()}catch(e){}
+try{if(S.tab==='home')render()}catch(e){}
+
+// ---------- start ----------
+// An invite link (?table=CODE) opens the Ledger for the guest even without the reserver code,
+// because a reserver is hosting. Leaving the table brings the lock back.
+const inv=cleanCode(qs.get('table'));const prev=sessionCode();
+if(inv){document.body.classList.remove('locked');const g=$('gate');if(g)g.hidden=true;try{render()}catch(e){}
+  if(prev&&prev.role==='guest'&&prev.code===inv&&prev.name)joinTable(inv,prev.name);else openModal()}
+else if(prev&&prev.role==='host'&&prev.code)hostTable(prev.name,prev.code);
+else if(prev&&prev.role==='guest'&&prev.code)joinTable(prev.code,prev.name);
+window.addEventListener('beforeunload',()=>{if(T.role==='host')TT.all({t:'bye'});TT.close()});
+})();
+
+</script>
 </body>
 </html>
