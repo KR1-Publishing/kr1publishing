@@ -533,7 +533,7 @@
     ['fR','fC1','fC2'].forEach(function(id){var e=document.getElementById(id);e.classList.remove('spin');void e.offsetWidth;e.classList.add('spin')});
     document.getElementById('fR').firstChild.nodeValue=r;document.getElementById('fC1').firstChild.nodeValue=a;document.getElementById('fC2').firstChild.nodeValue=b;
     t.classList.toggle('zerk',r>a+b);
-    if(r>a+b)out.innerHTML='<b class="z">Berserk</b>The bare D'+die+' beat '+a+' + '+b+'. The weapon takes over, and whatever set it off is gone.';
+    if(r>a+b)out.innerHTML='<b class="z">Berserk</b>The bare D'+die+' beat '+a+' + '+b+' ('+(a+b)+' total). The weapon takes over, and whatever set it off is gone.';
     else if(hit===2)out.innerHTML='<b class="s">Strong Hit</b>'+tot+' beats both. You keep the initiative.';
     else if(hit===1)out.innerHTML='<b class="w">Weak Hit</b>'+tot+' beats one. You get it, and you pay a price.';
     else out.innerHTML='<b class="m">Miss</b>'+tot+' beats neither. The world hits back, and your die grows.';
