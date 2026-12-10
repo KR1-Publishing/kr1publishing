@@ -2,10 +2,10 @@
 """After lock_trefningsbordet.py: turn the gate into the Ashborn Fight gate (English, rust, upper-case code).
 
 Use:
-  python3 tools/lock_trefningsbordet.py <combat-src.html> ashborn/fight.html WOLFMOUTH
+  python3 tools/lock_trefningsbordet.py <combat-src.html> ashborn/fight.html BLOODFURY
   python3 tools/build_fight_gate.py ashborn/fight.html
 
-The code is the same as the Ledger's (WOLFMOUTH), typed in any case. The source
+The Fight has its own code (BLOODFURY), not the Ledger's, typed in any case. The source
 (combat-src.html) is not kept in the repo, only in the KR1 project docs.
 """
 import sys
@@ -25,7 +25,7 @@ rep = [
     ('<div class="kicker">De Dødes Bok</div>', '<div class="kicker">Ashborn</div>'),
     ('<h1>Trefningsbordet</h1>', '<h1>The Fight</h1>'),
     ('<p>Bordet er låst. Koden får du når du følger De Dødes Bok på BackerKit.</p>',
-     '<p>Test a combat encounter with the quickstart rules. The Fight uses the same code as the Ledger, and you get it when you reserve Ashborn on BackerKit.</p>'),
+     '<p>Test a combat encounter with the quickstart rules. The Fight has its own code, and you get it when you reserve Ashborn on BackerKit.</p>'),
     ('placeholder="Kode fra BackerKit"', 'placeholder="Code from BackerKit"'),
     ('>Åpne bordet<', '>Enter the fight<'),
     ('<p class="small">Har du ikke koden? <a href="https://www.backerkit.com/c/projects/kr1-publishing/de-dodes-bok/pre-launch" target="_blank" rel="noopener">Følg De Dødes Bok på BackerKit</a>, så får du den.</p>',
