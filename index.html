@@ -506,6 +506,22 @@
   .q .who a{color:var(--gold-dark);font-weight:700;text-decoration:none}
   .ev .stars{font-size:17px;margin-top:8px}
 </style>
+<style>
+  .ashband{background:#120f0c url(/img/ashborn/banner.jpg) center/cover no-repeat;position:relative;color:#efe6d4}
+  .ashband::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,9,.94) 0%,rgba(14,11,9,.82) 55%,rgba(14,11,9,.6) 100%)}
+  .ashband .in{position:relative;display:grid;grid-template-columns:190px 1fr;gap:34px;align-items:center;padding-top:34px;padding-bottom:34px}
+  .ashband img{width:190px;height:auto;display:block;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+  .ashband .ak{font-family:system-ui,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#e0703f}
+  .ashband h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#f7f0e2;margin:6px 0 10px}
+  .ashband p{font-size:17px;line-height:1.5;color:#d8ccb6;max-width:620px}
+  .ashband .ab{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .ashband .ab .btn{font-size:15.5px;padding:14px 26px}
+  .ashband .ab .btn.rust{background:#c9572d;color:#fff}
+  .ashband .ab .btn.rust:hover{background:#d8653a}
+  .ashband .ab .btn.line{background:transparent;color:#f7f0e2;border:1.5px solid rgba(247,240,226,.5)}
+  .ashband .an{font-family:system-ui,sans-serif;font-size:13.5px;color:#b9ab95;margin-top:12px}
+  @media(max-width:760px){.ashband .in{grid-template-columns:96px 1fr;gap:16px;padding-top:22px;padding-bottom:24px}.ashband img{width:96px}.ashband h2{font-size:22px}.ashband p{font-size:15px}.ashband .ab{grid-column:1 / -1;flex-direction:column;margin-top:4px}.ashband .ab .btn{text-align:center;width:100%}.ashband .an{grid-column:1 / -1;margin-top:0}.ashband .txt{display:contents}.ashband .txt>div:first-child{grid-column:2}}
+</style>
 </head>
 <body>
 <nav><div class="in">
@@ -535,6 +551,21 @@
     <figure class="me"><img src="/img/portrait.jpg" alt="Karl Otto Kristoffersen signing books"></figure>
   </div>
 </header>
+
+<section class="ashband" id="ashborn">
+  <div class="in">
+    <a href="/ashborn"><img src="/img/ashborn/cover-rules.jpg" alt="Ashborn: The Long Road Home" width="380" height="538"></a>
+    <div class="txt">
+      <div>
+        <div class="ak">Coming to BackerKit &middot; Q1 2027</div>
+        <h2>Ashborn: The Long Road Home</h2>
+        <p>A hopeful dark fantasy RPG built on Ironsworn. You play weapons of a finished war, walking into towns that remember what your kind did.</p>
+      </div>
+      <div class="ab"><a class="btn rust" href="https://www.backerkit.com/c/projects/kr1-publishing/ashborn-the-long-road-home-a-hopeful-dark-fantasy-rpg/pre-launch" target="_blank" rel="noopener">Follow on BackerKit</a><a class="btn line" href="/ashborn">See the game</a></div>
+      <p class="an">Follow for the free quickstart. Reserve for about $1 and play it in The Ledger.</p>
+    </div>
+  </div>
+</section>
 
 <section class="strip"><div class="in"><div class="stripbox"><div class="track">
   <a href="/hexcrawl"><img src="/img/covers/hexcrawl-players-field-guide.jpg" alt="Hexcrawl: The Player's Field Guide" loading="lazy"></a>
