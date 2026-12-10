@@ -107,6 +107,31 @@
   p{color:#d5cdbd}
   .lead{font-size:20px}
 
+  #fight{position:relative;background:#1b130d url(/img/ashborn/rivermoot-etch.jpg) center 35%/cover no-repeat;border-top:1px solid #3a2f28;border-bottom:1px solid #3a2f28}
+  #fight::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,10,8,.9) 0%,rgba(13,10,8,.72) 55%,rgba(13,10,8,.55) 100%)}
+  #fight .in{position:relative}
+  .fgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .fcta{margin-top:26px}
+  .ftable{background:rgba(20,15,11,.88);border:1px solid #4a3a2b;border-radius:14px;padding:26px 24px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .ftable .fl{font-family:system-ui,sans-serif;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .fdice{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
+  .fdice button{font-family:var(--disp);font-weight:700;font-size:14px;padding:8px 11px;border-radius:7px;border:1px solid #4a3f36;background:#241f1b;color:var(--bone);cursor:pointer}
+  .fdice button[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#fff}
+  .fodds{font-family:system-ui,sans-serif;font-size:13px;color:#a89f8c}
+  .froll{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0 10px}
+  .fd{width:64px;height:64px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:28px;line-height:1}
+  .fd small{font-family:system-ui,sans-serif;font-size:10px;font-weight:700;margin-top:4px;opacity:.85}
+  .fd.rage{background:var(--ember);color:#fff}
+  .fd.ch{background:#efe5d1;color:#1d1510}
+  .fd.spin{animation:fspin .45s ease-in-out}
+  @keyframes fspin{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg) scale(1.06)}70%{transform:rotate(10deg)}}
+  @media (prefers-reduced-motion:reduce){.fd.spin{animation:none}}
+  .fplus{font-family:system-ui,sans-serif;font-size:13px;color:#a89f8c}
+  .fout{min-height:58px;font-size:17px;color:var(--bone);margin-bottom:16px}
+  .fout b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:.05em;margin-bottom:2px}
+  .fout b.s{color:#cfe0a2}.fout b.w{color:var(--gold)}.fout b.m{color:#f0a58a}.fout b.z{color:#ff6b57}
+  .ftable.zerk{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.35),0 30px 60px rgba(0,0,0,.5)}
+  @media(max-width:860px){.fgrid{grid-template-columns:1fr;gap:30px}.fd{width:56px;height:56px;font-size:24px}.fdice{gap:5px}.fdice button{padding:7px 8px;font-size:13px}.ftable{padding:22px 14px}}
   .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
   @media(max-width:860px){.split{grid-template-columns:1fr;gap:28px}}
   .split figure img{width:100%;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.6);border:1px solid #2a2622}
@@ -334,6 +359,34 @@
   </div>
 </div></section>
 
+<section id="fight"><div class="in">
+  <div class="fgrid">
+    <div class="ftxt">
+      <div class="kicker">Try a fight</div>
+      <h2><span class="dsk">Every wound makes you stronger. <em>Can you keep the blade?</em></span><span class="mob">Stronger with every wound. <em>Can you hold it?</em></span></h2>
+      <p class="lead">Pick how hurt you are and roll. A bigger Rage Die wins more often, and goes Berserk more often too.</p>
+      <p>Then take a real fight from the book. Choose up to three Ashborn and send them against bandits, a wolf pack, a Husk that will not let you run, or a Warden Scout with the blade that cuts for good.</p>
+      <div class="fcta"><a class="btn ember" href="/ashborn/fight">Take on a fight</a></div>
+      <p class="microtrust" style="margin-top:14px">Uses the same code as the Ledger. You get it when you reserve Ashborn on BackerKit for about $1.</p>
+    </div>
+    <div class="ftable" aria-label="Try the roll">
+      <div class="fl">Your Rage Die</div>
+      <div class="fdice" role="group" aria-label="Rage Die">
+        <button data-d="4">D4</button><button data-d="6">D6</button><button data-d="8" aria-pressed="true">D8</button><button data-d="10">D10</button><button data-d="12">D12</button><button data-d="20">D20</button>
+      </div>
+      <div class="fodds" id="fOdds">Berserk on about 7 % of rolls</div>
+      <div class="froll">
+        <div class="fd rage" id="fR">?<small>D8</small></div>
+        <span class="fplus">+ Iron 3 vs</span>
+        <div class="fd ch" id="fC1">?<small>D10</small></div>
+        <div class="fd ch" id="fC2">?<small>D10</small></div>
+      </div>
+      <div class="fout" id="fOut" aria-live="polite">Roll to see what the weapon does.</div>
+      <button class="btn" id="fRoll">Roll the dice</button>
+    </div>
+  </div>
+</div></section>
+
 <section class="band" id="molds"><div class="in">
   <div class="center narrow">
     <div class="kicker">The Ashborn</div>
@@ -419,24 +472,6 @@
       <p class="note">The Ledger is locked. You get the code when you reserve Ashborn on BackerKit for about $1. Open a Shared Table and your whole group plays together online, with the same rolls, Harm and Rage on every screen.</p>
     </div>
   </div>
-  <div class="app" id="fight">
-    <div>
-      <h3>The Fight</h3>
-      <p>Test a combat encounter before you sit down at the table. Pick one to three of the quickstart Ashborn, choose what stands in the road, and play it out with the real rules.</p>
-      <ul>
-        <li>Six threats from the book, from three bandits on the road to a Warden Scout with a Shimmerblade</li>
-        <li>The Rage Die climbs with every wound, and the Berserk check runs on every roll</li>
-        <li>Hold an Anchor or speak The Word when the weapon takes over</li>
-        <li>Ash cannot be touched by Berserk, so the fury turns on the world instead</li>
-      </ul>
-      <a class="btn ghost" href="/ashborn/fight">Test a combat encounter</a>
-      <p class="note">The Fight uses the same code as the Ledger. You get it when you reserve Ashborn on BackerKit for about $1.</p>
-    </div>
-    <figure class="shot">
-      <img src="/img/ashborn/fight-shot.jpg" alt="The Fight: two Ashborn against a wolf pack, the dice showing a Miss" width="1400" height="728" loading="lazy">
-      <figcaption>A Juggernaut and a Gloamer against the pack</figcaption>
-    </figure>
-  </div>
 </div></section>
 
 <section id="origin"><div class="in">
@@ -483,5 +518,27 @@
   <a href="https://www.karlottokristoffersen.com" target="_blank" rel="noopener">The story, as it happens</a>
   <p style="margin-top:14px;opacity:.7">contact@kr1publishing.com &middot; Kongsberg, Norway &middot; Org. no. 928 261 468 &middot; &copy; 2026 KR1 Publishing<br>Ashborn is based on the Ironsworn framework by Shawn Tomkin, used with approval under CC BY 4.0.</p>
 </div></footer>
+<script>
+(function(){
+  var die=8,t=document.querySelector('.ftable');if(!t)return;
+  function odds(d){var n=0;for(var r=1;r<=d;r++)for(var a=1;a<=10;a++)for(var b=1;b<=10;b++)if(r>a+b)n++;return n/(d*100)}
+  function setDie(d){die=d;t.querySelectorAll('[data-d]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.d===d)});
+    var o=odds(d)*100;document.getElementById('fOdds').textContent='Berserk on about '+(o<1?'1':Math.round(o))+' % of rolls';
+    document.querySelector('#fR small').textContent='D'+d}
+  t.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){setDie(+b.dataset.d)}});
+  var R=function(n){return 1+Math.floor(Math.random()*n)};
+  document.getElementById('fRoll').onclick=function(){
+    var r=R(die),a=R(10),b=R(10),tot=r+3,hit=(tot>a?1:0)+(tot>b?1:0),out=document.getElementById('fOut');
+    ['fR','fC1','fC2'].forEach(function(id){var e=document.getElementById(id);e.classList.remove('spin');void e.offsetWidth;e.classList.add('spin')});
+    document.getElementById('fR').firstChild.nodeValue=r;document.getElementById('fC1').firstChild.nodeValue=a;document.getElementById('fC2').firstChild.nodeValue=b;
+    t.classList.toggle('zerk',r>a+b);
+    if(r>a+b)out.innerHTML='<b class="z">Berserk</b>The bare D'+die+' beat '+a+' + '+b+'. The weapon takes over, and whatever set it off is gone.';
+    else if(hit===2)out.innerHTML='<b class="s">Strong Hit</b>'+tot+' beats both. You keep the initiative.';
+    else if(hit===1)out.innerHTML='<b class="w">Weak Hit</b>'+tot+' beats one. You get it, and you pay a price.';
+    else out.innerHTML='<b class="m">Miss</b>'+tot+' beats neither. The world hits back, and your die grows.';
+    this.textContent='Roll again';
+  };
+})();
+</script>
 </body>
 </html>
