@@ -1,0 +1,21 @@
+/* KR1 site header, the same on every page as on the front page */
+nav.knav{display:block;background:#191713;margin:0;padding:0;border:0;box-shadow:none;position:static;width:auto;align-self:stretch}
+nav.knav *{box-sizing:border-box}
+nav.knav .kin{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px;gap:18px}
+nav.knav .klogo{font-family:system-ui,sans-serif;font-weight:700;letter-spacing:2px;font-size:16px;line-height:1;color:#e8c96f;text-decoration:none;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;text-transform:none;border:0;background:none;padding:0;margin:0}
+nav.knav .klogo img{width:auto;height:44px;display:block;margin:0;border:0;border-radius:0;box-shadow:none}
+nav.knav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-family:system-ui,sans-serif;font-size:14.5px;line-height:1.55}
+nav.knav li{display:list-item !important;margin:0;padding:0;list-style:none;background:none}
+nav.knav li::before,nav.knav li::marker{content:none}
+nav.knav ul a{color:#f2ece0;text-decoration:none;opacity:.88;font-weight:400;letter-spacing:normal;text-transform:none;border:0;background:none;padding:0}
+nav.knav ul a:hover,nav.knav ul a.on{color:#e8c96f;opacity:1}
+nav.knav .kcta{display:block;background:#e8c96f;color:#1e1c18;text-decoration:none;font-family:system-ui,sans-serif;font-size:14px;font-weight:700;line-height:1.55;letter-spacing:normal;text-transform:none;padding:12px 24px;border-radius:32px;border:0;white-space:nowrap;margin:0}
+nav.knav .kcta:hover{filter:brightness(1.05)}
+@media(max-width:760px){
+  nav.knav .kin{flex-wrap:wrap;height:auto;padding-top:8px;row-gap:0}
+  nav.knav .kcta{display:none}
+  nav.knav .klogo{letter-spacing:1.5px;gap:8px}
+  nav.knav .klogo img{height:36px}
+  nav.knav ul{order:3;width:100%;justify-content:space-between;gap:0;padding:4px 0 10px;font-size:min(3.35vw,14px);white-space:nowrap}
+}
+@media print{nav.knav{display:none}}
