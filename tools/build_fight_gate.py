@@ -36,6 +36,8 @@ rep = [
     ("localStorage.getItem('ddb-bord-kode')", "localStorage.getItem('ashborn-fight-code')"),
     ("err.textContent='Feil kode. Prøv igjen.';", "err.textContent='Wrong code. Try again.';"),
 ]
+rep.append(('for about $1', 'for about&nbsp;$1'))
+rep.append(('</head>', '<style id="nowidow">p,li,dd,figcaption,blockquote,.note,.microtrust,.lead{text-wrap:pretty}h1,h2,h3{text-wrap:balance}</style>\n</head>'))
 for a, b in rep:
     assert s.count(a) == 1, a[:60]
     s = s.replace(a, b)
