@@ -256,6 +256,8 @@
   .tiles h3{font-size:21px;margin:4px 0 6px}
   .tiles p{font-size:15px;color:var(--muted)}
   .tiles .go{display:inline-block;margin-top:12px;font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;color:var(--gold-dark)}
+  .tiles.four{grid-template-columns:repeat(2,1fr);max-width:860px;margin-left:auto;margin-right:auto}
+  @media(max-width:520px){.tiles.four{grid-template-columns:1fr}}
   .nl{max-width:560px;margin:26px auto 0}
   .nl .row{display:flex;gap:10px}
   .nl .row input{flex:1}
@@ -462,10 +464,11 @@
     <div class="center"><div class="kicker">Talks and workshops</div>
     <h2 style="font-size:clamp(23px,3vw,32px)">Book me for your event</h2>
     <p class="lead narrow" style="color:var(--muted)">I give talks at conventions, universities and seminars, and I run hands-on workshops where people learn by playing. Tell me about your event and your audience, and we can shape the session around it.</p></div>
-    <div class="tiles">
+    <div class="tiles four">
       <a href="mailto:contact@kr1publishing.com?subject=Talk%20request%3A%20publishing"><div class="pk">Talk</div><h3>From one book to the top ten</h3><p>How a one-person publisher reached #8 on DriveThruRPG, and what other creators can take from it. Given at SognaCon.</p><span class="go">Request this talk &rarr;</span></a>
       <a href="mailto:contact@kr1publishing.com?subject=Talk%20request%3A%20games%20for%20teaching"><div class="pk">Talk</div><h3>Learning by doing</h3><p>Roleplaying games as a method for teaching history and culture. Given at the University of Bergen in 2026.</p><span class="go">Request this talk &rarr;</span></a>
       <a href="mailto:contact@kr1publishing.com?subject=Workshop%20request%3A%20game%20design"><div class="pk">Workshop</div><h3>Find the core of your game</h3><p>A hands-on session for game designers on finding the core of a roleplaying game, and making time to finish it. Run at Nye Verdener in Drammen in 2026.</p><span class="go">Request a workshop &rarr;</span></a>
+      <a href="mailto:contact@kr1publishing.com?subject=Workshop%20request%3A%20school%20class"><div class="pk">Workshop</div><h3>Roleplaying in the classroom</h3><p>A class plays its way through history together, with Silverheart or Kvad as the game. For schools, museums and history groups.</p><span class="go">Request a school workshop &rarr;</span></a>
     </div>
     <p class="center" style="margin-top:28px"><a class="btn" href="mailto:contact@kr1publishing.com?subject=Speaking%20or%20workshop%20request">Request a talk or workshop</a></p>
   </div>
