@@ -355,39 +355,195 @@
 </style>
 <style id="mobh">.mob{display:none}@media(max-width:760px){.dsk{display:none}.mob{display:inline}h1{font-size:28px !important}h2{font-size:21px !important}}</style>
 <style id="shgame">
-.shhero{text-align:left;padding:54px 0 46px}
-.shtop{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
-.shcopy h1{font-size:clamp(31px,4.3vw,50px)}
-.shcopy p{margin-left:0;margin-right:0}
-.shhero .heroform{margin:24px 0 0}
-.shcover{margin:0;text-align:center}
-.shcover img{width:100%;max-width:380px;height:auto;border-radius:6px;box-shadow:0 22px 44px rgba(30,28,24,.32);display:block;margin:0 auto}
-.shcover figcaption,.cap2,.shmap figcaption{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
-.rolls{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
-.rolls .rn{font-family:system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:6px}
-.shh3{font-size:21px;margin:34px 0 8px}
-.trouble{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.trouble span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14.5px;color:var(--muted)}
-.trouble b{display:block;color:var(--ink);font-size:15.5px}
-.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0 18px;padding:0}
-.steps li{counter-increment:s;font-family:system-ui,sans-serif;font-size:13px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 4px}
-.steps li:before{content:counter(s);display:block;font-weight:700;color:var(--gold-dark);font-size:15px}
-.ex{font-style:italic;color:#3a352c;border-left:3px solid var(--gold);padding-left:14px}
-.shmap{margin:28px auto 30px;max-width:1080px}
-.shmap img{width:100%;height:auto;border-radius:10px;box-shadow:0 16px 36px rgba(30,28,24,.22);display:block}
-.pages{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:26px auto 30px;max-width:1080px}
-.pages figure{margin:0}
-.pages img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 20px rgba(30,28,24,.16);display:block}
-.pages figcaption{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.4}
-.chapters{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
-.chapters div{font-size:15px;color:var(--muted)}
-.chapters b{display:block;color:var(--ink);font-size:16px}
-#launch .heroform{margin-left:auto;margin-right:auto}
+@font-face{font-family:'Unifraktur';font-weight:400;font-display:swap;src:url(/img/silverheart/UnifrakturMaguntia.woff2) format('woff2')}
+@font-face{font-family:'Gelasio';font-weight:400;font-display:swap;src:url(/img/ashborn/Gelasio-Regular.woff2) format('woff2')}
+@font-face{font-family:'Gelasio';font-weight:400;font-style:italic;font-display:swap;src:url(/img/ashborn/Gelasio-Italic.woff2) format('woff2')}
+@font-face{font-family:'Gelasio';font-weight:700;font-display:swap;src:url(/img/ashborn/Gelasio-Bold.woff2) format('woff2')}
+.shg img{height:auto}
+.shg{--n0:#0f141b;--n1:#151c25;--n2:#1b2430;--ln:#2e3a48;--sv:#e6eaef;--tx:#c4cbd4;--mu:#8e99a7;--au:#c9a24a;--au2:#e2c070;--tea:#1f3e42;--pap:#efe7d6;--ink2:#2a2219;--frak:'Unifraktur','UnifrakturMaguntia',Georgia,serif;--ser:'Gelasio',Georgia,serif;--sys:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--n0);color:var(--tx);font-family:var(--ser);font-size:18px;line-height:1.6}
+.shg section{padding:76px 0}
+@media(max-width:620px){.shg section{padding:52px 0}}
+.shg .w{max-width:1120px;margin:0 auto;padding:0 24px}
+.shg .nw{max-width:760px;margin:0 auto}
+.shg p{color:var(--tx)}
+.shg p+p{margin-top:14px}
+.shg .lead{font-size:20px;color:var(--sv)}
+.shg h2{font-family:var(--frak);font-weight:400;font-size:clamp(38px,5vw,58px);line-height:1.05;color:var(--sv);margin:0 0 18px;letter-spacing:.005em;text-wrap:balance}
+.shg h3{font-family:var(--ser);font-weight:700;color:var(--sv)}
+.shg .kick{font-family:var(--ser);font-style:italic;font-size:17px;color:var(--au);margin-bottom:6px}
+.shg .center{text-align:center}
+.shg .band{background:var(--n1);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.shg a{color:var(--au2)}
+.shg .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--au);color:#17120a;border:2px solid var(--au);font-family:var(--sys);font-weight:700;font-size:14px;letter-spacing:.06em;padding:14px 24px;border-radius:6px;cursor:pointer;text-decoration:none;line-height:1.2}
+.shg .btn:hover{background:var(--au2);border-color:var(--au2)}
+.shg .btn.gh{background:transparent;color:var(--au2)}
+.shg .btn.gh:hover{background:var(--au);color:#17120a}
+.shg :focus-visible{outline:2px solid var(--au2);outline-offset:2px}
+/* hero */
+.shg .hero2{position:relative;padding:70px 0 64px;background:linear-gradient(90deg,rgba(15,20,27,.97) 0%,rgba(15,20,27,.9) 36%,rgba(15,20,27,.45) 68%,rgba(15,20,27,.55) 100%),linear-gradient(0deg,#0f141b 0%,transparent 26%),url(/img/silverheart/hero-kongsberg.webp) center 30%/cover no-repeat;border-bottom:1px solid var(--ln)}
+.shg .hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.shg .hero2 .when{font-family:var(--sys);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--au2);font-weight:700}
+.shg .hero2 h1{font-family:var(--frak);font-weight:400;font-size:clamp(64px,10vw,124px);line-height:.92;color:#f4f6f8;margin:14px 0 6px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.shg .hero2 .sub{font-family:var(--ser);font-style:italic;font-size:clamp(20px,2.4vw,27px);color:var(--sv)}
+.shg .hero2 .lead{margin-top:22px;max-width:560px;color:var(--tx);font-size:19px}
+.shg .heroform{margin:26px 0 0;max-width:520px}
+.shg .heroform .row{display:flex;gap:10px}
+.shg .heroform input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 14px;border-radius:6px;border:1px solid #4a5868;background:rgba(10,14,19,.75);color:#fff}
+.shg .heroform input::placeholder{color:#8e99a7}
+.shg .hp{position:absolute;left:-5000px}
+.shg .micro{font-family:var(--sys);font-size:13px;color:var(--mu);margin-top:12px}
+.shg .micro a{color:var(--au2)}
+.shg .by{display:flex;align-items:center;gap:12px;margin-top:22px;font-family:var(--sys);font-size:13.5px;color:var(--mu)}
+.shg .by img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--ln)}
+.shg .by b{display:block;color:var(--sv);font-size:14.5px}
+.shg .mock{margin:0}
+.shg .mock img{width:100%;max-width:560px;margin:0 auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+.shg .mock figcaption{font-family:var(--sys);font-size:12px;color:var(--mu);text-align:center;margin-top:6px}
+@media(max-width:860px){.shg .hero2{padding:40px 0 44px;background:linear-gradient(180deg,rgba(15,20,27,.88),rgba(15,20,27,.82) 55%,#0f141b),url(/img/silverheart/hero-kongsberg.webp) center/cover no-repeat}.shg .hgrid{grid-template-columns:1fr;text-align:center}.shg .hero2 .lead,.shg .heroform{margin-left:auto;margin-right:auto}.shg .by{justify-content:center}.shg .mock{order:-1}.shg .mock img{max-width:380px}}
+@media(max-width:480px){.shg .heroform .row{flex-direction:column}}
+/* proofbar */
+.shg .proof{background:var(--n1);border-bottom:1px solid var(--ln)}
+.shg .proof .w{display:grid;grid-template-columns:repeat(4,1fr);padding-top:26px;padding-bottom:26px;text-align:center}
+.shg .proof .w>div{border-left:1px solid var(--ln);padding:4px 10px}
+.shg .proof .w>div:first-child{border-left:0}
+.shg .proof b{display:block;font-family:var(--frak);font-weight:400;font-size:clamp(30px,3.8vw,44px);color:var(--au2);line-height:1}
+.shg .proof span{display:block;font-family:var(--sys);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx);margin-top:8px}
+@media(max-width:640px){.shg .proof .w{grid-template-columns:1fr 1fr;row-gap:20px}.shg .proof .w>div:nth-child(3){border-left:0}}
+/* splits */
+.shg .split{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.shg .split.rev{grid-template-columns:.9fr 1.1fr}
+@media(max-width:860px){.shg .split,.shg .split.rev{grid-template-columns:1fr;gap:30px}}
+.shg .pg{margin:0}
+.shg .pg img{width:100%;max-width:400px;margin:0 auto;display:block;border-radius:3px;box-shadow:0 26px 46px rgba(0,0,0,.6);transform:rotate(1.6deg)}
+.shg figcaption{font-family:var(--sys);font-size:12.5px;color:var(--mu);text-align:center;margin-top:12px}
+/* rolls */
+.shg .rolls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+@media(max-width:900px){.shg .rolls{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.shg .rolls{grid-template-columns:1fr}}
+.shg .rc{background:var(--n2);border:1px solid var(--ln);border-radius:10px;padding:22px 20px;position:relative;overflow:hidden}
+.shg .rc .die{width:44px;height:44px;border-radius:9px;background:var(--pap);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:7px;margin-bottom:14px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.shg .rc .die i{width:7px;height:7px;border-radius:50%;background:var(--ink2);place-self:center;visibility:hidden}
+.shg .rc .rn{font-family:var(--sys);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--au)}
+.shg .rc h3{font-size:19px;margin:4px 0 8px}
+.shg .rc p{font-size:16px}
+.shg .trouble{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
+@media(max-width:900px){.shg .trouble{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.shg .trouble{grid-template-columns:1fr 1fr}}
+.shg .trouble span{border:1px solid var(--ln);border-top:3px solid #8f3a2b;border-radius:6px;padding:12px 12px;font-size:14.5px;color:var(--mu);background:var(--n0)}
+.shg .trouble b{display:block;color:var(--sv);font-size:15.5px;margin-bottom:2px}
+.shg .h3s{font-size:22px;margin:40px 0 6px}
+/* roles */
+.shg .roles{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+@media(max-width:760px){.shg .roles{grid-template-columns:1fr}}
+.shg .role{background:var(--n2);border:1px solid var(--ln);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.shg .role .art{background:var(--pap);height:360px;display:flex;align-items:flex-end;justify-content:center;padding:66px 18px 0;position:relative}
+.shg .role .art img{max-height:100%;width:auto;max-width:100%;mix-blend-mode:multiply}
+.shg .role .art span{position:absolute;left:18px;top:14px;font-family:var(--frak);font-size:40px;color:var(--ink2);line-height:1}
+.shg .role .txt{padding:22px 22px 24px}
+.shg .role .txt p{font-size:16.5px}
+.shg .bgs{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding:0;list-style:none}
+.shg .bgs li{font-family:var(--sys);font-size:13px;border:1px solid var(--ln);border-radius:20px;padding:5px 11px;color:var(--tx)}
+.shg .bgs li b{color:var(--au2);margin-right:4px}
+.shg .role .txt .cr{font-family:var(--sys);font-size:11.5px;color:var(--mu);margin-top:14px}
+.shg .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:26px 0 20px;padding:0}
+@media(max-width:700px){.shg .steps{grid-template-columns:repeat(5,1fr)}}
+.shg .steps li{counter-increment:s;font-family:var(--sys);font-size:12.5px;text-align:center;border:1px solid var(--ln);border-radius:6px;padding:8px 2px;color:var(--tx);background:var(--n1)}
+.shg .steps li:before{content:counter(s);display:block;font-family:var(--frak);font-size:22px;color:var(--au2);line-height:1.1}
+.shg .ex{font-style:italic;color:var(--sv);border-left:3px solid var(--au);padding-left:16px}
+/* try it now */
+.shg .try{background:linear-gradient(180deg,rgba(15,20,27,.9),rgba(15,20,27,.96)),url(/img/silverheart/map.jpg) center/cover no-repeat}
+.shg .gens{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:start}
+@media(max-width:900px){.shg .gens{grid-template-columns:1fr}}
+.shg .gen h3{font-family:var(--frak);font-weight:400;font-size:34px;color:var(--sv);margin-bottom:4px}
+.shg .gen>p{font-size:16px;margin-bottom:14px}
+.shg .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.shg .chips button{font-family:var(--sys);font-size:13.5px;padding:8px 14px;border-radius:20px;border:1px solid #4a5868;background:transparent;color:var(--tx);cursor:pointer}
+.shg .chips button.on{background:var(--sv);color:var(--n0);border-color:var(--sv)}
+.shg .slip{background:var(--pap);color:var(--ink2);border-radius:4px;padding:22px 22px 18px;box-shadow:0 24px 46px rgba(0,0,0,.6);position:relative;background-image:linear-gradient(rgba(42,34,25,.04) 1px,transparent 1px);background-size:100% 28px}
+.shg .gen:first-child .slip{transform:rotate(-.6deg)}
+.shg .gen:last-child .slip{transform:rotate(.5deg)}
+.shg .gl{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px dotted #a8987c}
+.shg .gl:last-of-type{border-bottom:0}
+.shg .gn{font-family:var(--frak);font-size:21px;color:#7c5f22;line-height:1.1;text-align:center}
+.shg .gl b{display:block;font-family:var(--sys);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6d5d47}
+.shg .gl span{font-size:16px;line-height:1.45;color:var(--ink2)}
+.shg .gl .nm{display:inline;font-family:var(--ser);font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink2)}
+.shg .gd{font-family:var(--sys);font-size:12px;font-weight:700;min-width:38px;height:30px;padding:0 7px;border-radius:6px;border:1px solid #b8a789;background:#fbf7ee;color:#4a3d2c;cursor:pointer;white-space:nowrap}
+.shg .gd:hover{background:#fff;border-color:#7c5f22}
+.shg .gnote{font-family:var(--ser);font-style:italic;font-size:15px;color:#5a4c39;margin:8px 0 6px;padding:8px 0;border-top:1px solid #cbbd9f;border-bottom:1px solid #cbbd9f}
+.shg .glink{font-family:var(--sys);font-style:normal;font-size:13px;font-weight:700;background:none;border:0;color:#7c5f22;text-decoration:underline;cursor:pointer;padding:0}
+.shg .gact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.shg .gact .btn{font-size:13.5px;padding:11px 18px}
+.shg .gfine{font-family:var(--sys);font-size:12.5px;color:var(--mu);margin-top:10px}
+/* map */
+.shg .map{margin:34px auto 0;max-width:1100px}
+.shg .map img{width:100%;border-radius:6px;box-shadow:0 26px 50px rgba(0,0,0,.6);display:block}
+.shg .powers{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+@media(max-width:900px){.shg .powers{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.shg .powers{grid-template-columns:1fr 1fr}}
+.shg .powers div{background:var(--n2);border:1px solid var(--ln);border-radius:8px;padding:14px 12px;font-size:14px;color:var(--mu)}
+.shg .powers b{display:block;font-family:var(--ser);font-size:16px;color:var(--sv);margin-bottom:3px}
+.shg .stand{display:flex;margin-top:22px;border-radius:6px;overflow:hidden;font-family:var(--sys);font-size:12px;text-align:center;border:1px solid var(--ln)}
+.shg .stand span{flex:1;padding:9px 4px;color:#fff}
+/* below ground */
+.shg .deep{background:radial-gradient(ellipse 50% 60% at 30% 40%,rgba(201,162,74,.10),transparent 70%),linear-gradient(180deg,#14282b,#0d1a1c);border-top:1px solid #2c4a4e;border-bottom:1px solid #2c4a4e}
+.shg .deepgrid{display:grid;grid-template-columns:.8fr 1.2fr .8fr;gap:40px;align-items:center}
+@media(max-width:900px){.shg .deepgrid{grid-template-columns:1fr 1fr}.shg .deepgrid .dtxt{grid-column:1/-1;order:-1}}
+.shg .deep figure{margin:0}
+.shg .deep figure img{width:100%;max-width:300px;margin:0 auto;display:block}
+.shg .deep .miner{background:var(--pap);border-radius:6px;padding:16px 12px 0;box-shadow:0 20px 40px rgba(0,0,0,.6);max-width:300px;margin:0 auto}
+.shg .deep .miner img{mix-blend-mode:multiply}
+.shg .deep .huld img{border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.7)}
+.shg .light{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.shg .light div{border:1px solid #2c4a4e;border-radius:8px;padding:12px 14px;font-size:15px;color:var(--tx);background:rgba(0,0,0,.18)}
+.shg .light b{display:block;font-family:var(--frak);font-weight:400;font-size:26px;color:var(--au2);line-height:1.1}
+/* journey */
+.shg .journey{margin:34px auto 0;max-width:1040px;background:var(--n2);border:1px solid var(--ln);border-radius:12px;padding:22px 18px 14px;overflow-x:auto}
+.shg .journey svg{min-width:760px;display:block}
+/* inside */
+.shg .pages{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:34px;align-items:end}
+.shg .pages figure{margin:0}
+.shg .pages img{width:100%;display:block;border-radius:3px;box-shadow:0 18px 34px rgba(0,0,0,.6);background:#fff}
+.shg .pages figure:nth-child(odd) img{transform:rotate(-1.5deg)}
+.shg .pages figure:nth-child(even) img{transform:rotate(1.2deg) translateY(-12px)}
+@media(max-width:860px){.shg .pages{grid-template-columns:repeat(3,1fr)}.shg .pages figure:nth-child(n+4){display:none}}
+@media(max-width:520px){.shg .pages{grid-template-columns:1fr 1fr}.shg .pages figure:nth-child(n+3){display:none}}
+.shg .chapters{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;margin-top:40px}
+@media(max-width:700px){.shg .chapters{grid-template-columns:1fr}}
+.shg .chapters div{font-size:15.5px;color:var(--mu);border-top:1px solid var(--ln);padding-top:12px;display:grid;grid-template-columns:34px 1fr;gap:6px}
+.shg .chapters i{font-style:normal;font-family:var(--frak);font-size:28px;color:var(--au);line-height:1}
+.shg .chapters b{display:block;color:var(--sv);font-size:16.5px}
+/* quotes */
+.shg .quotes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+@media(max-width:760px){.shg .quotes{grid-template-columns:1fr}}
+.shg .quote{background:var(--n2);border:1px solid var(--ln);border-radius:10px;padding:26px 26px 22px;margin:0}
+.shg .quote .st{color:var(--au2);letter-spacing:3px;font-size:18px}
+.shg .quote blockquote{margin:12px 0 0;font-size:19px;line-height:1.5;color:var(--sv)}
+.shg .quote figcaption{text-align:left;margin-top:14px}
+/* faq */
+.shg .faq{max-width:780px;margin:26px auto 0}
+.shg .faq details{border-bottom:1px solid var(--ln);padding:18px 0}
+.shg .faq summary{cursor:pointer;font-family:var(--ser);font-weight:700;font-size:18.5px;color:var(--sv);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.shg .faq summary::-webkit-details-marker{display:none}
+.shg .faq summary:after{content:"+";color:var(--au2);font-size:22px;line-height:1}
+.shg .faq details[open] summary:after{content:"\2013"}
+.shg .faq details p{margin-top:10px;font-size:17px}
+/* shelf */
+.shg .more{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+@media(max-width:1000px){.shg .more{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.shg .more{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}}
+.shg .more a{display:block;text-decoration:none;background:var(--n2);border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.shg .more a:hover{border-color:var(--au)}
+.shg .more img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+.shg .more span{display:block;padding:12px 14px;font-family:var(--sys);font-size:14px;font-weight:700;color:var(--sv)}
+.shg .more small{display:block;font-weight:400;color:var(--mu);font-size:12.5px;margin-top:2px}
+.shg .launch{background:linear-gradient(180deg,rgba(15,20,27,.86),rgba(15,20,27,.94)),url(/img/silverheart/hero-kongsberg.webp) center 60%/cover no-repeat;border-top:1px solid var(--ln)}
+.shg .launch .heroform{margin-left:auto;margin-right:auto}
 .shschools p{color:#cfc6b5}
 .shschools b{color:var(--gold)!important}
 .shschools h2 em{color:#f2ece0}
-@media(max-width:860px){.shtop{grid-template-columns:1fr;gap:28px}.shcover{order:-1}.shcover img{max-width:240px}.rolls{grid-template-columns:1fr 1fr}.trouble{grid-template-columns:1fr 1fr}.pages{grid-template-columns:repeat(3,1fr)}.chapters{grid-template-columns:1fr}}
-@media(max-width:520px){.rolls{grid-template-columns:1fr}.trouble{grid-template-columns:1fr 1fr}.trouble span{font-size:13px;padding:9px 11px}.trouble b{font-size:14.5px}#game .sidebyside img,#adventure .sidebyside img,#characters figure img{max-width:260px;margin:0 auto}.steps{grid-template-columns:repeat(5,1fr);gap:5px}.steps li{font-size:10.5px;padding:6px 2px}.pages{grid-template-columns:1fr 1fr}.shhero{padding:30px 0 34px}}
+@media(max-width:760px){.shg h2{font-size:36px!important}.shg .hero2 h1{font-size:72px!important}}
+@media(prefers-reduced-motion:reduce){.shg *{transition:none!important}}
 </style>
 <link rel="stylesheet" href="/css/site-nav.css">
 <style id="nowidow">p,li,dd,figcaption,blockquote,.note,.microtrust,.lead{text-wrap:pretty}h1,h2,h3{text-wrap:balance}</style>
@@ -404,13 +560,14 @@
   </ul>
   <a class="kcta" href="#launch">Tell me at launch</a>
 </div></nav>
-<div class="hero shhero"><div class="in">
-  <div class="shtop">
-    <div class="shcopy">
-      <div class="kicker">A historical roleplaying game &middot; DriveThruRPG, January 2027</div>
-      <h1><span class="dsk">Live the story, <em style="white-space:nowrap">survive the fall</em></span><span class="mob">Live the story, <em>survive the fall</em></span></h1>
-      <p>Kongsberg, Norway, at the end of the 1700s. The silver is running out, the Silver Works is letting men go, and the poor pay the price. You play Fortune Seekers, widows and dismissed miners deep in debt, who go after the silver the King&rsquo;s men left behind.</p>
-      <form class="heroform" action="https://kr1publishing.us13.list-manage.com/subscribe/post?u=9b8e99b826134f12e16a15a13&amp;id=1eeadea463" method="post" target="_blank">
+<main class="shg">
+<header class="hero2"><div class="w hgrid">
+  <div>
+    <div class="when">A historical roleplaying game &middot; January 2027</div>
+    <h1>Silverheart</h1>
+    <div class="sub">Live the story, survive the fall</div>
+    <p class="lead">Kongsberg, Norway, at the end of the 1700s. The silver is running out, the Silver Works is letting men go, and the poor pay the price. You play Fortune Seekers, widows and dismissed miners deep in debt, who go after the silver the King&rsquo;s men left behind.</p>
+    <form class="heroform" action="https://kr1publishing.us13.list-manage.com/subscribe/post?u=9b8e99b826134f12e16a15a13&amp;id=1eeadea463" method="post" target="_blank">
       <div class="row">
         <input type="email" name="EMAIL" placeholder="you@example.com" required autocomplete="email" aria-label="Your email">
         <button class="btn" type="submit">Tell me at launch</button>
@@ -418,144 +575,194 @@
       <input type="hidden" name="TRACK" value="silverheart">
       <div class="hp" aria-hidden="true"><input type="text" name="b_9b8e99b826134f12e16a15a13_1eeadea463" tabindex="-1" value=""></div>
     </form>
-      <p class="microtrust" style="text-align:left;margin-top:12px;font-size:13px">One email on launch day. Reading Norwegian? The original edition, <a href="/solvhjerte">S&oslash;lvhjerte</a>, is out now.</p>
-      <div class="byline" style="justify-content:flex-start"><img src="byline.jpg" alt="Karl Otto Kristoffersen"><div><b>Karl Otto Kristoffersen</b><span>Written, designed and translated</span></div></div>
-    </div>
-    <figure class="shcover"><img src="img/silverheart/cover.jpg" alt="Silverheart cover, with the townsfolk of Kongsberg in front of the church" width="720" height="1080"><figcaption>Cover by Roger Kristoffersen</figcaption></figure>
+    <p class="micro">One email on launch day, with the link to DriveThruRPG. Reading Norwegian? <a href="/solvhjerte">S&oslash;lvhjerte</a> is out now.</p>
+    <div class="by"><img src="/byline.jpg" alt="Karl Otto Kristoffersen"><div><b>Karl Otto Kristoffersen</b>Written, designed and translated in Kongsberg</div></div>
   </div>
-</div></div>
+  <figure class="mock"><img src="/img/silverheart/mockup-duo.webp" alt="Silverheart as a printed book and on a tablet, with the townsfolk of Kongsberg in front of the church on the cover" width="855" height="675"><figcaption>Cover by Roger Kristoffersen</figcaption></figure>
+</div></header>
 
-<div class="proofbar"><div class="in">
+<div class="proof"><div class="w">
   <div><b>200 pages</b><span>in full colour</span></div>
-  <div><b>74 landmarks</b><span>each with its own events</span></div>
-  <div><b>One D6</b><span>is all the rules need</span></div>
+  <div><b>74 places</b><span>each with its own events</span></div>
+  <div><b>One die</b><span>is all the rules need</span></div>
   <div><b>5/5</b><span>for the Norwegian edition</span></div>
 </div></div>
 
-<section id="game"><div class="in narrow">
-  <div class="kicker">The game</div>
-  <h2><span class="dsk">You are poor, you are in debt, <em>and the silver is in the mountain</em></span><span class="mob">Poor, in debt, <em>and the silver is in the mountain</em></span></h2>
-  <div class="sidebyside">
-    <div>
-      <p class="lead">In 1770 Kongsberg was the second largest town in Norway. By 1805 the Silver Works had shut down most of its mines and poverty ruled the streets. Silverheart is set in that fall.</p>
-      <p>Every Fortune Seeker owes money, and the whole group owes the same creditor. If you do not pay soon, the law will find you, unless the creditor&rsquo;s collectors find you first. So you listen for rumors, slip into closed mines, bribe the watchman and sell thread silver through a merchant&rsquo;s back room, and you try to be out of the shaft before the morning shift arrives.</p>
-      <p>Everything in the book comes from the real town, with real prices, real names and real places, checked with the Norwegian Mining Museum. You learn how people lived because you have to live the way they did to get by.</p>
-    </div>
-    <img src="img/silverheart/page-5.jpg" alt="Page from Silverheart: Kongsberg ruled with an iron fist from Denmark, the commoners struggling below and starving above" loading="lazy">
+<section id="game"><div class="w split">
+  <div>
+    <div class="kick">The game</div>
+    <h2>Poor, in debt, and the silver is in the mountain</h2>
+    <p class="lead">In 1770 Kongsberg was the second largest town in Norway. By 1805 the Silver Works had shut down most of its mines and poverty ruled the streets. Silverheart is set in that fall.</p>
+    <p>Every Fortune Seeker owes money, and the whole group owes the same creditor. If you do not pay soon, the law will find you, unless the creditor&rsquo;s collectors find you first. So you listen for rumors, slip into closed mines, bribe the watchman and sell thread silver through a merchant&rsquo;s back room, and you try to be out of the shaft before the morning shift arrives.</p>
+    <p>Everything in the book comes from the real town, with real prices, real names and real places, checked with the Norwegian Mining Museum.</p>
   </div>
+  <figure class="pg"><img src="/img/silverheart/page-5.jpg" alt="Page from Silverheart: Kongsberg ruled with an iron fist from Denmark, the commoners struggling below and starving above" loading="lazy" width="676" height="1014"></figure>
 </div></section>
 
-<section class="band" id="play"><div class="in narrow">
-  <div class="kicker">How it plays</div>
-  <h2><span class="dsk">One die, <em>and the story keeps moving</em></span><span class="mob">One die, <em>keep moving</em></span></h2>
-  <p class="lead">Silverheart uses ordinary six-sided dice. High is good and low means trouble. The rules answer a question quickly and get out of the way, so the table can spend its time in the town.</p>
+<section class="band" id="play"><div class="w">
+  <div class="nw">
+    <div class="kick">How it plays</div>
+    <h2>One die, and the story keeps moving</h2>
+    <p class="lead">Silverheart uses ordinary six-sided dice. High is good and low means trouble. The rules answer a question quickly and get out of the way, so the table can spend its time in the town.</p>
+  </div>
   <div class="rolls">
-    <div class="rc"><div class="rn">4&ndash;6</div><h3>Action Roll</h3><p>When you try something risky, roll a die. On a 4 to 6 it goes as planned. On a 1 to 3 trouble arises.</p></div>
-    <div class="rc"><div class="rn">always</div><h3>Skill Roll</h3><p>Every Fortune Seeker has one skill from the trade they lost. It always works, and a low roll only decides what it costs.</p></div>
-    <div class="rc"><div class="rn">yes / no</div><h3>Luck Roll</h3><p>When nobody knows the answer, the Game Master asks the die. Is the door locked? Is the watchman still asleep?</p></div>
-    <div class="rc"><div class="rn">1, half, all</div><h3>Group Roll</h3><p>When you work together, one of you, half of you or all of you must succeed, depending on how hard it is.</p></div>
+    <div class="rc"><svg class="dsvg" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true" style="transform:rotate(-6deg)"><rect x="1" y="1" width="38" height="38" rx="8" fill="#efe7d6"/><circle cx="10" cy="10" r="3.6" fill="#2a2219"/><circle cx="30" cy="10" r="3.6" fill="#2a2219"/><circle cx="20" cy="20" r="3.6" fill="#2a2219"/><circle cx="10" cy="30" r="3.6" fill="#2a2219"/><circle cx="30" cy="30" r="3.6" fill="#2a2219"/></svg><div class="rn">4 to 6 succeeds</div><h3>Action Roll</h3><p>When you try something risky, roll a die. On a 4 to 6 it goes as planned. On a 1 to 3 trouble arises.</p></div>
+    <div class="rc"><svg class="dsvg" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true" style="transform:rotate(5deg)"><rect x="1" y="1" width="38" height="38" rx="8" fill="#efe7d6"/><circle cx="10" cy="10" r="3.6" fill="#2a2219"/><circle cx="30" cy="30" r="3.6" fill="#2a2219"/></svg><div class="rn">always works</div><h3>Skill Roll</h3><p>Every Fortune Seeker has one skill from the trade they lost. It always works, and a low roll only decides what it costs.</p></div>
+    <div class="rc"><svg class="dsvg" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true" style="transform:rotate(-3deg)"><rect x="1" y="1" width="38" height="38" rx="8" fill="#efe7d6"/><circle cx="10" cy="10" r="3.6" fill="#2a2219"/><circle cx="20" cy="20" r="3.6" fill="#2a2219"/><circle cx="30" cy="30" r="3.6" fill="#2a2219"/></svg><div class="rn">yes or no</div><h3>Luck Roll</h3><p>When nobody knows the answer, the Game Master asks the die. Is the door locked? Is the watchman still asleep?</p></div>
+    <div class="rc"><svg class="dsvg" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true" style="transform:rotate(7deg)"><rect x="1" y="1" width="38" height="38" rx="8" fill="#efe7d6"/><circle cx="10" cy="10" r="3.6" fill="#2a2219"/><circle cx="30" cy="10" r="3.6" fill="#2a2219"/><circle cx="10" cy="20" r="3.6" fill="#2a2219"/><circle cx="30" cy="20" r="3.6" fill="#2a2219"/><circle cx="10" cy="30" r="3.6" fill="#2a2219"/><circle cx="30" cy="30" r="3.6" fill="#2a2219"/></svg><div class="rn">one, half or all</div><h3>Group Roll</h3><p>When you work together, one of you, half of you or all of you must succeed, depending on how hard it is.</p></div>
   </div>
-  <h3 class="shh3">When a roll fails, something always happens</h3>
-  <p>The Game Master picks one of six kinds of trouble and says it out loud, so the scene keeps going.</p>
-  <div class="trouble"><span><b>Harm</b> someone takes damage</span><span><b>Noticed</b> someone saw it</span><span><b>Delay</b> hours you did not have</span><span><b>Cost</b> something breaks or runs out</span><span><b>Worse position</b> deeper in the shaft</span><span><b>A new problem</b> something else arrives</span></div>
-  <p style="margin-top:18px">There is no combat system. A hewer with a pickaxe has no chance against a soldier with a musket, so you survive by being quicker, by knowing who to ask, or by being somewhere else when the soldiers arrive.</p>
+  <div class="nw">
+    <h3 class="h3s">When a roll fails, something always happens</h3>
+    <p>The Game Master picks one of six kinds of trouble and says it out loud, so the scene keeps going.</p>
+  </div>
+  <div class="trouble"><span><b>Harm</b>someone takes damage</span><span><b>Noticed</b>someone saw it</span><span><b>Delay</b>hours you did not have</span><span><b>Cost</b>something breaks or runs out</span><span><b>Worse position</b>deeper in the shaft</span><span><b>A new problem</b>something else arrives</span></div>
+  <p class="nw" style="margin-top:22px">There is no combat system. A hewer with a pickaxe has no chance against a soldier with a musket, so you survive by being quicker, by knowing who to ask, or by being somewhere else when the soldiers arrive.</p>
 </div></section>
 
-<section id="characters"><div class="in narrow">
-  <div class="kicker">The Fortune Seekers</div>
-  <h2><span class="dsk">Roll up a desperate person <em>in five minutes</em></span><span class="mob">A character <em>in five minutes</em></span></h2>
-  <div class="sidebyside">
-    <div>
-      <p class="lead">Pick a Widow or a Vagabond, or let the die decide. Then work down the sheet from 1 to 10 and let the dice tell you who you were, what you own and how much you owe.</p>
-      <p><b>The Widow</b> lives on a royal pension of 48 shillings a month, enough for a thin barley porridge for herself and her children and nothing more. <b>The Vagabond</b> got a year&rsquo;s wages when the Silver Works let him go, and most of it is gone.</p>
-      <ol class="steps"><li>Type</li><li>Background</li><li>Name</li><li>Money</li><li>Debt</li><li>Notes</li><li>Skill</li><li>Equipment</li><li>Residence</li><li>Creditor</li></ol>
-      <p class="ex">Joe rolls a Vagabond who was a blaster before the cutbacks. He calls him Gunpowder-Morten. Morten has 5 shillings and 30 riksdaler of debt, sleeps in the street, and owns an out-of-tune Hardanger fiddle and a goat that is illegal because it eats from the King&rsquo;s forest. Then the group rolls its creditor together and gets a brutal official.</p>
+<section id="characters"><div class="w">
+  <div class="nw center">
+    <div class="kick">The Fortune Seekers</div>
+    <h2>Two ways to fall out of the Silver Works</h2>
+    <p class="lead">The Widow lost the wage when her husband died underground. The Vagabond lost it when the closure list went up on the wall. Pick one, or let the die decide.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><div class="art"><span>The Widow</span><img src="/img/silverheart/role-widow.webp" alt="A widow in a green dress and white cap, carrying a loaf of bread" loading="lazy" width="600" height="544"></div>
+      <div class="txt"><p>She lives on a royal pension of 48 shillings a month, enough for a thin barley porridge for herself and her children and nothing more. If she remarries, the pension is gone. Before, she was one of these.</p>
+      <ul class="bgs"><li><b>1</b>Maid</li><li><b>2</b>Waitress</li><li><b>3</b>Weaver</li><li><b>4</b>Merchant&rsquo;s help</li><li><b>5</b>Driver</li><li><b>6</b>Housewife</li></ul></div></div>
+    <div class="role"><div class="art"><span>The Vagabond</span><img src="/img/silverheart/role-vagabond.webp" alt="Two miners walking with hammers over their shoulders" loading="lazy" width="600" height="753"></div>
+      <div class="txt"><p>He got a year&rsquo;s wages when the Silver Works let him go, and most of it is gone. What he has left is what the mountain taught him, from simple work as a boy to the blaster&rsquo;s trade with gunpowder.</p>
+      <ul class="bgs"><li><b>1</b>Boy</li><li><b>2</b>Hauler</li><li><b>3</b>Chiseler</li><li><b>4</b>Hewer</li><li><b>5</b>Blaster</li><li><b>6</b>Overseer</li></ul>
+      <p class="cr">Illustration &copy; Fantasi-Fabrikken AS v/ Morten Myklebust</p></div></div>
+  </div>
+  <div class="nw">
+    <ol class="steps"><li>Type</li><li>Back&shy;ground</li><li>Name</li><li>Money</li><li>Debt</li><li>Notes</li><li>Skill</li><li>Equip&shy;ment</li><li>Resi&shy;dence</li><li>Creditor</li></ol>
+    <p class="ex">Joe rolls a Vagabond who was a blaster before the cutbacks. He calls him Gunpowder-Morten. Morten has 5 shillings and 30 riksdaler of debt, sleeps in the street, and owns an out-of-tune Hardanger fiddle and a goat that is illegal because it eats from the King&rsquo;s forest. Then the group rolls its creditor together and gets a brutal official.</p>
+  </div>
+</div></section>
+
+<section class="try" id="try"><div class="w">
+  <div class="nw center">
+    <div class="kick">Try it now, free</div>
+    <h2>Roll a Fortune Seeker and a night of trouble</h2>
+    <p class="lead">These two generators use the real tables from the book. Click any die to roll that line again.</p>
+  </div>
+  <div class="gens">
+    <div class="gen">
+      <h3>A Fortune Seeker</h3>
+      <p>Ten steps, ten rolls, and you have a desperate person with a name, a past and a debt.</p>
+      <div class="chips" role="group" aria-label="Character type"><button type="button" data-type="" class="on">Let the die decide</button><button type="button" data-type="Widow">Widow</button><button type="button" data-type="Vagabond">Vagabond</button></div>
+      <div class="slip" id="gc-out" aria-live="polite"></div>
+      <div class="gact"><button type="button" class="btn" id="gc-roll">Roll a new Fortune Seeker</button><button type="button" class="btn gh" data-copy-out="gc-out">Copy</button></div>
     </div>
-    <figure style="margin:0"><img src="img/silverheart/character-sheet.jpg" alt="The Silverheart character sheet, drawn as a stone wall with three hearts, a work apron, a quill and a rat" loading="lazy"><figcaption class="cap2">Character sheet by Carlos Castilho</figcaption></figure>
+    <div class="gen">
+      <h3>An adventure</h3>
+      <p>A Treasure Hunt with a goal and obstacles, or a sandbox evening that starts with a rumor.</p>
+      <div class="chips" role="group" aria-label="Kind of adventure"><button type="button" data-mode="hunt" class="on">Treasure Hunt</button><button type="button" data-mode="sandbox">Sandbox</button></div>
+      <div class="slip" id="ga-out" aria-live="polite"></div>
+      <div class="gact"><button type="button" class="btn" id="ga-roll">Roll a new adventure</button><button type="button" class="btn gh" data-copy-out="ga-out">Copy</button></div>
+    </div>
   </div>
+  <p class="gfine center">The full book has the rest: the history behind every place, the event tables for all 74 landmarks, factions, downtime and the campaign.</p>
 </div></section>
 
-<section class="band" id="town"><div class="in">
-  <div class="narrow">
-    <div class="kicker">The town</div>
-    <h2><span class="dsk">74 real places, <em>and every one has a story waiting</em></span><span class="mob">74 places, <em>each with a story</em></span></h2>
+<section class="band" id="town"><div class="w">
+  <div class="nw">
+    <div class="kick">The town</div>
+    <h2>74 real places, and every one has a story waiting</h2>
     <p class="lead">The book comes with Geir S&aelig;terbakken&rsquo;s hand-drawn map of old Kongsberg, from the mines on the hill to the toll stations on the roads out of the valley. Every landmark has its history and a table of six events, so the Game Master can roll the moment the Fortune Seekers walk in.</p>
   </div>
-  <figure class="shmap"><img src="img/silverheart/map.jpg" alt="Hand-drawn map of Kongsberg with the river, the mines on the hill and the town around the church" loading="lazy"><figcaption>The map of Kongsberg by Geir S&aelig;terbakken</figcaption></figure>
-  <div class="narrow">
-    <h3 class="shh3">Six powers decide how your week goes</h3>
-    <p>The Mining Authority, the mining commoners, the merchants, the Church, the garrison and the silver thieves all want something from you. Your standing with each of them runs from Hostile to Trusted, and every week the town moves whether you were watching or not. Grain goes up, a closure list is posted, or a merchant looks for someone discreet to move something.</p>
+  <figure class="map"><img src="/img/silverheart/map.jpg" alt="Hand-drawn map of Kongsberg with the river, the mines on the hill and the town around the church" loading="lazy" width="1600" height="1131"><figcaption>The map of Kongsberg by Geir S&aelig;terbakken</figcaption></figure>
+  <div class="nw">
+    <h3 class="h3s">Six powers decide how your week goes</h3>
+    <p>Each of them wants something from you, and every week the town moves whether you were watching or not. Grain goes up, a closure list is posted, or a merchant looks for someone discreet to move something.</p>
   </div>
+  <div class="powers"><div><b>The Mining Authority</b>owns the mountain</div><div><b>The mining commoners</b>your own people</div><div><b>The merchants</b>buy, sell and lend</div><div><b>The Church</b>sees every sin</div><div><b>The garrison</b>keeps the order</div><div><b>The silver thieves</b>ask no questions</div></div>
+  <div class="stand" aria-label="Standing with a faction runs from Hostile to Trusted"><span style="background:#7a2f23">Hostile</span><span style="background:#5b3a30">Wary</span><span style="background:#3a4552">Neutral</span><span style="background:#4f5d44">Friendly</span><span style="background:#7c6526">Trusted</span></div>
 </div></section>
 
-<section id="campaign"><div class="in narrow">
-  <div class="kicker">The campaign</div>
-  <h2><span class="dsk">From debt slave <em>to debt free</em></span><span class="mob">From debt slave <em>to debt free</em></span></h2>
-  <p class="lead">One evening is a full game, and the town is built to be played again and again with the same Fortune Seekers.</p>
-  <div class="pipeline">
-    <div class="pl"><div class="m">1. A job</div><div class="t">A rumor worth silver<span>The Fortune Seekers hear of something and go after it, over one or two sessions.</span></div></div>
-    <div class="pl"><div class="m">2. The return</div><div class="t">Sell, pay, keep the rest<span>Back in town they sell what they carried and pay what they owe.</span></div></div>
-    <div class="pl"><div class="m">3. Downtime</div><div class="t">A week of ordinary life<span>Each Fortune Seeker takes one action. Work, mend, hunt for ore in the old dumps, or tend a friendship.</span></div></div>
-    <div class="pl"><div class="m">4. The town moves</div><div class="t">Kongsberg changed while you were busy<span>Roll on a faction table and let the result shape what comes next.</span></div></div>
-    <div class="pl"><div class="m">5. Again</div><div class="t">The next job grows out of the last<span>A new debt, a door that was closed, or a rumor somebody let slip.</span></div></div>
+<section class="deep" id="below"><div class="w deepgrid">
+  <figure class="miner"><img src="/img/silverheart/miner.webp" alt="A miner in black uniform with a hammer and a tallow lamp" loading="lazy" width="480" height="1282"></figure>
+  <div class="dtxt">
+    <div class="kick">Below ground</div>
+    <h2>The mountain gives, and the mountain takes</h2>
+    <p class="lead">A whole chapter follows the silver from rock to coin, from prospecting and fire-setting to the crushing mill and the smelter, and shows how hard the work was for the people who did it.</p>
+    <p>Down there the miners believed in the Mine Huldra, a woman of the deep who guarded the silver and showed it when the time was right. Nobody swore or whistled in the shaft, because she did not like it, and a rooster&rsquo;s crow in the rock or a woman in a white dress was a warning of danger.</p>
+    <div class="light"><div><b>1 hour</b>of light from a pine torch</div><div><b>8 hours</b>of light from a tallow lamp</div></div>
   </div>
-  <p style="margin-top:22px">The day the last payment is made, your creditor makes a mark in a book, and for the first time in your adult life nobody in Kongsberg has a claim on your wages. The game goes on from there. Each Fortune Seeker picks an ambition, such as a place at the Mining Academy for a son, a place among your own, or a ticket out of the valley, and works toward it one downtime at a time.</p>
+  <figure class="huld"><img src="/img/silverheart/huldra.webp" alt="The Mine Huldra, a pale woman in black, watching from a crack in the rock" loading="lazy" width="480" height="1113"><figcaption>Illustrations &copy; Fantasi-Fabrikken AS v/ Morten Myklebust</figcaption></figure>
 </div></section>
 
-<section class="band" id="inside"><div class="in">
-  <div class="narrow">
-    <div class="kicker">Inside the book</div>
-    <h2><span class="dsk">Everything you need <em>to run a whole town</em></span><span class="mob">Everything <em>for a whole town</em></span></h2>
+<section id="campaign"><div class="w">
+  <div class="nw">
+    <div class="kick">The campaign</div>
+    <h2>From debt slave to debt free</h2>
+    <p class="lead">One evening is a full game, and the town is built to be played again and again with the same Fortune Seekers.</p>
+  </div>
+  <div class="journey"><svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Silverheart campaign loop: a job, the return, downtime, the town moves, and again, while the debt shrinks from 60 riksdaler to debt free"><path d="M50,90 C80,50 90,62 110,70 S250,120 305,110 S440,50 500,70 S640,130 695,110 S840,48 890,70 S950,110 970,90" fill="none" stroke="#c9a24a" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round"/><circle cx="110" cy="70" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="110" y="81" text-anchor="middle" font-family="Unifraktur,Georgia,serif" font-size="31" fill="#e2c070">1</text><text x="110" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">A job</text><text x="110" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">A rumor worth silver</text><circle cx="305" cy="110" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="305" y="121" text-anchor="middle" font-family="Unifraktur,Georgia,serif" font-size="31" fill="#e2c070">2</text><text x="305" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">The return</text><text x="305" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">Sell, pay what you owe</text><circle cx="500" cy="70" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="500" y="81" text-anchor="middle" font-family="Unifraktur,Georgia,serif" font-size="31" fill="#e2c070">3</text><text x="500" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">Downtime</text><text x="500" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">A week of ordinary life</text><circle cx="695" cy="110" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="695" y="121" text-anchor="middle" font-family="Unifraktur,Georgia,serif" font-size="31" fill="#e2c070">4</text><text x="695" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">The town moves</text><text x="695" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">Roll the factions</text><circle cx="890" cy="70" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="890" y="81" text-anchor="middle" font-family="Unifraktur,Georgia,serif" font-size="31" fill="#e2c070">5</text><text x="890" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">Again</text><text x="890" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">The next job grows from the last</text><text x="60" y="238" font-family="system-ui,sans-serif" font-size="12" letter-spacing="1.5" fill="#8e99a7">THE DEBT, ONE JOB AT A TIME</text><rect x="60" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="1.00"/><text x="110.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">60 rd</text><rect x="178" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.91"/><text x="228.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">52 rd</text><rect x="296" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.84"/><text x="346.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">45 rd</text><rect x="414" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.71"/><text x="464.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">33 rd</text><rect x="532" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.61"/><text x="582.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">24 rd</text><rect x="650" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.48"/><text x="700.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">12 rd</text><rect x="768" y="252" width="160" height="26" rx="4" fill="none" stroke="#e2c070" stroke-width="2"/><text x="848.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#e2c070">Debt free</text><text x="60" y="310" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">Example only. Each Fortune Seeker rolls a debt of 10 to 60 riksdaler and pays it down in their own time.</text></svg></div>
+  <p class="nw" style="margin-top:26px">The day the last payment is made, your creditor makes a mark in a book, and for the first time in your adult life nobody in Kongsberg has a claim on your wages. The game goes on from there. Each Fortune Seeker picks an ambition, such as a place at the Mining Academy for a son, a place among your own, or a ticket out of the valley, and works toward it one downtime at a time.</p>
+</div></section>
+
+<section class="band" id="inside"><div class="w">
+  <div class="nw center">
+    <div class="kick">Look inside</div>
+    <h2>Everything you need to run a whole town</h2>
   </div>
   <div class="pages">
-    <figure><img src="img/silverheart/page-49.jpg" alt="Example of character creation" loading="lazy"><figcaption>Example of character creation</figcaption></figure>
-    <figure><img src="img/silverheart/page-89.jpg" alt="The town center map" loading="lazy"><figcaption>The town center, enlarged</figcaption></figure>
-    <figure><img src="img/silverheart/page-76.jpg" alt="The crushing mill, a historical drawing" loading="lazy"><figcaption>How silver went from rock to coin</figcaption></figure>
-    <figure><img src="img/silverheart/page-109.jpg" alt="Landmark pages with event tables" loading="lazy"><figcaption>Landmarks with their events</figcaption></figure>
-    <figure><img src="img/silverheart/page-187.jpg" alt="Call of the Deep, the adventure" loading="lazy"><figcaption>Call of the Deep</figcaption></figure>
+    <figure><img src="/img/silverheart/page-49.jpg" alt="Example of character creation" loading="lazy" width="676" height="1014"><figcaption>Character creation</figcaption></figure>
+    <figure><img src="/img/silverheart/page-89.jpg" alt="The town center map" loading="lazy" width="676" height="1014"><figcaption>The town center</figcaption></figure>
+    <figure><img src="/img/silverheart/page-76.jpg" alt="The crushing mill, a historical drawing" loading="lazy" width="676" height="1014"><figcaption>From rock to coin</figcaption></figure>
+    <figure><img src="/img/silverheart/page-109.jpg" alt="Landmark pages with event tables" loading="lazy" width="676" height="1014"><figcaption>Landmarks and events</figcaption></figure>
+    <figure><img src="/img/silverheart/page-187.jpg" alt="Call of the Deep, the adventure" loading="lazy" width="676" height="1014"><figcaption>Call of the Deep</figcaption></figure>
   </div>
-  <div class="narrow">
-    <div class="chapters">
-      <div><b>1. Introduction</b> What the game is, and the history you need to play.</div>
-      <div><b>2. How to Play</b> The rules, and how a session runs from the first question to the end.</div>
-      <div><b>3. Fortune Seekers</b> The Widow, the Vagabond and the tables that make them.</div>
-      <div><b>4. Life and Bustle</b> The sounds and smells of the town, housing, prices and townsfolk.</div>
-      <div><b>5. Below Ground</b> How silver went from rock to coin, and how hard the work was.</div>
-      <div><b>6. The Mining Town</b> All 74 landmarks, from the church and the taverns to the mines.</div>
-      <div><b>7. Running the Game</b> Treasure hunts, sandbox play, factions, downtime and the campaign.</div>
-      <div><b>8. Ready to Play</b> A complete adventure with maps, and sheets you can copy.</div>
-    </div>
+  <div class="chapters">
+    <div><i>1</i><span><b>Introduction</b>What the game is, and the history you need to play.</span></div>
+    <div><i>2</i><span><b>How to Play</b>The rules, and how a session runs from the first question to the end.</span></div>
+    <div><i>3</i><span><b>Fortune Seekers</b>The Widow, the Vagabond and the tables that make them.</span></div>
+    <div><i>4</i><span><b>Life and Bustle</b>The sounds and smells of the town, housing, prices and townsfolk.</span></div>
+    <div><i>5</i><span><b>Below Ground</b>How silver went from rock to coin, and how hard the work was.</span></div>
+    <div><i>6</i><span><b>The Mining Town</b>All 74 landmarks, from the church and the taverns to the mines.</span></div>
+    <div><i>7</i><span><b>Running the Game</b>Treasure hunts, sandbox play, factions, downtime and the campaign.</span></div>
+    <div><i>8</i><span><b>Ready to Play</b>A complete adventure with maps, and sheets you can copy.</span></div>
   </div>
 </div></section>
 
-<section id="adventure"><div class="in narrow">
-  <div class="kicker">Play it the first night</div>
-  <h2><span class="dsk">Call of the Deep, <em>a complete adventure</em></span><span class="mob">Call of the Deep</span></h2>
-  <div class="sidebyside">
-    <div>
-      <p class="lead">A Treasure Hunt for three to five Fortune Seekers and a Game Master, played in one evening of two to four hours.</p>
-      <p>A payment of 10 riksdaler is due within a few days, and a merchant swears that silver was left in the rock when Segen Gottes Mine closed in a hurry in 1778. The Fortune Seekers must find out where it is, get inside, bring it out and sell it before anyone in authority finds out.</p>
-      <p>In the way stand a widow who holds the key and needs money to bury her husband, three former miners who want the same silver, and a mountain with bad air and rotten ladders. The adventure comes with maps of the houses and the mine.</p>
-    </div>
-    <img src="img/silverheart/page-188.jpg" alt="Call of the Deep, with house maps of the tavern and the foreman's house" loading="lazy">
+<section id="adventure"><div class="w split rev">
+  <figure class="pg"><img src="/img/silverheart/page-188.jpg" alt="Call of the Deep, with house maps of the tavern and the foreman's house" loading="lazy" width="676" height="1014" style="transform:rotate(-1.6deg)"></figure>
+  <div>
+    <div class="kick">Play it the first night</div>
+    <h2>Call of the Deep</h2>
+    <p class="lead">A complete Treasure Hunt for three to five Fortune Seekers and a Game Master, played in one evening of two to four hours.</p>
+    <p>A payment of 10 riksdaler is due within a few days, and a merchant swears that silver was left in the rock when Segen Gottes Mine closed in a hurry in 1778. The Fortune Seekers must find out where it is, get inside, bring it out and sell it before anyone in authority finds out.</p>
+    <p>In the way stand a widow who holds the key and needs money to bury her husband, three former miners who want the same silver, and a mountain with bad air and rotten ladders. The adventure comes with maps of the houses and the mine.</p>
   </div>
 </div></section>
 
-<section class="dark" id="voices"><div class="in">
-  <blockquote>&ldquo;Instead of using history as backdrop, it drops players into the daily lives of miners, debtors, merchants, and townsfolk, with local detail, illustrations, and a gorgeous map.&rdquo;<cite>Vegard, verified review of the Norwegian edition on DriveThruRPG</cite></blockquote>
-  <blockquote style="margin-top:34px">&ldquo;Lovely art! and the rules are easily understood. I like the gameplay too, and all together, this makes a perfect rpg for a night of dice with friends.&rdquo;<cite>Thomas, verified review of the Norwegian edition on DriveThruRPG</cite></blockquote>
+<section class="band" id="voices"><div class="w">
+  <div class="nw center"><div class="kick">What players say</div><h2>Reviews of the Norwegian edition</h2></div>
+  <div class="quotes">
+    <figure class="quote"><div class="st" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Instead of using history as backdrop, it drops players into the daily lives of miners, debtors, merchants, and townsfolk, with local detail, illustrations, and a gorgeous map.&rdquo;</blockquote><figcaption>Vegard, verified review on DriveThruRPG</figcaption></figure>
+    <figure class="quote"><div class="st" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Lovely art! and the rules are easily understood. I like the gameplay too, and all together, this makes a perfect rpg for a night of dice with friends.&rdquo;</blockquote><figcaption>Thomas, verified review on DriveThruRPG</figcaption></figure>
+  </div>
 </div></section>
 
-<section id="behind"><div class="in narrow">
-  <div class="kicker">Who made it</div>
-  <h2><span class="dsk">Made in Kongsberg <em>by a Kongsberg family</em></span><span class="mob">Made in <em>Kongsberg</em></span></h2>
-  <p>I wrote Silverheart for the 400th anniversary of my hometown in 2024, with support from the Municipality of Kongsberg and expert help from the Norwegian Mining Museum. The cover is by my father, Roger Kristoffersen, and the map is by my brother, Geir S&aelig;terbakken. The character sheet is by Carlos Castilho. For the English edition I translated and revised the whole book, and added factions, downtime, the campaign and a new adventure.</p>
-  <p>Silverheart comes with an open third-party license. You can publish your own adventures for it, or take the format and the rules and use them for your own town and its history. I would love to play that game.</p>
+<section id="behind"><div class="w split">
+  <div>
+    <div class="kick">Who made it</div>
+    <h2>Made in Kongsberg by a Kongsberg family</h2>
+    <p>I wrote Silverheart for the 400th anniversary of my hometown in 2024, with support from the Municipality of Kongsberg and expert help from the Norwegian Mining Museum. The cover is by my father, Roger Kristoffersen, and the map is by my brother, Geir S&aelig;terbakken. The character sheet is by Carlos Castilho. For the English edition I translated and revised the whole book, and added factions, downtime, the campaign and a new adventure.</p>
+    <p>Silverheart comes with an open third-party license. You can publish your own adventures for it, or take the format and the rules and use them for your own town and its history. I would love to play that game.</p>
+  </div>
+  <figure class="pg"><img src="/img/silverheart/character-sheet.jpg" alt="The Silverheart character sheet, drawn as a stone wall with three hearts, a work apron, a quill and a rat" loading="lazy" width="620" height="882"><figcaption>Character sheet by Carlos Castilho</figcaption></figure>
 </div></section>
 
-<section class="band" id="launch"><div class="in narrow center">
-  <div class="kicker">DriveThruRPG, January 2027</div>
-  <h2><span class="dsk">Be there <em>on launch day</em></span><span class="mob">Be there <em>on launch day</em></span></h2>
+<section class="band" id="faq"><div class="w">
+  <div class="nw center"><div class="kick">Before you buy</div><h2>Questions</h2></div>
+  <div class="faq"><details><summary>What do I need to play?</summary><p>The book, a handful of ordinary six-sided dice, pencils and a copy of the character sheet for each player. One person is the Game Master. Call of the Deep, the adventure in the book, is written for three to five Fortune Seekers.</p></details><details><summary>Do I need to know Norwegian history?</summary><p>No. The first chapter gives you the history you need to play, and the rest of the book explains the town as you go, from what bread cost to who ran the mines. You learn it by playing.</p></details><details><summary>Is there combat?</summary><p>There is no combat system. A hewer with a pickaxe has no chance against a soldier with a musket, so the Fortune Seekers survive by being quick, by knowing who to ask, or by being somewhere else when the soldiers arrive.</p></details><details><summary>How is it different from the Norwegian edition?</summary><p>Silverheart is S&oslash;lvhjerte translated and revised for English-speaking tables. It adds factions, downtime, a full campaign structure and a new adventure, Call of the Deep.</p></details><details><summary>Was AI used to make the book?</summary><p>No. I wrote S&oslash;lvhjerte by hand and translated the English edition myself, and every illustration in the book is by a human artist.</p></details><details><summary>Can I use it in a classroom?</summary><p>Yes. Three schools already use it with a school license. Read more under <a href='#schools'>Silverheart for schools</a> further down this page.</p></details><details><summary>Can I publish my own adventures for it?</summary><p>Yes. Silverheart comes with an open third-party license, so you can publish adventures for it, or take the format and the rules and use them for your own town and its history.</p></details></div>
+</div></section>
+
+<section class="launch" id="launch"><div class="w nw center">
+  <div class="kick">DriveThruRPG, January 2027</div>
+  <h2>Be there on launch day</h2>
   <p class="lead" style="max-width:600px;margin:0 auto">Leave your email and I will tell you the day Silverheart is out, with the link to the book.</p>
   <form class="heroform" action="https://kr1publishing.us13.list-manage.com/subscribe/post?u=9b8e99b826134f12e16a15a13&amp;id=1eeadea463" method="post" target="_blank">
       <div class="row">
@@ -565,8 +772,18 @@
       <input type="hidden" name="TRACK" value="silverheart">
       <div class="hp" aria-hidden="true"><input type="text" name="b_9b8e99b826134f12e16a15a13_1eeadea463" tabindex="-1" value=""></div>
     </form>
-  <p class="microtrust">One email on launch day, and you can leave whenever you like.</p>
+  <p class="micro">One email on launch day, and you can leave whenever you like.</p>
 </div></section>
+
+<section id="more"><div class="w">
+  <div class="center"><div class="kick">More from KR1</div><h2>On the same shelf</h2></div>
+  <div class="more"><a href="/grunder"><img src="/img/series/og-grunder.jpg" alt="" loading="lazy" width="1200" height="630"><span>Gr&uuml;nder<small>A one-shot OSR adventure</small></span></a><a href="/westmarches"><img src="/img/series/og-westmarches.jpg?v=7" alt="" loading="lazy" width="1200" height="630"><span>West Marches<small>Open table campaigns</small></span></a><a href="/hexcrawl"><img src="/img/series/og-hexcrawl.jpg?v=6" alt="" loading="lazy" width="1200" height="630"><span>Hexcrawl<small>Wilderness exploration</small></span></a><a href="/ashborn"><img src="/img/ashborn/og-ashborn.jpg" alt="" loading="lazy" width="1200" height="630"><span>Ashborn<small>Coming to BackerKit 2027</small></span></a></div>
+</div></section>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I need to play?", "acceptedAnswer": {"@type": "Answer", "text": "The book, a handful of ordinary six-sided dice, pencils and a copy of the character sheet for each player. One person is the Game Master. Call of the Deep, the adventure in the book, is written for three to five Fortune Seekers."}}, {"@type": "Question", "name": "Do I need to know Norwegian history?", "acceptedAnswer": {"@type": "Answer", "text": "No. The first chapter gives you the history you need to play, and the rest of the book explains the town as you go, from what bread cost to who ran the mines. You learn it by playing."}}, {"@type": "Question", "name": "Is there combat?", "acceptedAnswer": {"@type": "Answer", "text": "There is no combat system. A hewer with a pickaxe has no chance against a soldier with a musket, so the Fortune Seekers survive by being quick, by knowing who to ask, or by being somewhere else when the soldiers arrive."}}, {"@type": "Question", "name": "How is it different from the Norwegian edition?", "acceptedAnswer": {"@type": "Answer", "text": "Silverheart is Sølvhjerte translated and revised for English-speaking tables. It adds factions, downtime, a full campaign structure and a new adventure, Call of the Deep."}}, {"@type": "Question", "name": "Was AI used to make the book?", "acceptedAnswer": {"@type": "Answer", "text": "No. I wrote Sølvhjerte by hand and translated the English edition myself, and every illustration in the book is by a human artist."}}, {"@type": "Question", "name": "Can I use it in a classroom?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Three schools already use it with a school license. Read more under Silverheart for schools further down this page."}}, {"@type": "Question", "name": "Can I publish my own adventures for it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Silverheart comes with an open third-party license, so you can publish adventures for it, or take the format and the rules and use them for your own town and its history."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Silverheart", "alternateName": "Live the story, survive the fall", "author": {"@type": "Person", "name": "Karl Otto Kristoffersen"}, "illustrator": [{"@type": "Person", "name": "Roger Kristoffersen"}, {"@type": "Person", "name": "Geir Sæterbakken"}, {"@type": "Person", "name": "Carlos Castilho"}], "publisher": {"@type": "Organization", "name": "KR1 Publishing"}, "numberOfPages": 200, "genre": "Tabletop roleplaying game", "inLanguage": "en", "image": "https://www.kr1publishing.com/img/silverheart/cover.jpg", "url": "https://www.kr1publishing.com/silverheart"}</script>
+<script src="/silverheart/tables.js" defer></script>
+<script src="/silverheart/generators.js" defer></script>
 
 <section class="dark shschools" id="schools"><div class="in narrow center">
   <div class="kicker" style="color:var(--gold)">Silverheart in schools</div>
