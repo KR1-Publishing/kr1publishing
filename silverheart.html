@@ -355,12 +355,13 @@
 </style>
 <style id="mobh">.mob{display:none}@media(max-width:760px){.dsk{display:none}.mob{display:inline}h1{font-size:28px !important}h2{font-size:21px !important}}</style>
 <style id="shgame">
+@font-face{font-family:'IM Fell English';font-weight:400;font-display:swap;src:url(/img/silverheart/IMFellEnglish.woff2) format('woff2')}
 @font-face{font-family:'Old London';font-weight:400;font-display:swap;src:url(/img/silverheart/OldLondon.woff2) format('woff2')}
 @font-face{font-family:'Gelasio';font-weight:400;font-display:swap;src:url(/img/ashborn/Gelasio-Regular.woff2) format('woff2')}
 @font-face{font-family:'Gelasio';font-weight:400;font-style:italic;font-display:swap;src:url(/img/ashborn/Gelasio-Italic.woff2) format('woff2')}
 @font-face{font-family:'Gelasio';font-weight:700;font-display:swap;src:url(/img/ashborn/Gelasio-Bold.woff2) format('woff2')}
 .shg img{height:auto}
-.shg{--n0:#0f141b;--n1:#151c25;--n2:#1b2430;--ln:#2e3a48;--sv:#e6eaef;--tx:#c4cbd4;--mu:#8e99a7;--au:#c9a24a;--au2:#e2c070;--tea:#1f3e42;--pap:#efe7d6;--ink2:#2a2219;--frak:'Old London',Georgia,serif;--ser:'Gelasio',Georgia,serif;--sys:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--n0);color:var(--tx);font-family:var(--ser);font-size:18px;line-height:1.6}
+.shg{--n0:#0f141b;--n1:#151c25;--n2:#1b2430;--ln:#2e3a48;--sv:#e6eaef;--tx:#c4cbd4;--mu:#8e99a7;--au:#c9a24a;--au2:#e2c070;--tea:#1f3e42;--pap:#efe7d6;--ink2:#2a2219;--frak:'Old London',Georgia,serif;--head:'IM Fell English',Georgia,serif;--ser:'Gelasio',Georgia,serif;--sys:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--n0);color:var(--tx);font-family:var(--ser);font-size:18px;line-height:1.6}
 .shg section{padding:76px 0}
 @media(max-width:620px){.shg section{padding:52px 0}}
 .shg .w{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -368,7 +369,7 @@
 .shg p{color:var(--tx)}
 .shg p+p{margin-top:14px}
 .shg .lead{font-size:20px;color:var(--sv)}
-.shg h2{font-family:var(--frak);font-weight:400;font-size:clamp(38px,5vw,58px);line-height:1.12;color:var(--sv);margin:0 0 24px;letter-spacing:.005em;text-wrap:balance}
+.shg h2{font-family:var(--head);font-weight:400;font-size:clamp(38px,5vw,58px);line-height:1.12;color:var(--sv);margin:0 0 24px;letter-spacing:.005em;text-wrap:balance}
 .shg h3{font-family:var(--ser);font-weight:700;color:var(--sv)}
 .shg .kick{font-family:var(--ser);font-style:italic;font-size:17px;color:var(--au);margin-bottom:6px}
 .shg .center{text-align:center}
@@ -406,9 +407,9 @@
 .shg .proof .w{display:grid;grid-template-columns:repeat(4,1fr);padding-top:26px;padding-bottom:26px;text-align:center}
 .shg .proof .w>div{border-left:1px solid var(--ln);padding:4px 10px}
 .shg .proof .w>div:first-child{border-left:0}
-.shg .proof b{display:block;font-family:var(--frak);font-weight:400;font-size:clamp(30px,3.8vw,44px);color:var(--au2);line-height:1}
-.shg .proof span{display:block;font-family:var(--sys);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx);margin-top:8px}
-@media(max-width:640px){.shg .proof .w{grid-template-columns:1fr 1fr;row-gap:20px}.shg .proof .w>div:nth-child(3){border-left:0}}
+.shg .proof b{display:block;white-space:nowrap;font-family:var(--ser);font-weight:700;font-size:clamp(22px,2.5vw,31px);color:var(--au2);line-height:1}
+.shg .proof span{display:block;text-wrap:balance;font-family:var(--sys);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx);margin-top:8px}
+@media(max-width:640px){.shg .proof .w{grid-template-columns:1fr 1fr;row-gap:20px}.shg .proof b{font-size:21px}.shg .proof .w>div:nth-child(3){border-left:0}}
 /* splits */
 .shg .split{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
 .shg .split.rev{grid-template-columns:.9fr 1.1fr}
@@ -438,7 +439,7 @@
 .shg .role{background:var(--n2);border:1px solid var(--ln);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .shg .role .art{background:var(--pap);height:360px;display:flex;align-items:flex-end;justify-content:center;padding:66px 18px 0;position:relative}
 .shg .role .art img{max-height:100%;width:auto;max-width:100%;mix-blend-mode:multiply}
-.shg .role .art span{position:absolute;left:18px;top:14px;font-family:var(--frak);font-size:40px;color:var(--ink2);line-height:1}
+.shg .role .art span{position:absolute;left:18px;top:14px;font-family:var(--head);font-size:40px;color:var(--ink2);line-height:1}
 .shg .role .txt{padding:22px 22px 24px}
 .shg .role .txt p{font-size:16.5px}
 .shg .bgs{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding:0;list-style:none}
@@ -448,13 +449,13 @@
 .shg .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:26px 0 20px;padding:0}
 @media(max-width:700px){.shg .steps{grid-template-columns:repeat(5,1fr)}}
 .shg .steps li{counter-increment:s;font-family:var(--sys);font-size:12.5px;text-align:center;border:1px solid var(--ln);border-radius:6px;padding:8px 2px;color:var(--tx);background:var(--n1)}
-.shg .steps li:before{content:counter(s);display:block;font-family:var(--frak);font-size:22px;color:var(--au2);line-height:1.1}
+.shg .steps li:before{content:counter(s);display:block;font-family:var(--head);font-size:22px;color:var(--au2);line-height:1.1}
 .shg .ex{margin-top:34px;font-style:italic;color:var(--sv);border-left:3px solid var(--au);padding-left:16px}
 /* try it now */
 .shg .try{background:linear-gradient(180deg,rgba(15,20,27,.9),rgba(15,20,27,.96)),url(/img/silverheart/map.jpg) center/cover no-repeat}
 .shg .gens{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:start}
 @media(max-width:900px){.shg .gens{grid-template-columns:1fr}}
-.shg .gen h3{font-family:var(--frak);font-weight:400;font-size:34px;color:var(--sv);margin-bottom:4px}
+.shg .gen h3{font-family:var(--head);font-weight:400;font-size:34px;color:var(--sv);margin-bottom:4px}
 .shg .gen>p{font-size:16px;margin-bottom:14px}
 .shg .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .shg .chips button{font-family:var(--sys);font-size:13.5px;padding:8px 14px;border-radius:20px;border:1px solid #4a5868;background:transparent;color:var(--tx);cursor:pointer}
@@ -464,7 +465,7 @@
 .shg .gen:last-child .slip{transform:rotate(.5deg)}
 .shg .gl{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px dotted #a8987c}
 .shg .gl:last-of-type{border-bottom:0}
-.shg .gn{font-family:var(--frak);font-size:21px;color:#7c5f22;line-height:1.1;text-align:center}
+.shg .gn{font-family:var(--ser);font-weight:700;font-size:17px;color:#7c5f22;line-height:1.1;text-align:center}
 .shg .gl b{display:block;font-family:var(--sys);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6d5d47}
 .shg .gl span{font-size:16px;line-height:1.45;color:var(--ink2)}
 .shg .gl .nm{display:inline;font-family:var(--ser);font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink2)}
@@ -496,7 +497,7 @@
 .shg .deep .huld img{border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.7)}
 .shg .light{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .shg .light div{border:1px solid #2c4a4e;border-radius:8px;padding:12px 14px;font-size:15px;color:var(--tx);background:rgba(0,0,0,.18)}
-.shg .light b{display:block;font-family:var(--frak);font-weight:400;font-size:26px;color:var(--au2);line-height:1.1}
+.shg .light b{display:block;font-family:var(--head);font-weight:400;font-size:26px;color:var(--au2);line-height:1.1}
 /* journey */
 .shg .journey{margin:34px auto 0;max-width:1040px;background:var(--n2);border:1px solid var(--ln);border-radius:12px;padding:22px 18px 14px;overflow-x:auto}
 .shg .journey svg{min-width:760px;display:block}
@@ -511,7 +512,7 @@
 .shg .chapters{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;margin-top:40px}
 @media(max-width:700px){.shg .chapters{grid-template-columns:1fr}}
 .shg .chapters div{font-size:15.5px;color:var(--mu);border-top:1px solid var(--ln);padding-top:12px;display:grid;grid-template-columns:34px 1fr;gap:6px}
-.shg .chapters i{font-style:normal;font-family:var(--frak);font-size:28px;color:var(--au);line-height:1}
+.shg .chapters i{font-style:normal;font-family:var(--head);font-size:28px;color:var(--au);line-height:1}
 .shg .chapters b{display:block;color:var(--sv);font-size:16.5px}
 /* quotes */
 .shg .quotes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
@@ -690,7 +691,7 @@
     <h2>From debt slave to debt free</h2>
     <p class="lead">One evening is a full game, and the town is built to be played again and again with the same Fortune Seekers.</p>
   </div>
-  <div class="journey"><svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Silverheart campaign loop: a job, the return, downtime, the town moves, and again, while the debt shrinks from 60 riksdaler to debt free"><path d="M50,90 C80,50 90,62 110,70 S250,120 305,110 S440,50 500,70 S640,130 695,110 S840,48 890,70 S950,110 970,90" fill="none" stroke="#c9a24a" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round"/><circle cx="110" cy="70" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="110" y="81" text-anchor="middle" font-family="Old London,Georgia,serif" font-size="31" fill="#e2c070">1</text><text x="110" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">A job</text><text x="110" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">A rumor worth silver</text><circle cx="305" cy="110" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="305" y="121" text-anchor="middle" font-family="Old London,Georgia,serif" font-size="31" fill="#e2c070">2</text><text x="305" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">The return</text><text x="305" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">Sell, pay what you owe</text><circle cx="500" cy="70" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="500" y="81" text-anchor="middle" font-family="Old London,Georgia,serif" font-size="31" fill="#e2c070">3</text><text x="500" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">Downtime</text><text x="500" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">A week of ordinary life</text><circle cx="695" cy="110" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="695" y="121" text-anchor="middle" font-family="Old London,Georgia,serif" font-size="31" fill="#e2c070">4</text><text x="695" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">The town moves</text><text x="695" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">Roll the factions</text><circle cx="890" cy="70" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="890" y="81" text-anchor="middle" font-family="Old London,Georgia,serif" font-size="31" fill="#e2c070">5</text><text x="890" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">Again</text><text x="890" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">The next job grows from the last</text><text x="60" y="238" font-family="system-ui,sans-serif" font-size="12" letter-spacing="1.5" fill="#8e99a7">THE DEBT, ONE JOB AT A TIME</text><rect x="60" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="1.00"/><text x="110.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">60 rd</text><rect x="178" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.91"/><text x="228.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">52 rd</text><rect x="296" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.84"/><text x="346.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">45 rd</text><rect x="414" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.71"/><text x="464.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">33 rd</text><rect x="532" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.61"/><text x="582.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">24 rd</text><rect x="650" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.48"/><text x="700.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">12 rd</text><rect x="768" y="252" width="160" height="26" rx="4" fill="none" stroke="#e2c070" stroke-width="2"/><text x="848.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#e2c070">Debt free</text><text x="60" y="310" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">Example only. Each Fortune Seeker rolls a debt of 10 to 60 riksdaler and pays it down in their own time.</text></svg></div>
+  <div class="journey"><svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Silverheart campaign loop: a job, the return, downtime, the town moves, and again, while the debt shrinks from 60 riksdaler to debt free"><path d="M50,90 C80,50 90,62 110,70 S250,120 305,110 S440,50 500,70 S640,130 695,110 S840,48 890,70 S950,110 970,90" fill="none" stroke="#c9a24a" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round"/><circle cx="110" cy="70" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="110" y="81" text-anchor="middle" font-family="IM Fell English,Georgia,serif" font-size="31" fill="#e2c070">1</text><text x="110" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">A job</text><text x="110" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">A rumor worth silver</text><circle cx="305" cy="110" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="305" y="121" text-anchor="middle" font-family="IM Fell English,Georgia,serif" font-size="31" fill="#e2c070">2</text><text x="305" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">The return</text><text x="305" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">Sell, pay what you owe</text><circle cx="500" cy="70" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="500" y="81" text-anchor="middle" font-family="IM Fell English,Georgia,serif" font-size="31" fill="#e2c070">3</text><text x="500" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">Downtime</text><text x="500" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">A week of ordinary life</text><circle cx="695" cy="110" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="695" y="121" text-anchor="middle" font-family="IM Fell English,Georgia,serif" font-size="31" fill="#e2c070">4</text><text x="695" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">The town moves</text><text x="695" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">Roll the factions</text><circle cx="890" cy="70" r="26" fill="#0f141b" stroke="#e6eaef" stroke-width="2"/><text x="890" y="81" text-anchor="middle" font-family="IM Fell English,Georgia,serif" font-size="31" fill="#e2c070">5</text><text x="890" y="170" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-weight="700" font-size="17" fill="#e6eaef">Again</text><text x="890" y="190" text-anchor="middle" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">The next job grows from the last</text><text x="60" y="238" font-family="system-ui,sans-serif" font-size="12" letter-spacing="1.5" fill="#8e99a7">THE DEBT, ONE JOB AT A TIME</text><rect x="60" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="1.00"/><text x="110.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">60 rd</text><rect x="178" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.91"/><text x="228.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">52 rd</text><rect x="296" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.84"/><text x="346.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">45 rd</text><rect x="414" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.71"/><text x="464.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">33 rd</text><rect x="532" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.61"/><text x="582.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">24 rd</text><rect x="650" y="252" width="100" height="26" rx="4" fill="#8f3a2b" opacity="0.48"/><text x="700.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">12 rd</text><rect x="768" y="252" width="160" height="26" rx="4" fill="none" stroke="#e2c070" stroke-width="2"/><text x="848.0" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#e2c070">Debt free</text><text x="60" y="310" font-family="Gelasio,Georgia,serif" font-style="italic" font-size="14" fill="#8e99a7">Example only. Each Fortune Seeker rolls a debt of 10 to 60 riksdaler and pays it down in their own time.</text></svg></div>
   <p class="nw" style="margin-top:26px">The day the last payment is made, your creditor makes a mark in a book, and for the first time in your adult life nobody in Kongsberg has a claim on your wages. The game goes on from there. Each Fortune Seeker picks an ambition, such as a place at the Mining Academy for a son, a place among your own, or a ticket out of the valley, and works toward it one downtime at a time.</p>
 </div></section>
 
