@@ -442,8 +442,10 @@
 .shg .role .art span{position:absolute;left:18px;top:14px;font-family:var(--head);font-size:40px;color:var(--ink2);line-height:1}
 .shg .role .txt{padding:22px 22px 24px}
 .shg .role .txt p{font-size:16.5px}
-.shg .bgs{display:grid;grid-template-columns:repeat(3,max-content);gap:7px;margin-top:14px;padding:0;list-style:none}
+.shg .bgs{display:grid;justify-content:center;grid-template-columns:repeat(3,max-content);gap:7px;margin-top:14px;padding:0;list-style:none}
 .shg .role .txt p{text-wrap:balance}
+.shg .center .lead,.shg .gen>p,.shg .proof span{text-wrap:balance}
+.shg .bgs li{text-align:center}
 @media(max-width:520px){.shg .bgs{grid-template-columns:repeat(2,max-content)}}
 .shg .bgs li{font-family:var(--sys);font-size:13px;border:1px solid var(--ln);border-radius:20px;padding:5px 11px;color:var(--tx)}
 .shg .bgs li b{color:var(--au2);margin-right:4px}
@@ -462,18 +464,18 @@
 .shg .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .shg .chips button{font-family:var(--sys);font-size:13.5px;padding:8px 14px;border-radius:20px;border:1px solid #4a5868;background:transparent;color:var(--tx);cursor:pointer}
 .shg .chips button.on{background:var(--sv);color:var(--n0);border-color:var(--sv)}
-.shg .slip{background:var(--pap);color:var(--ink2);border-radius:4px;padding:22px 22px 18px;box-shadow:0 24px 46px rgba(0,0,0,.6);position:relative;background-image:linear-gradient(rgba(42,34,25,.04) 1px,transparent 1px);background-size:100% 28px}
+.shg .slip{background:var(--pap);color:var(--ink2);border-radius:4px;padding:14px 18px 10px;box-shadow:0 24px 46px rgba(0,0,0,.6);position:relative;background-image:linear-gradient(rgba(42,34,25,.04) 1px,transparent 1px);background-size:100% 24px}
 .shg .gen:first-child .slip{transform:rotate(-.6deg)}
 .shg .gen:last-child .slip{transform:rotate(.5deg)}
-.shg .gl{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px dotted #a8987c}
+.shg .gl{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:start;padding:5px 0;border-bottom:1px dotted #a8987c}
 .shg .gl:last-of-type{border-bottom:0}
 .shg .gn{font-family:var(--ser);font-weight:700;font-size:17px;color:#7c5f22;line-height:1.1;text-align:center}
-.shg .gl b{display:block;font-family:var(--sys);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6d5d47}
-.shg .gl span{font-size:16px;line-height:1.45;color:var(--ink2)}
+.shg .gl b{display:block;font-family:var(--sys);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6d5d47}
+.shg .gl span{font-size:15px;line-height:1.35;color:var(--ink2)}
 .shg .gl .nm{display:inline;font-family:var(--ser);font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink2)}
-.shg .gd{font-family:var(--sys);font-size:12px;font-weight:700;min-width:38px;height:30px;padding:0 7px;border-radius:6px;border:1px solid #b8a789;background:#fbf7ee;color:#4a3d2c;cursor:pointer;white-space:nowrap}
+.shg .gd{font-family:var(--sys);font-size:11.5px;font-weight:700;min-width:34px;height:26px;padding:0 7px;border-radius:6px;border:1px solid #b8a789;background:#fbf7ee;color:#4a3d2c;cursor:pointer;white-space:nowrap}
 .shg .gd:hover{background:#fff;border-color:#7c5f22}
-.shg .gnote{font-family:var(--ser);font-style:italic;font-size:15px;color:#5a4c39;margin:8px 0 6px;padding:8px 0;border-top:1px solid #cbbd9f;border-bottom:1px solid #cbbd9f}
+.shg .gnote{font-family:var(--ser);font-style:italic;font-size:14px;color:#5a4c39;margin:6px 0 4px;padding:6px 0;border-top:1px solid #cbbd9f;border-bottom:1px solid #cbbd9f}
 .shg .glink{font-family:var(--sys);font-style:normal;font-size:13px;font-weight:700;background:none;border:0;color:#7c5f22;text-decoration:underline;cursor:pointer;padding:0}
 .shg .gact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .shg .gact .btn{font-size:13.5px;padding:11px 18px}
@@ -649,14 +651,14 @@
       <p>Ten steps, ten rolls, and you have a desperate person with a name, a past and a debt.</p>
       <div class="chips" role="group" aria-label="Character type"><button type="button" data-type="" class="on">Let the die decide</button><button type="button" data-type="Widow">Widow</button><button type="button" data-type="Vagabond">Vagabond</button></div>
       <div class="slip" id="gc-out" aria-live="polite"></div>
-      <div class="gact"><button type="button" class="btn" id="gc-roll">Roll a new Fortune Seeker</button><button type="button" class="btn gh" data-copy-out="gc-out">Copy</button></div>
+      <div class="gact"><button type="button" class="btn" id="gc-roll">Roll a new Fortune Seeker</button><button type="button" class="btn gh" data-print="c">Print A4 sheet</button><button type="button" class="btn gh" data-copy-out="gc-out">Copy</button></div>
     </div>
     <div class="gen">
       <h3>An adventure</h3>
       <p>A Treasure Hunt with a goal and obstacles, or a sandbox evening that starts with a rumor.</p>
       <div class="chips" role="group" aria-label="Kind of adventure"><button type="button" data-mode="hunt" class="on">Treasure Hunt</button><button type="button" data-mode="sandbox">Sandbox</button></div>
       <div class="slip" id="ga-out" aria-live="polite"></div>
-      <div class="gact"><button type="button" class="btn" id="ga-roll">Roll a new adventure</button><button type="button" class="btn gh" data-copy-out="ga-out">Copy</button></div>
+      <div class="gact"><button type="button" class="btn" id="ga-roll">Roll a new adventure</button><button type="button" class="btn gh" data-print="a">Print A4 sheet</button><button type="button" class="btn gh" data-copy-out="ga-out">Copy</button></div>
     </div>
   </div>
   <p class="gfine center">The full book has the rest: the history behind every place, the event tables for all 74 landmarks, factions, downtime and the campaign.</p>
@@ -666,9 +668,9 @@
   <div class="nw">
     <div class="kick">The town</div>
     <h2>74 real places, and every one has a story waiting</h2>
-    <p class="lead">The book comes with Geir S&aelig;terbakken&rsquo;s hand-drawn map of old Kongsberg, from the mines on the hill to the toll stations on the roads out of the valley. Every landmark has its history and a table of six events, so the Game Master can roll the moment the Fortune Seekers walk in.</p>
+    <p class="lead">The book comes with <a href="https://www.youtube.com/@Freepdied" target="_blank" rel="noopener">Geir S&aelig;terbakken</a>&rsquo;s hand-drawn map of old Kongsberg, from the mines on the hill to the toll stations on the roads out of the valley. Every landmark has its history and a table of six events, so the Game Master can roll the moment the Fortune Seekers walk in.</p>
   </div>
-  <figure class="map"><img src="/img/silverheart/map.jpg" alt="Hand-drawn map of Kongsberg with the river, the mines on the hill and the town around the church" loading="lazy" width="1600" height="1131"><figcaption>The map of Kongsberg by Geir S&aelig;terbakken</figcaption></figure>
+  <figure class="map"><img src="/img/silverheart/map.jpg" alt="Hand-drawn map of Kongsberg with the river, the mines on the hill and the town around the church" loading="lazy" width="1600" height="1131"><figcaption>The map of Kongsberg by <a href="https://www.youtube.com/@Freepdied" target="_blank" rel="noopener">Geir S&aelig;terbakken</a></figcaption></figure>
   <div class="nw">
     <h3 class="h3s">Six powers decide how your week goes</h3>
     <p>The Mining Authority, the mining commoners, the merchants, the Church, the garrison and the silver thieves. Each of them wants something from you, and every week the town moves whether you were watching or not. Grain goes up, a closure list is posted, or a merchant looks for someone discreet to move something.</p>
@@ -734,7 +736,7 @@
   <div>
     <div class="kick">Who made it</div>
     <h2>Made in Kongsberg by a Kongsberg family</h2>
-    <p>I wrote Silverheart for the 400th anniversary of my hometown in 2024, with support from the Municipality of Kongsberg and expert help from the Norwegian Mining Museum. The cover is by my father, Roger Kristoffersen, and the map is by my brother, Geir S&aelig;terbakken. The character sheet is by Carlos Castilho. For the English edition I translated and revised the whole book, and added factions, downtime, the campaign and a new adventure.</p>
+    <p>I wrote Silverheart for the 400th anniversary of my hometown in 2024, with support from the Municipality of Kongsberg and expert help from the Norwegian Mining Museum. The cover is by my father, Roger Kristoffersen, and the map is by my brother, <a href="https://www.youtube.com/@Freepdied" target="_blank" rel="noopener">Geir S&aelig;terbakken</a>. The character sheet is by Carlos Castilho. For the English edition I translated and revised the whole book, and added factions, downtime, the campaign and a new adventure.</p>
     <p>Silverheart comes with an open third-party license. You can publish your own adventures for it, or take the format and the rules and use them for your own town and its history. I would love to play that game.</p>
   </div>
   <figure class="pg"><img src="/img/silverheart/character-sheet.jpg" alt="The Silverheart character sheet, drawn as a stone wall with three hearts, a work apron, a quill and a rat" loading="lazy" width="620" height="882"><figcaption>Character sheet by Carlos Castilho</figcaption></figure>

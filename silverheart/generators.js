@@ -64,3 +64,35 @@ function drawA(){var h='';
   document.getElementById('ga-out').innerHTML=h}
 rollC(); rollA();
 })();
+/* Print a simple A4 sheet from what is on screen */
+(function(){
+function rows(id){return Array.prototype.map.call(document.querySelectorAll('#'+id+' .gl'),function(g){var b=g.querySelector('b');var s=b.nextElementSibling;return {label:b.textContent,html:s.innerHTML}})}
+function note(id){var n=document.querySelector('#'+id+' .gnote');if(!n)return '';var c=n.cloneNode(true);var x=c.querySelector('button');if(x)x.remove();return c.textContent.trim()}
+function sheet(kind){
+  var base=location.origin;
+  var R=rows(kind==='c'?'gc-out':'ga-out');
+  var css='@font-face{font-family:OL;src:url('+base+'/img/silverheart/OldLondon.woff2) format("woff2")}@font-face{font-family:Gel;src:url('+base+'/img/ashborn/Gelasio-Regular.woff2) format("woff2")}@font-face{font-family:Gel;font-weight:700;src:url('+base+'/img/ashborn/Gelasio-Bold.woff2) format("woff2")}'+
+  '@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;font-family:Gel,Georgia,serif;color:#1d1a16;font-size:11.5pt;line-height:1.4}'+
+  'header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1d1a16;padding-bottom:6px;margin-bottom:12px}h1{font-family:OL,Georgia,serif;font-weight:400;font-size:34pt;margin:0;line-height:1}header span{font-size:13pt;font-weight:700}'+
+  '.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f{border:1px solid #1d1a16;border-radius:4px;padding:6px 9px 8px;break-inside:avoid}.f.w{grid-column:1/-1}.f>b{display:block;font-family:Arial,sans-serif;font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase;color:#5a5046;margin-bottom:2px}'+
+  '.big{font-size:17pt;font-weight:700}.hearts{font-size:20pt;letter-spacing:6px}.blank{height:22mm}.blank.l{height:30mm}.note{font-style:italic;font-size:10.5pt;margin:8px 0}footer{margin-top:10px;font-family:Arial,sans-serif;font-size:8pt;color:#5a5046;text-align:center}';
+  var h='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Silverheart '+(kind==='c'?'Fortune Seeker':'adventure')+'</title><style>'+css+'</style></head><body><header><h1>Silverheart</h1><span>'+(kind==='c'?'Fortune Seeker':(document.querySelector('[data-mode].on').dataset.mode==='hunt'?'Treasure Hunt':'Sandbox evening'))+'</span></header>';
+  if(kind==='c'){
+    var by={};R.forEach(function(r){by[r.label]=r.html});
+    h+='<div class="grid"><div class="f"><b>Name</b><div class="big">'+(by['Name']||'')+'</div></div><div class="f"><b>Hearts</b><div class="hearts">&#9825; &#9825; &#9825;</div></div>';
+    var f=function(l,w){return by[l]===undefined?'':'<div class="f'+(w?' w':'')+'"><b>'+l+'</b>'+by[l]+'</div>'};
+    h+=f('Type')+f('Money')+f('Background',1)+f('Skill',1)+f('Debt',1)+f('Notes',1)+f('Equipment',1)+f('Residence',1)+f('Creditor',1);
+    h+='<div class="f"><b>Payments made</b><div class="blank"></div></div><div class="f"><b>Ambition</b><div class="blank"></div></div><div class="f w"><b>Session notes</b><div class="blank l"></div></div></div>';
+  }else{
+    h+='<div class="grid">';R.forEach(function(r){h+='<div class="f w"><b>'+r.label+'</b>'+r.html+'</div>'});h+='</div>';
+    var n=note('ga-out');if(n)h+='<p class="note">'+n+'</p>';
+    h+='<div class="grid"><div class="f w"><b>Notes for the Game Master</b><div class="blank l"></div></div></div>';
+  }
+  h+='<footer>Rolled with the tables from Silverheart by Karl Otto Kristoffersen &middot; kr1publishing.com/silverheart</footer></body></html>';
+  var w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the sheet.');return}
+  w.document.open();w.document.write(h);w.document.close();
+  var go=function(){w.focus();w.print()};
+  if(w.document.fonts&&w.document.fonts.ready){w.document.fonts.ready.then(function(){setTimeout(go,150)})}else{setTimeout(go,600)}
+}
+document.addEventListener('click',function(e){var p=e.target.closest('[data-print]');if(p)sheet(p.dataset.print)});
+})();
