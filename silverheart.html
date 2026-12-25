@@ -442,7 +442,9 @@
 .shg .role .art span{position:absolute;left:18px;top:14px;font-family:var(--head);font-size:40px;color:var(--ink2);line-height:1}
 .shg .role .txt{padding:22px 22px 24px}
 .shg .role .txt p{font-size:16.5px}
-.shg .bgs{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding:0;list-style:none}
+.shg .bgs{display:grid;grid-template-columns:repeat(3,max-content);gap:7px;margin-top:14px;padding:0;list-style:none}
+.shg .role .txt p{text-wrap:balance}
+@media(max-width:520px){.shg .bgs{grid-template-columns:repeat(2,max-content)}}
 .shg .bgs li{font-family:var(--sys);font-size:13px;border:1px solid var(--ln);border-radius:20px;padding:5px 11px;color:var(--tx)}
 .shg .bgs li b{color:var(--au2);margin-right:4px}
 .shg .role .txt .cr{font-family:var(--sys);font-size:11.5px;color:var(--mu);margin-top:14px}
@@ -623,7 +625,7 @@
   </div>
   <div class="roles">
     <div class="role"><div class="art"><span>The Widow</span><img src="/img/silverheart/role-widow.webp" alt="A widow in a green dress and white cap, carrying a loaf of bread" loading="lazy" width="560" height="616"></div>
-      <div class="txt"><p>She lives on a royal pension of 48 shillings a month, enough for a thin barley porridge for herself and her children and nothing more. If she remarries, the pension is gone. Before, she was one of these.</p>
+      <div class="txt"><p>She lives on a royal pension of 48 shillings a month, enough for thin barley porridge for herself and her children. If she remarries, the pension is gone. Before, she was one of these.</p>
       <ul class="bgs"><li><b>1</b>Maid</li><li><b>2</b>Waitress</li><li><b>3</b>Weaver</li><li><b>4</b>Merchant&rsquo;s help</li><li><b>5</b>Driver</li><li><b>6</b>Housewife</li></ul></div></div>
     <div class="role"><div class="art"><span>The Vagabond</span><img src="/img/silverheart/role-vagabond.webp" alt="Two miners walking with hammers over their shoulders" loading="lazy" width="416" height="620"></div>
       <div class="txt"><p>He got a year&rsquo;s wages when the Silver Works let him go, and most of it is gone. What he has left is what the mountain taught him, from simple work as a boy to the blaster&rsquo;s trade with gunpowder.</p>
