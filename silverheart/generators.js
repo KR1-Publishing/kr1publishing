@@ -20,9 +20,9 @@ var steps={
   skill:function(){var r=d6();var t=C.type==='Widow'?S.widow_skill:S.vag_skill;return {roll:r,text:t[C.bg][r-1]}},
   equipment:function(){var r=d6(),k=d66();var t=C.type==='Widow'?S.widow_eq:S.vag_eq;return {roll:r+' + '+k,text:t[C.bg][r-1]+'<br>'+S.big_eq[idx66(k)]}},
   residence:function(){var r=d6();return {roll:r,text:band(r,S.res)}},
-  creditor:function(){var a=d6(),b=d6();var B=band(b,S.credB);return {roll:a+' + '+b,text:'A '+lc(S.credA[a-1])+' '+lc(B)+' (shared by the group)'}}
+  creditor:function(){var a=d6(),b=d6();return {roll:a+' + '+b,text:'A '+lc(S.credA[a-1])+' '+lc(S.credB[b-1])}}
 };
-var order=[['type','1','Type'],['background','2','Background'],['name','3','Name'],['money','4','Money'],['debt','5','Debt'],['notes','6','Notes'],['skill','7','Skill'],['equipment','8','Equipment'],['residence','9','Residence'],['creditor','10','Creditor']];
+var order=[['type','1','Type'],['background','2','Background'],['name','3','Name'],['money','4','Money'],['debt','5','Debt'],['notes','6','Notes'],['skill','7','Skill'],['equipment','8','Equipment'],['residence','9','Residence'],['creditor','10','Creditor (shared by the group)']];
 var deps={type:['background','name','notes','skill','equipment'],background:['name','skill','equipment']};
 var res={};
 function drawC(){var h='';order.forEach(function(o){var v=res[o[0]];h+='<div class="gl"><span class="gn">'+o[1]+'</span><div><b>'+o[2]+'</b><span>'+v.text+'</span></div><button type="button" class="gd" data-step="'+o[0]+'" title="Roll this step again">'+(v.roll===''?'&#8635;':esc(v.roll))+'</button></div>'});document.getElementById('gc-out').innerHTML=h}
@@ -81,7 +81,7 @@ function sheet(kind){
     var by={};R.forEach(function(r){by[r.label]=r.html});
     h+='<div class="grid"><div class="f"><b>Name</b><div class="big">'+(by['Name']||'')+'</div></div><div class="f"><b>Hearts</b><div class="hearts">&#9825; &#9825; &#9825;</div></div>';
     var f=function(l,w){return by[l]===undefined?'':'<div class="f'+(w?' w':'')+'"><b>'+l+'</b>'+by[l]+'</div>'};
-    h+=f('Type')+f('Money')+f('Background',1)+f('Skill',1)+f('Debt',1)+f('Notes',1)+f('Equipment',1)+f('Residence',1)+f('Creditor',1);
+    h+=f('Type')+f('Money')+f('Background',1)+f('Skill',1)+f('Debt',1)+f('Notes',1)+f('Equipment',1)+f('Residence',1)+f('Creditor (shared by the group)',1);
     h+='<div class="f"><b>Payments made</b><div class="blank"></div></div><div class="f"><b>Ambition</b><div class="blank"></div></div><div class="f w"><b>Session notes</b><div class="blank l"></div></div></div>';
   }else{
     h+='<div class="grid">';R.forEach(function(r){h+='<div class="f w"><b>'+r.label+'</b>'+r.html+'</div>'});h+='</div>';
