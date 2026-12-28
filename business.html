@@ -376,6 +376,16 @@
   .press .pk{font-family:system-ui,sans-serif;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold-dark);font-weight:700}
   .press h3{font-size:19px;margin:4px 0 6px;color:var(--ink)}
   .press p{font-size:15px;color:var(--muted)}
+  .vids{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+  @media(max-width:760px){.vids{grid-template-columns:1fr}}
+  .vid{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s}
+  .vid:hover{transform:translateY(-3px)}
+  .vid .th{position:relative;aspect-ratio:16/9;background:#1e1c18 center/cover no-repeat}
+  .vid .th::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:46px;margin:-23px 0 0 -32px;border-radius:12px;background:rgba(30,28,24,.82)}
+  .vid .th::before{content:"";position:absolute;left:50%;top:50%;margin:-10px 0 0 -6px;border-left:18px solid var(--gold);border-top:10px solid transparent;border-bottom:10px solid transparent;z-index:1}
+  .vid .vt{padding:16px 20px 18px}
+  .vid .vt b{display:block;font-size:18px;color:var(--ink);line-height:1.3}
+  .vid .vt span{display:block;font-family:system-ui,sans-serif;font-size:13.5px;color:var(--muted);margin-top:6px}
 </style>
 <style id="nowidow">p,li,dd,figcaption,blockquote,.note,.microtrust,.lead{text-wrap:pretty}h1,h2,h3{text-wrap:balance}</style>
 </head>
@@ -420,6 +430,13 @@
   </div>
 </section>
 
+<section class="band" id="interviews">
+  <div class="in">
+    <div class="center"><div class="kicker">Interviews</div>
+    <h2 style="font-size:clamp(23px,3vw,32px)">Hear me talk about the work</h2></div>
+    <div class="vids"><a class="vid" href="https://www.youtube.com/watch?v=__NGfKx0SsA" target="_blank" rel="noopener"><div class="th" style="background-image:url(https://img.youtube.com/vi/__NGfKx0SsA/hqdefault.jpg)"></div><div class="vt"><b>Live interview: the West Marches Campaign Playstyle Guidebook</b><span>Creator interview, Dungeons and Dyslexia</span></div></a><a class="vid" href="https://www.youtube.com/watch?v=IKemdq18HNE" target="_blank" rel="noopener"><div class="th" style="background-image:url(https://img.youtube.com/vi/IKemdq18HNE/hqdefault.jpg)"></div><div class="vt"><b>Tavern Talks: Kvad, Silverheart and roleplaying in education</b><span>Interview, &Eacute;cole de Golem, 2024</span></div></a></div>
+  </div>
+</section>
 <!-- PROOF BAR -->
 <div class="proofbar" style="margin-top:0"><div class="in">
   <div><b>19,000+</b><span>books sold</span></div>
@@ -436,15 +453,21 @@
     <p>My first five years as a publisher gave me sixty nine sales in total. The thirteen months after that gave me ten thousand, and today the count has passed 19,000.</p>
   </div>
 </section>
-<section id="press">
+<section id="media">
   <div class="in">
-    <div class="center"><div class="kicker">Press and reviews</div>
-    <h2 style="font-size:clamp(23px,3vw,32px)">What others have written</h2></div>
+    <div class="center"><div class="kicker">Press and media</div>
+    <h2 style="font-size:clamp(23px,3vw,32px)">What others have written and said</h2></div>
     <div class="press">
-      <a href="https://www.geeknative.com/219694/the-unofficial-best-selling-2025-drivethrurpg-publisher-league-table/" target="_blank" rel="noopener"><span class="pk">Geek Native</span><h3><span class="dsk">Eighth biggest publisher on DriveThruRPG in 2025</span><span class="mob">#8 on DriveThruRPG in 2025</span></h3><p>Geek Native also listed the West Marches Guidebook among the nine 2025 releases that reached Mithral or Adamantine.</p></a>
-      <a href="https://drdungeons.com/publishers/kr1-publishing/" target="_blank" rel="noopener"><span class="pk">Dr. Dungeons</span><h3>The Hexcrawl series, reviewed</h3><p>8 out of 10, and 9 out of 10 for value. Their verdict was short. Worth the money.</p></a>
+      <a href="https://www.geeknative.com/219694/the-unofficial-best-selling-2025-drivethrurpg-publisher-league-table/" target="_blank" rel="noopener"><span class="pk">Geek Native &middot; December 2025</span><h3><span class="dsk">Eighth biggest publisher on DriveThruRPG in 2025</span><span class="mob">#8 on DriveThruRPG in 2025</span></h3><p>Geek Native also listed the West Marches Guidebook among the nine 2025 releases that reached Mithral or Adamantine.</p></a>
+      <a href="https://www.laagendalsposten.no/karl-otto-37-utkonkurrerer-mange-av-kjempene-i-bransjen/s/5-64-1644593" target="_blank" rel="noopener"><span class="pk">Laagendalsposten &middot; March 2026</span><h3>Outcompetes many of the giants</h3><p>A feature in the Kongsberg newspaper on the one-person publisher who reached eighth place on DriveThruRPG, and now wants to help others do the same.</p></a>
+      <a href="https://www.youtube.com/watch?v=DtJv39p-a38" target="_blank" rel="noopener"><span class="pk">Solitary RPG &middot; November 2026</span><h3>Publisher of the Year</h3><p>A year-end video on The Thornwall Frontier that names KR1 Publisher of the Year for the Hexcrawl series, the city toolkit and West Marches.</p></a>
       <a href="https://questingbeast.substack.com/p/the-tabletop-gaming-black-friday" target="_blank" rel="noopener"><span class="pk">Questing Beast</span><h3><span class="dsk">In Ben Milton&#39;s Black Friday list</span><span class="mob">Ben Milton&#39;s Black Friday list</span></h3><p>The Hexcrawl Guidebooks among the best tabletop deals of the year.</p></a>
-      <a href="https://www.laagendalsposten.no/karl-otto-37-utkonkurrerer-mange-av-kjempene-i-bransjen/s/5-64-1644593" target="_blank" rel="noopener"><span class="pk">Laagendalsposten</span><h3>Outcompetes many of the giants</h3><p>How the local paper in Kongsberg described a one-person publisher at eighth place.</p></a>
+      <a href="https://drdungeons.com/publishers/kr1-publishing/" target="_blank" rel="noopener"><span class="pk">Dr. Dungeons</span><h3>The Hexcrawl series, reviewed</h3><p>8 out of 10, and 9 out of 10 for value. Their verdict was short. Worth the money.</p></a>
+      <a href="https://vertshuset.podbean.com/e/vertshuset-episode-134-karl-otto-kristoffersen-west-marches-playstyle-guidebook-roll-for-innovation-og-kvad-pa-engelsk/" target="_blank" rel="noopener"><span class="pk">Vertshuset podcast &middot; February 2026</span><h3>West Marches, Roll for Innovation and Kvad in English</h3><p>Norway&rsquo;s roleplaying podcast, on two books that sold well on DriveThruRPG. In Norwegian.</p></a>
+      <a href="https://vertshuset.podbean.com/e/vertshuset-episode-105-s%c3%b8lvhjerte-med-karl-otto-kristoffersen/" target="_blank" rel="noopener"><span class="pk">Vertshuset podcast &middot; March 2024</span><h3>S&oslash;lvhjerte, the new game from Kongsberg</h3><p>An hour and a half on the roleplaying game made for the town&rsquo;s 400th anniversary. In Norwegian.</p></a>
+      <a href="https://www.audible.com/pd/Episode-51-Live-fra-Midgardcon-med-Karl-Otto-Kristoffersen-Podcast/B09H6BLQ85" target="_blank" rel="noopener"><span class="pk">Vertshuset podcast &middot; September 2021</span><h3>Live from MidgardCon, on Kvad</h3><p>Recorded in front of an audience at the Midgard Viking Centre in Borre. In Norwegian.</p></a>
+      <a href="https://www.laagendalsposten.no/karl-otto-jobber-i-kda-og-er-rollespillforfatter-det-er-ikke-det-forste-jeg-pleier-a-si-til-folk-at-jeg-holder-pa-med/s/5-64-1017462" target="_blank" rel="noopener"><span class="pk">Laagendalsposten &middot; June 2021</span><h3>Works in defence, writes roleplaying games</h3><p>A portrait from the year Kvad came out, about writing games next to a day job.</p></a>
+      <a href="https://snl.no/rollespel" target="_blank" rel="noopener"><span class="pk">Store norske leksikon</span><h3>Kvad in the Norwegian encyclopedia</h3><p>The article on roleplaying games names Kvad among the popular Norwegian games and shows its character sheet and dice.</p></a>
     </div>
   </div>
 </section>
